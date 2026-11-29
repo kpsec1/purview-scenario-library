@@ -82,6 +82,22 @@ equivalents unless noted - always confirm against Product Terms for GCC/GCC-High
 > Archiving; SharePoint/OneDrive by SharePoint Plan 2; Teams chat retention >30 days by a wide set
 > of E/F/Business plans. See the service description for the exact per-location list.
 
+> **Maintenance-mode notice (fix applied 2026-11-29, Microsoft Learn MCP): the classic Data
+> Governance capabilities above are retiring.** Microsoft is retiring **Unified Catalog and the
+> classic Microsoft Purview data governance capabilities (formerly Azure Purview)** - that's the
+> **Data Map**, **Unified Catalog**, **Data Quality / Health**, **Data Estate Insights**, and
+> **Data Lineage** rows in the table above - and consolidating them into **Microsoft Fabric**. New
+> Microsoft Purview data governance accounts can no longer be created; existing ones stay in
+> **maintenance mode through November 12, 2027**. This notice is scoped narrowly: it does **not**
+> affect any other module in this matrix - Microsoft states explicitly that Purview **data
+> security and compliance** capabilities (Information Protection, DLP, Insider Risk Management,
+> Adaptive Protection, DSPM for AI, Compliance Manager, Communication Compliance, eDiscovery,
+> Audit, Data Lifecycle Management, Records Management, Information Barriers, Data Security
+> Investigations) are unaffected and continue to receive investment. This repo's `scenarios/
+> data-map/` scripts remain valid reference for the maintenance-mode window, but a greenfield
+> deployment should confirm with Microsoft whether Fabric's governance capabilities are now the
+> recommended target instead [[16]](#sources-microsoft-learn--re-verify-before-quoting).
+
 ---
 
 ## 3. Add-on SKUs that unlock E5-tier Purview without full E5
@@ -286,6 +302,13 @@ before budgeting anything at all.
 - [15] Manage pay-as-you-go and per-user licensing usage (Usage center pausable-features table -
   Data Security Investigations listed as not pausable, unlike Communication Compliance/Audit/
   Information Protection/Data Lifecycle Management) - <https://learn.microsoft.com/purview/purview-billing-usage>
+- [16] Credentials for source authentication in Microsoft Purview Data Map (retirement banner:
+  "Retirement of Microsoft Purview data governance capabilities only" - Unified Catalog and
+  classic data governance capabilities, formerly Azure Purview, consolidating into Microsoft
+  Fabric; new accounts can no longer be created; existing accounts remain in maintenance mode
+  through November 12, 2027; Purview data security and compliance capabilities explicitly
+  unaffected) - <https://learn.microsoft.com/purview/data-map-data-scan-credentials>; see also the
+  retirement announcement itself at <https://aka.ms/DG-Deprecation>
 
 > **Disclaimer:** SKU names, tiers, and PAYG meters change. Nothing here is a licensing guarantee.
 > Validate every entitlement against Product Terms and the service description for the customer's
