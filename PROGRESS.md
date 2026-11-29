@@ -3692,7 +3692,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Maintenance fix (not a VERIFY closure): disclosed Microsoft's classic Data Governance
-  retirement/Fabric-consolidation notice in `docs/licensing-matrix.md`** - commit `<pending>` -
+  retirement/Fabric-consolidation notice in `docs/licensing-matrix.md`** - commit `24b8e46` -
   2026-11-29. Every classic Data Map page fetched this run (`data-map-data-scan-credentials`,
   `register-scan-on-premises-sql-server`, `troubleshoot-connections`, and others) now carries a
   prominent Microsoft Learn banner: Microsoft is retiring **Unified Catalog and classic Microsoft
