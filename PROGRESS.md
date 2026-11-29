@@ -3691,6 +3691,34 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Maintenance fix (not a VERIFY closure): disclosed Microsoft's classic Data Governance
+  retirement/Fabric-consolidation notice in `docs/licensing-matrix.md`** - commit `24b8e46` -
+  2026-11-29. Every classic Data Map page fetched this run (`data-map-data-scan-credentials`,
+  `register-scan-on-premises-sql-server`, `troubleshoot-connections`, and others) now carries a
+  prominent Microsoft Learn banner: Microsoft is retiring **Unified Catalog and classic Microsoft
+  Purview data governance capabilities (formerly Azure Purview)**, consolidating them into
+  **Microsoft Fabric** - new data governance accounts can no longer be created, and existing ones
+  stay in **maintenance mode through November 12, 2027**; Purview **data security and compliance**
+  capabilities are explicitly unaffected. This repo's `scenarios/data-map/` module (11+ shipped
+  scenarios covering Data Map scanning/credentials) had no mention of this anywhere, which is a
+  real Microsoft-Product-Owner-lens inaccuracy-by-omission against current product direction, not
+  a hypothetical one - this notice did not exist when those scenarios were originally built. Fixed
+  in the one central, already-linked cross-cutting document every Data Map scenario's README
+  already points to for licensing (`docs/licensing-matrix.md` §2), rather than editing each
+  scenario individually: added a scoped notice immediately under the master capability table
+  (naming exactly the affected rows - Data Map, Unified Catalog, Data Quality/Health, Data Estate
+  Insights, Data Lineage - and exactly the unaffected modules) plus a new source citation `[16]`
+  citing both the Data Map credentials page's banner and the canonical retirement announcement
+  (`https://aka.ms/DG-Deprecation`). No scenario code changed - this is a disclosure fix, not new
+  coverage; existing `scenarios/data-map/` scripts remain valid reference for the stated
+  maintenance-mode window. This run found no closeable `VERIFY:` item in `PROGRESS.md` after
+  genuine attempts on three candidates (Windows-Authentication `CredentialType` mapping in
+  `scan-on-premises-sql-server-and-classify`; custodian `userSource.includedSources` combined-form
+  acceptance in `premium-legal-hold-and-export`; Priority Cleanup GCC High/DoD timing) - each
+  surfaced new Microsoft Learn evidence but none reached a clean, unambiguous answer, and per
+  `AGENTS.md` §4 none were force-closed by guessing; the underlying VERIFY tags are left open and
+  untouched (no new notes added, to keep this run's maintenance scope to the one item above) for a
+  future pass with either a pilot tenant or a more decisive Microsoft-published source.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
