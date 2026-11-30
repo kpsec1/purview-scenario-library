@@ -3696,7 +3696,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Narrowed the `scan-on-premises-sql-server-and-classify` Windows Authentication
-  `CredentialType` VERIFY further** - commit `PENDING` - 2026-11-30. Maintenance pass: the
+  `CredentialType` VERIFY further** - commit `9a27d21` - 2026-11-30. Maintenance pass: the
   2026-09-28 pass had confirmed the REST `CredentialType` enum is exhaustive at eight values, none
   Windows-specific, and eliminated `DelegatedAuth` only on shape grounds ("app-ID-based"). This pass
   found Microsoft's own named worked example for it via the Microsoft Learn MCP tool - "Connect to
