@@ -301,27 +301,36 @@ same consumption-based billing applies regardless of where the SHIR runs.
   same mechanism the on-premises SQL Server system scan ruleset is `{"kind": "SqlServerDatabase",
   "scanRulesetType": "System", "id": "systemscanrulesets/SqlServerDatabase", "name":
   "SqlServerDatabase"}`. This scenario's default is correct as shipped [[14]](#references).
-- **VERIFY (narrowed 2026-09-28, Microsoft Learn MCP) - Windows Authentication's `CredentialType`
-  value.** Microsoft's portal documents both "SQL Authentication" and "Windows Authentication" as
-  supported methods for this source type. This pass fetched the **Credential - Create Or Replace**
-  REST reference directly (the dedicated, canonical `CredentialType` schema page - not previously
-  cited by this scenario, which had only sourced the enum's member list from the Data Sources
-  reference) and confirmed it publishes the *complete* enum with no additional or hidden members:
-  `AccountKey` / `ServicePrincipal` / `BasicAuth` / `SqlAuth` / `AmazonARN` / `ConsumerKeyAuth` /
-  `DelegatedAuth` / `ManagedIdentity` - exactly eight values, each with its own one-line description,
-  none named or described as Windows-specific [[18]](#references). By elimination, `BasicAuth` remains
-  the only structurally-compatible candidate for Windows Authentication (`AccountKey` is a single
-  secret, not user+password; `ServicePrincipal`/`DelegatedAuth` are app-ID-based; `AmazonARN` is AWS
-  role assumption; `ConsumerKeyAuth` is Salesforce-specific; `ManagedIdentity` has no stored secret at
-  all; `SqlAuth` is already Microsoft's own confirmed value for SQL Authentication on this exact scan
-  kind) - both `BasicAuth` and `SqlAuth` share the identical `UserPassCredentialProperties` (user +
-  password) shape, so this elimination narrows the field to one candidate but does not amount to a
-  Microsoft-published statement of the mapping. This script's `-CredentialType` parameter still
-  accepts `'SqlAuth'` (default, and the value Microsoft's own worked example for this scan kind uses)
-  or `'BasicAuth'` (elimination-grounded, still not Microsoft-confirmed) - do not rely on `'BasicAuth'`
-  for a Windows Authentication deployment without confirming against a pilot tenant first. Remains
-  open; re-close only if Microsoft publishes a worked example or an explicit statement naming the
-  `CredentialType` value for Windows Authentication specifically.
+- **VERIFY (narrowed further 2026-11-30, Microsoft Learn MCP, maintenance pass) - Windows
+  Authentication's `CredentialType` value.** Microsoft's portal documents both "SQL Authentication"
+  and "Windows Authentication" as supported methods for this source type. The `CredentialType` enum
+  is confirmed exhaustive at eight values (`AccountKey` / `ServicePrincipal` / `BasicAuth` / `SqlAuth`
+  / `AmazonARN` / `ConsumerKeyAuth` / `DelegatedAuth` / `ManagedIdentity`), none named or described as
+  Windows-specific [[18]](#references). The previous pass (2026-09-28) eliminated `DelegatedAuth` only
+  on shape grounds ("app-ID-based"); this pass found Microsoft's own worked, named documentation for
+  it and confirmed that elimination on **purpose**, not just shape. "Connect to your Microsoft Fabric
+  tenant from Microsoft Purview in a different tenant" names the portal's **Delegated auth**
+  authentication method explicitly (`Authentication method: Delegated auth`) and gives it a
+  dedicated, cross-tenant-only worked example: `Client ID` = the Service Principal (App ID) of an
+  Entra app registration requiring multitenant account type, ID-token hybrid flows, public client
+  flows, and admin-consented Power BI/Graph delegated permissions; `User name` = the UPN of an Entra
+  user assigned the **Fabric Administrator** role; `Password` = that user's Key Vault-stored secret
+  [[19]](#references). `DelegatedAuthCredentialProperties` (the REST type backing `DelegatedAuth`)
+  correspondingly has three fields - `clientId`, `user`, `password` - not the two-field
+  `UserPassCredentialProperties` (`user`, `password`) that `BasicAuth` and `SqlAuth` share. On-premises
+  SQL Server Windows Authentication (NTLM/Kerberos domain login) has no Entra app-registration or
+  admin-consent concept and needs no `clientId` - so `DelegatedAuth`'s documented purpose (Fabric/Power
+  BI cross-tenant delegation) and three-field shape both rule it out, not just its category label.
+  This leaves `BasicAuth` as the only remaining structurally- and purpose-compatible candidate
+  (`SqlAuth` is already Microsoft's own confirmed value for SQL Authentication on this exact scan
+  kind) - a stronger elimination than before, but still not a literal Microsoft statement naming
+  `BasicAuth` for Windows Authentication on `SqlServerDatabaseCredential`. This script's
+  `-CredentialType` parameter still accepts `'SqlAuth'` (default, and the value Microsoft's own
+  worked example for this scan kind uses) or `'BasicAuth'` (elimination-grounded, still not
+  Microsoft-confirmed) - do not rely on `'BasicAuth'` for a Windows Authentication deployment without
+  confirming against a pilot tenant first. Remains open; re-close only if Microsoft publishes a worked
+  example or an explicit statement naming the `CredentialType` value for Windows Authentication
+  specifically.
 - **~~The credential object and~~ the SHIR software install remain portal-only. CORRECTED
   2026-09-16 - the credential half of this claim was wrong.** This build concluded that no
   documented REST endpoint existed for creating a Purview credential object. It does: **Credential**
@@ -377,9 +386,11 @@ same consumption-based billing applies regardless of where the SHIR runs.
 16. Data governance roles and permissions in Microsoft Purview (classic Data Map role vocabulary) - <https://learn.microsoft.com/purview/data-gov-classic-permissions>
 17. `scenarios/data-map/scan-azure-sql-and-classify/`, `scan-azure-sql-managed-instance-and-classify/`, `scan-azure-synapse-and-classify/` - the three sibling scenarios this fragment extends; see their README.md/design.md for shared reasoning not repeated here.
 18. Credential - Create Or Replace (REST reference, API version 2023-09-01 - publishes the complete, authoritative `CredentialType` enum with a one-line description per value: `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`, `ConsumerKeyAuth`, `DelegatedAuth`, `ManagedIdentity`; no Windows-specific value exists) - <https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace>
+19. Connect to your Microsoft Fabric tenant from Microsoft Purview in a different tenant - "Configure credentials for scans in Microsoft Purview" > "Delegated authentication" (names the portal's **Delegated auth** method, confirming it's the cross-tenant Fabric/Power BI Service-Principal-plus-Entra-user flow backing `DelegatedAuth`, not a generic Windows-authentication credential) - <https://learn.microsoft.com/purview/register-scan-fabric-tenant-cross-tenant#delegated-authentication>
 
 > Re-verify all links and the one remaining VERIFY item in §11 (Windows Authentication's
 > `CredentialType` value) against current Microsoft Learn before a customer-facing deployment - the
 > Data Map REST surface is explicitly called out by Microsoft as evolving. The system scan rule set
 > name VERIFY was closed 2026-09-26; the Windows Authentication `CredentialType` VERIFY was narrowed
-> (elimination against the complete enum) but remains open as of 2026-09-28.
+> (elimination against the complete enum) on 2026-09-28 and narrowed further (ruling out `DelegatedAuth`
+> on documented purpose, not just shape) on 2026-11-30, but remains open.

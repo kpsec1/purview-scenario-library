@@ -113,9 +113,13 @@
     'BasicAuth' is this script's elimination-grounded best-effort mapping (every other value is
     structurally incompatible with username+password auth except 'SqlAuth', which Microsoft's own
     worked example already confirms is used for SQL Authentication) - not a Microsoft-published
-    mapping, still flagged as an explicit VERIFY. 'SqlAuth' is the default because it is the
-    credential type Microsoft's own worked PowerShell example for this exact scan kind uses. See
-    README.md Section 11.
+    mapping, still flagged as an explicit VERIFY. Re-grounded 2026-11-30: DelegatedAuth is now
+    confirmed, by Microsoft's own named worked example, to back the portal's "Delegated auth" method
+    for Fabric/Power BI cross-tenant Service-Principal-plus-Entra-user delegation (a three-field
+    clientId/user/password shape with no Windows-domain-auth equivalent) - ruling it out on documented
+    purpose, not just shape, and leaving 'BasicAuth' as the sole remaining candidate. 'SqlAuth' is the
+    default because it is the credential type Microsoft's own worked PowerShell example for this exact
+    scan kind uses. See README.md Section 11.
 
 .PARAMETER DataSourceName
     Name for the registered data source object. Defaults to a sanitized form of -ServerEndpoint.
@@ -230,6 +234,11 @@
     - Credential - Create Or Replace (publishes the complete, authoritative CredentialType enum -
       confirmed exhaustive at eight values, none Windows-specific; re-grounded 2026-09-28):
       https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace
+    - Connect to your Microsoft Fabric tenant from Microsoft Purview in a different tenant (names the
+      portal's "Delegated auth" method as the Fabric/Power BI cross-tenant Service-Principal-plus-
+      Entra-user flow backing DelegatedAuth, ruling it out as a generic Windows-authentication
+      credential type; re-grounded 2026-11-30):
+      https://learn.microsoft.com/purview/register-scan-fabric-tenant-cross-tenant#delegated-authentication
 
     CONFIRMED 2026-09-26 - the -ScanRulesetName default ('SqlServerDatabase') was previously
     flagged VERIFY here; it is now grounded by the System Scan Rulesets - Get worked example
@@ -239,7 +248,8 @@
     Section 11 for the full writeup):
     - Which CredentialType enum value corresponds to "Windows Authentication" in the portal - this
       script's -CredentialType 'BasicAuth' default-alternative is now grounded by elimination against
-      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28), but remains an
+      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28) and strengthened
+      2026-11-30 by ruling out DelegatedAuth on documented purpose (not just shape), but remains an
       elimination argument, not a Microsoft-published mapping statement.
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

@@ -178,3 +178,16 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-11-30):** the Windows Authentication `CredentialType` VERIFY was
+narrowed further, still not closed. The 2026-09-28 pass had eliminated `DelegatedAuth` only on shape
+grounds ("app-ID-based"); this pass found Microsoft's own named worked example for it - "Connect to
+your Microsoft Fabric tenant from Microsoft Purview in a different tenant" (`README.md` §11/§12,
+`#19` reference) - confirming the portal's **Delegated auth** method is a dedicated, cross-tenant
+Fabric/Power BI flow (Service Principal Client ID + a Fabric-Administrator Entra user's
+username/password, with Entra app-registration and admin-consent prerequisites that have no
+on-premises Windows-domain-authentication equivalent). `DelegatedAuth` is now ruled out on documented
+purpose, not just its three-field (`clientId`/`user`/`password`) shape, leaving `BasicAuth` as the
+sole remaining structurally- and purpose-compatible candidate. Still open; re-close only on a
+Microsoft worked example or explicit statement naming the `CredentialType` value for Windows
+Authentication on `SqlServerDatabaseCredential` specifically.
