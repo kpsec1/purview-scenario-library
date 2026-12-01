@@ -178,3 +178,21 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-12-01):** the Windows Authentication `CredentialType` VERIFY was
+re-narrowed again, still not closed - and this pass found a genuine error in the prior narrowing
+rather than just adding to it. The 2026-09-28 elimination argument asserted `ServicePrincipal` and
+`DelegatedAuth` were both "app-ID-based," but a direct fetch of `DelegatedAuth`'s actual
+`DelegatedAuthCredentialProperties`/`KeyVaultSecretDelegatedAuthCredentialTypeProperties` schema
+(`README.md` §11, `#19` reference) shows its type properties are `user` and `password` - the same
+user+password shape as `BasicAuth`/`SqlAuth`, not an app-ID credential. A fresh fetch of
+**Credentials for source authentication in Microsoft Purview Data Map** (`README.md` §11, `#20`
+reference) - the portal's own canonical eight-item credential-type list - also showed "Basic
+authentication" and "Windows authentication" are named as two distinct, separately-described entries,
+which undercuts rather than supports treating `BasicAuth` as the Windows Authentication candidate.
+Matched one-to-one against the REST enum's eight values, `DelegatedAuth` is now the only remaining
+candidate by elimination, reversing the prior pass's preference for `BasicAuth`. The deploy script's
+`-CredentialType` `ValidateSet` now accepts `'DelegatedAuth'` alongside the previously-shipped
+`'SqlAuth'`/`'BasicAuth'`, with `'DelegatedAuth'` documented as this pass's preferred (still
+unconfirmed) candidate. Still open; re-close only on a Microsoft worked example or explicit statement
+naming the `CredentialType` value for Windows Authentication specifically.
