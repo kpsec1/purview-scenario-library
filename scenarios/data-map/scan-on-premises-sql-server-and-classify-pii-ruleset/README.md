@@ -115,8 +115,8 @@ sanitized form of the SQL Server instance's `-ServerEndpoint` in that scenario (
 ## 6. Configuration reference
 
 See `design.md` §4 for the full table (ruleset `kind`/`scanRulesetType`, default retained
-classifications, exclusion-list source, ruleset scope, reconciliation strategy, and exactly what is
-confirmed vs. still `VERIFY` about the name-vs-kind relationship for this source type).
+classifications, exclusion-list source, ruleset scope, and reconciliation strategy). Both the custom
+ruleset's `kind` and the System default ruleset's `name` for this source type are confirmed - see §11.
 
 | Parameter | Default | Notes |
 |---|---|---|
@@ -211,22 +211,26 @@ cost breakdown to quantify the exact savings.
   data source `kind` itself - consistent with the Azure SQL Database/Managed Instance siblings'
   simpler name-equals-kind pattern, **not** the Azure Synapse Analytics sibling's naming trap
   (`AzureSynapseSQL` name vs. `AzureSynapseWorkspace` kind, two different strings).
-- **VERIFY (still open, NOT resolved by this build): the System default scan rule set's literal
-  resource `name` for this source type.** The base scenario's own `README.md` §11 already flagged
-  this as unconfirmed (`-ScanRulesetName` default `'SqlServerDatabase'` is inferred from the
-  "system ruleset name == data source kind" pattern, not confirmed by a worked example). This build
-  confirmed the ruleset **`kind`** (above) but found no worked example anywhere - despite searching
-  specifically for one - pairing a literal `scanRulesetName: "SqlServerDatabase"` with
-  `scanRulesetType: "System"` in a live scan object. The one worked scan-creation example this build
-  found (`New-AzPurviewSqlServerDatabaseCredentialScanObject`) uses an arbitrary custom ruleset name,
-  `'SqlServer'`, not the System default, so it doesn't close this gap either way. `deploy/
-  Remove-PiiOnlyScanRuleset.ps1`'s `-RevertToRulesetName` default (`'SqlServerDatabase'`) is
-  therefore still an inherited best-effort default, not an independently confirmed one - precisely
-  the distinction `design.md` §2 goal 6 draws out. Confirm the real name (Purview portal →
-  **Management Center → Scan rule sets → System** tab → filter by source type) before relying on the
-  default in an unattended pipeline - a wrong name fails the scan loudly (400/404) rather than
-  silently under-classifying, so the blast radius of shipping this unconfirmed default is bounded,
-  but should still be closed.
+- **~~VERIFY~~ CONFIRMED (maintenance pass, 2026-12-02) - the System default scan rule set's literal
+  resource `name` for this source type.** This build confirmed the custom ruleset's **`kind`** (above)
+  but, at the time, found no worked example pairing a literal `scanRulesetName: "SqlServerDatabase"`
+  with `scanRulesetType: "System"` in a live scan object, so this bullet originally left the System
+  ruleset's `name` as an open `VERIFY` inherited from the base scenario. The base scenario's own
+  `README.md` §11 has since closed that exact question (confirmed 2026-09-26) via the Microsoft Learn
+  **System Scan Rulesets - Get** REST reference's own worked example: its
+  `GET .../systemScanRulesets/datasources/AzureStorage` sample returns
+  `{"kind": "AzureStorage", "scanRulesetType": "System", "id": "systemscanrulesets/AzureStorage",
+  "name": "AzureStorage"}`, establishing that a system scan ruleset's `name` is always identical to
+  its `kind` and that `id` is always `systemscanrulesets/{kind}`. `SqlServerDatabase` is a documented
+  `DataSourceType` enum value in that same REST schema (confirmed directly against the
+  `SqlServerDatabaseSystemScanRuleset` definition, which shares the identical `id`/`kind`/`name` shape
+  as every other `SystemScanRuleset` variant), so the on-premises SQL Server system scan ruleset is
+  `{"kind": "SqlServerDatabase", "scanRulesetType": "System",
+  "id": "systemscanrulesets/SqlServerDatabase", "name": "SqlServerDatabase"}`. `deploy/
+  Remove-PiiOnlyScanRuleset.ps1`'s `-RevertToRulesetName` default (`'SqlServerDatabase'`) is therefore
+  correct as shipped, not merely an inherited best-effort default - this closes the distinction
+  `design.md` §2 goal 6 drew out between the (already-confirmed) `kind` and the (then-open) `name`
+  [[16]](#references).
 - **Grounding method note (repo-wide relevance): this build's execution environment reached
   `learn.microsoft.com` directly** via the Microsoft Learn MCP tool, with no `EGRESS_BLOCKED`
   restriction encountered - unlike every recent fragment noted in `PROGRESS.md`'s own "Blocked /
@@ -313,8 +317,9 @@ cost breakdown to quantify the exact savings.
     ruleset reference) -
     <https://learn.microsoft.com/rest/api/purview/scanningdataplane/scans/create-or-replace>
 12. `scenarios/data-map/scan-on-premises-sql-server-and-classify/` (base scenario this fragment
-    extends; confirms `SqlServerDatabaseCredential` as the only compatible scan kind, and discloses
-    the System-ruleset-name VERIFY this scenario inherits unresolved) - this repository.
+    extends; confirms `SqlServerDatabaseCredential` as the only compatible scan kind, and - as of its
+    own 2026-09-26 correction - the System default scan ruleset's literal `name` for this source
+    type; see reference 16) - this repository.
 13. Audit logs, diagnostics, and activity history in Microsoft Purview governance portal (confirms
     "Scan rule set: Create/Update/Delete" as an audited Management-category event) -
     <https://learn.microsoft.com/purview/data-gov-classic-audit-logs-diagnostics#audit-event-categories>
@@ -328,9 +333,17 @@ cost breakdown to quantify the exact savings.
     scenarios this fragment mirrors - pattern precedent for the live-Types-API exclusion-list
     design, the reconcile-not-reconstruct scan update, and the name-vs-kind independent-verification
     discipline) - this repository.
+16. System Scan Rulesets - Get REST API reference (API version 2023-09-01; its worked example for
+    `dataSourceType: AzureStorage` returns `{"kind": "AzureStorage", "scanRulesetType": "System",
+    "id": "systemscanrulesets/AzureStorage", "name": "AzureStorage"}`, confirming a system scan
+    ruleset's `name` is always identical to its `kind`; `SqlServerDatabase` is a documented
+    `DataSourceType` enum value and `SqlServerDatabaseSystemScanRuleset` shares the identical
+    `id`/`kind`/`name` shape as every other `SystemScanRuleset` variant in the same schema; direct
+    fetch, maintenance pass 2026-12-02) -
+    <https://learn.microsoft.com/rest/api/purview/scanningdataplane/system-scan-rulesets/get>
 
 > Re-verify all links, API versions, and REST body shapes against current Microsoft Learn before a
-> customer-facing deployment. One VERIFY remains open in §11 (the System default scan rule set's
-> literal resource `name` for this source type, inherited unresolved from the base scenario) and
-> should be closed against a pilot tenant or the Purview portal's own Scan rule sets → System tab
-> before production use.
+> customer-facing deployment. The System default scan rule set's literal resource `name` VERIFY was
+> closed in this maintenance pass (2026-12-02); the Types API pagination VERIFY and the Windows
+> Authentication `CredentialType` VERIFY remain open in §11 and should be closed against a pilot
+> tenant before production use.

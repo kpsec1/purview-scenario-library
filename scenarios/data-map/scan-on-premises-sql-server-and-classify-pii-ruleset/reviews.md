@@ -197,3 +197,19 @@ required changes, both specifically calling out this build's stronger-than-usual
 grounding did and did not resolve. No Fail verdicts. This is the fourth and last of this repo's Data
 Map PII-only scan rule set scenarios - no further "apply this pattern to source type X" follow-up
 remains open. Fragment meets `AGENTS.md` §9's definition of done.
+
+---
+
+## Addendum (maintenance pass, 2026-12-02)
+
+The Red Team #1 finding above (the `kind`-vs-`name` conflation risk) is now partially moot: the
+System default scan rule set's literal resource `name` - the half of that finding this scenario left
+as an open `VERIFY` inherited from the base scenario - was independently confirmed by the base
+scenario's own later fragment on 2026-09-26 (Microsoft Learn's **System Scan Rulesets - Get** REST
+reference, whose worked example shows a system scan ruleset's `name` is always identical to its
+`kind`). That confirmation had not been propagated into this sibling scenario's own files. This
+maintenance pass closes the gap: `design.md` §1/§2 goal 6, `README.md` §11/§12, `rollback.md` Stage 1,
+and both `deploy/*.ps1` scripts' comment-based help now state the `name` as confirmed rather than
+open, citing the base scenario's grounding directly rather than re-deriving it. No code logic
+changed - `-RevertToRulesetName`'s default (`'SqlServerDatabase'`) was already correct as shipped;
+only the open-VERIFY framing around it was stale. No new Fix/Fail raised by this correction.
