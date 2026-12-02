@@ -3405,6 +3405,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   comments still stated it as an open, unresolved VERIFY - stale relative to the base scenario's own
   fix, now corrected in place to cite the confirmed literal rather than re-flag it. No script logic
   changed; `-RevertToRulesetName`'s default (`'SqlServerDatabase'`) was already correct as shipped.
+  `6d0687b` - 2026-12-02.
 - [x] RESOLVED (2026-09-25, commit `3abedf3`): a later build reached `learn.microsoft.com` directly
   (Microsoft Learn MCP tool, no `EGRESS_BLOCKED`) and fetched the Scan Rulesets - Create Or Replace
   REST reference page in full
