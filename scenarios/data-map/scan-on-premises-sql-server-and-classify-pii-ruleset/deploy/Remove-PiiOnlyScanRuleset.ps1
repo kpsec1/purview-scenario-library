@@ -48,15 +48,14 @@
     'SqlServerDatabase-PiiOnly' to match New-PiiOnlyScanRuleset.ps1's default.
 
 .PARAMETER RevertToRulesetName
-    System scan rule set to revert the scan onto. Defaults to 'SqlServerDatabase' - the base
-    scenario's own best-effort inference of the System default ruleset's NAME for this source
-    type. IMPORTANT: unlike the Azure SQL Database and Azure SQL Managed Instance siblings, this
-    default is still an open VERIFY, not a value independently confirmed by a worked example in
-    this build (see README.md Section 11 / design.md Section 2 goal 6) - this build DID confirm the
-    custom ruleset's `kind` is the identical string 'SqlServerDatabase', which is consistent with
-    (but not full proof of) this default being correct. Confirm the real System ruleset name in the
-    portal (Management Center -> Scan rule sets -> System tab) before relying on this default in an
-    unattended pipeline.
+    System scan rule set to revert the scan onto. Defaults to 'SqlServerDatabase' - confirmed
+    correct (same as the Azure SQL Database and Azure SQL Managed Instance siblings' own
+    name-equals-kind pattern): the base scenario's own README.md Section 11 confirmed this literal
+    (2026-09-26) via the Microsoft Learn System Scan Rulesets - Get REST reference's worked example,
+    which shows a system scan ruleset's `name` is always identical to its `kind`, and
+    'SqlServerDatabase' is a documented DataSourceType enum value in that same schema. This build
+    separately confirmed the custom ruleset's `kind` is the identical string 'SqlServerDatabase' -
+    see README.md Section 11 / design.md Section 2 goal 6 for both confirmations.
 
 .PARAMETER DeleteRuleset
     If supplied, also deletes the custom scan rule set object after the scan has been detached

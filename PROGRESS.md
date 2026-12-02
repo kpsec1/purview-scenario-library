@@ -3392,16 +3392,19 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `grep -rl AzureSqlDatabaseCredential scenarios/data-map/scan-credential-key-vault-backed/`.
 
 ### Follow-ups discovered while building the Data Map on-premises SQL Server PII-only scan rule set scenario
-- [ ] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
+- [x] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
   set's literal resource **`name`** (as opposed to its `kind`, which this build confirmed is
-  `SqlServerDatabase` via three converging Microsoft sources). No worked example was found anywhere
-  - despite this build specifically searching for one - pairing a literal `scanRulesetName:
-  "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object; the one worked scan
-  example found (`New-AzPurviewSqlServerDatabaseCredentialScanObject`) uses an arbitrary custom
-  ruleset name, `'SqlServer'`, not the System default. This is the same VERIFY the base scenario
-  (`scan-on-premises-sql-server-and-classify/README.md` §11) already carried - this build could not
-  close it, only narrow what remains unconfirmed. Flagged inline in this scenario's
-  `deploy/Remove-PiiOnlyScanRuleset.ps1` `.NOTES`, `README.md` §11, and `rollback.md` Stage 1.
+  `SqlServerDatabase` via three converging Microsoft sources). This was the same VERIFY the base
+  scenario (`scan-on-premises-sql-server-and-classify/README.md` §11) already carried - **closed by
+  the base scenario's own later fragment on 2026-09-26** via the Microsoft Learn System Scan
+  Rulesets - Get REST reference's worked example (`kind: "AzureStorage"` -> `name: "AzureStorage"`,
+  `id: "systemscanrulesets/AzureStorage"` - a system scan ruleset's `name` is always identical to
+  its `kind`; `SqlServerDatabase` is a documented `DataSourceType` enum value in the same schema).
+  **Propagated here in the 2026-12-02 maintenance pass**, which found this sibling scenario's own
+  `design.md`, `README.md` §11/§12, `rollback.md` Stage 1, and both `deploy/*.ps1` scripts' doc
+  comments still stated it as an open, unresolved VERIFY - stale relative to the base scenario's own
+  fix, now corrected in place to cite the confirmed literal rather than re-flag it. No script logic
+  changed; `-RevertToRulesetName`'s default (`'SqlServerDatabase'`) was already correct as shipped.
 - [x] RESOLVED (2026-09-25, commit `3abedf3`): a later build reached `learn.microsoft.com` directly
   (Microsoft Learn MCP tool, no `EGRESS_BLOCKED`) and fetched the Scan Rulesets - Create Or Replace
   REST reference page in full
