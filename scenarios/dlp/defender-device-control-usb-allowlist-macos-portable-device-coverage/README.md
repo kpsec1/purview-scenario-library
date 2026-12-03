@@ -281,8 +281,15 @@ is operational: reviewing and maintaining up to two additional approved-device l
   published sample. Microsoft's Clause reference table is presented as one flat, family-unscoped
   list (a materially stronger starting position than the ambiguity the Windows WPD-coverage
   sibling had to flag for `SerialNumberId`/`VID_PID`), but this is not the same as a direct worked
-  example. `validate/Test-MacPortableDeviceCoverage.ps1` checks `approvedPortableDevices` entries
-  as `[WARN]`, not `[PASS]`/`[FAIL]`, pending confirmation.
+  example. **Re-grounded 2026-12-03** (maintenance pass, Microsoft Learn MCP + direct fetch of
+  every file in the GitHub samples directory): all 15 files currently published under
+  `macOS/policy/samples` were enumerated, and the three that scope a group to `portable_devices`
+  (`audit_mobile_devices.json`, `deny_mobile_devices.json`, `deny_debug_on_android.json`) were
+  fetched directly - each matches that family with a bare `primaryId` clause only, with no
+  `serialNumber` clause on the same group. Still no Microsoft-published sample pairs the two.
+  Remains open; re-open for a fresh pass only if Microsoft publishes a new sample or worked
+  example for this combination. `validate/Test-MacPortableDeviceCoverage.ps1` checks
+  `approvedPortableDevices` entries as `[WARN]`, not `[PASS]`/`[FAIL]`, pending confirmation.
 - **A device without a readable serial number cannot be allowlisted for the Apple or Portable
   families** - same scope boundary the parent scenario already carries for removable media
   (`README.md` §11 there), and the same reason this fragment doesn't attempt `vendorId`/`productId`
