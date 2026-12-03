@@ -3700,7 +3700,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Re-grounded the `defender-device-control-usb-allowlist-macos-portable-device-coverage`
-  `serialNumber`/`portable_devices` worked-example VERIFY** - commit `PENDING` - 2026-12-03.
+  `serialNumber`/`portable_devices` worked-example VERIFY** - commit `fd6cc49` - 2026-12-03.
   Maintenance pass: loaded the Microsoft Learn MCP tool and re-fetched the macOS Device Control
   Clause reference (unchanged - still one flat, family-unscoped table), then used `WebFetch` to
   enumerate every file currently in the Microsoft-published GitHub samples directory
