@@ -292,7 +292,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   Microsoft's Clause reference table is unscoped by device family (a stronger starting position than
   the Windows WPD-coverage sibling's own equivalent VERIFY), but this is not the same as a worked
   example. `validate/Test-MacPortableDeviceCoverage.ps1` checks this as `[WARN]`, not `[PASS]`,
-  pending confirmation - see that scenario's `README.md` §11.
+  pending confirmation - see that scenario's `README.md` §11. **Re-grounded 2026-12-03**
+  (maintenance pass, Microsoft Learn MCP + direct fetch of all 15 files in the GitHub
+  `macOS/policy/samples` directory): the three portable/mobile-scoped samples
+  (`audit_mobile_devices.json`, `deny_mobile_devices.json`, `deny_debug_on_android.json`) each
+  scope their group to `portable_devices` via a bare `primaryId` clause only, with no
+  `serialNumber` clause on that group. No sample in the current directory pairs the two. Remains
+  open - a pilot tenant or a future Microsoft-published sample is still needed to close it;
+  `design.md` §6 and `README.md` §11 updated in place with this finding rather than re-opened as
+  a fresh item.
 - [x] Consider `vendorId`/`productId` compound matching for the Apple and Portable families too (not
   just Bluetooth, above) once the per-device, dynamic-sub-group `groupId`-clause-nesting idempotency
   model is independently verified against a pilot tenant - same deferred complexity already tracked
@@ -3691,6 +3699,23 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Re-grounded the `defender-device-control-usb-allowlist-macos-portable-device-coverage`
+  `serialNumber`/`portable_devices` worked-example VERIFY** - commit `PENDING` - 2026-12-03.
+  Maintenance pass: loaded the Microsoft Learn MCP tool and re-fetched the macOS Device Control
+  Clause reference (unchanged - still one flat, family-unscoped table), then used `WebFetch` to
+  enumerate every file currently in the Microsoft-published GitHub samples directory
+  (`github.com/microsoft/mdatp-devicecontrol/tree/main/macOS/policy/samples` - 15 files) and
+  fetched the three that scope a group to `portable_devices`
+  (`audit_mobile_devices.json`, `deny_mobile_devices.json`, `deny_debug_on_android.json`) directly.
+  Each matches `portable_devices` with a bare `primaryId` clause only; none adds a `serialNumber`
+  clause to that group. Conclusion: this is a genuinely exhaustive check of the current sample
+  library (not merely the search-indexed subset the original build had checked), and it still
+  finds no Microsoft-published worked example pairing the two - the VERIFY stays open rather than
+  being guessed closed. Updated `README.md` §11, `design.md` §6, and this file's own tracking
+  bullet (follow-ups section, "Defender for Endpoint device control macOS Apple/Portable/Bluetooth
+  coverage scenario") with the dated finding so a future pass knows this exact check was already
+  run and doesn't need to repeat it against today's sample set. Doc-only correction - no code
+  change, no new four-lens review round per `AGENTS.md` §6.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network

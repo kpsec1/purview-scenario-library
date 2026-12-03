@@ -124,7 +124,18 @@ also unscoped by device family but the *page's structure itself* left open wheth
 suggests `serialNumber` is *excluded* for `portable_devices`. However, this build's grounding pass
 found a directly-confirmed worked example only for `apple_devices`
 (`audit_all_apple_devices_except_serial_numbers.json`) - none was found pairing `serialNumber` with
-a `portable_devices`-scoped group specifically. Per `AGENTS.md` §4, this fragment uses
+a `portable_devices`-scoped group specifically. **Re-grounded 2026-12-03** (maintenance pass,
+Microsoft Learn MCP + direct fetch of every file in the GitHub samples directory): the Clause
+reference table is unchanged (still one flat, family-unscoped list). All 15 files currently in
+`macOS/policy/samples` were enumerated, and the three portable/mobile-device-relevant ones
+(`audit_mobile_devices.json`, `deny_mobile_devices.json`, `deny_debug_on_android.json`) were
+fetched directly - each scopes its group to `portable_devices` (and, for the first two, also
+`apple_devices`) via a bare `primaryId` clause only; none adds a `serialNumber` clause to that
+group. No sample in the directory pairs `serialNumber` with a `portable_devices`-scoped group.
+This is not new counter-evidence (nothing suggests the pairing is invalid), just confirmation that
+the directly-confirmed worked example this VERIFY asks for still doesn't exist in Microsoft's
+published samples - the gap stays open for a pilot-tenant check rather than being resolved by
+further Microsoft Learn research. Per `AGENTS.md` §4, this fragment uses
 `serialNumber` for Portable devices (consistent with the flat, unscoped clause table and with this
 scenario's own Apple-device precedent) but flags it as an open `VERIFY` in `README.md` §11 and
 checks it as `[WARN]` in `validate/Test-MacPortableDeviceCoverage.ps1`, rather than asserting it as
