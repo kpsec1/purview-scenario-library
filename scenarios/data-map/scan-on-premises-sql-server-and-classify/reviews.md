@@ -178,3 +178,11 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-12-04):** the Windows Authentication `CredentialType` VERIFY was
+re-grounded again, still not closed. The Az.Purview PowerShell module's .NET model reference for
+`SqlServerDatabaseCredentialScan.CredentialType` (`README.md` §11, `#19` reference) publishes a
+scan-kind-scoped enum of exactly five values (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/
+`AmazonARN`) - narrower than the general eight-value Credential API enum, but still with no
+Windows-specific entry. This tightens the elimination argument without changing its conclusion or
+its status. Still open; re-close only on a Microsoft worked example or explicit statement.

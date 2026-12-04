@@ -322,6 +322,18 @@ same consumption-based billing applies regardless of where the SHIR runs.
   for a Windows Authentication deployment without confirming against a pilot tenant first. Remains
   open; re-close only if Microsoft publishes a worked example or an explicit statement naming the
   `CredentialType` value for Windows Authentication specifically.
+  **Re-grounded 2026-12-04** (Microsoft Learn MCP, maintenance pass): checked a surface this
+  scenario hadn't previously cited - the Az.Purview PowerShell module's .NET model reference for
+  `SqlServerDatabaseCredentialScan.CredentialType`, specifically the scan-kind-scoped
+  `SqlServerDatabaseCredentialType` property on `IExpandingResourceScanPropertiesResourceTypes`.
+  Its `PSArgumentCompleter` attribute publishes a *narrower*, type-scoped enum than the
+  general-purpose Credential REST API's eight values: exactly `AccountKey` / `ServicePrincipal` /
+  `BasicAuth` / `SqlAuth` / `AmazonARN` - five values, confirming this SQL Server Database scan
+  kind doesn't even surface `ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity` as candidates for
+  it, which tightens (but doesn't change) the elimination argument - still no entry named or
+  described as Windows-specific, so this remains an elimination result, not a Microsoft-published
+  mapping statement [[19]](#references). Re-close only on a Microsoft worked example or explicit
+  statement naming the value for Windows Authentication.
 - **~~The credential object and~~ the SHIR software install remain portal-only. CORRECTED
   2026-09-16 - the credential half of this claim was wrong.** This build concluded that no
   documented REST endpoint existed for creating a Purview credential object. It does: **Credential**
@@ -377,9 +389,11 @@ same consumption-based billing applies regardless of where the SHIR runs.
 16. Data governance roles and permissions in Microsoft Purview (classic Data Map role vocabulary) - <https://learn.microsoft.com/purview/data-gov-classic-permissions>
 17. `scenarios/data-map/scan-azure-sql-and-classify/`, `scan-azure-sql-managed-instance-and-classify/`, `scan-azure-synapse-and-classify/` - the three sibling scenarios this fragment extends; see their README.md/design.md for shared reasoning not repeated here.
 18. Credential - Create Or Replace (REST reference, API version 2023-09-01 - publishes the complete, authoritative `CredentialType` enum with a one-line description per value: `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`, `ConsumerKeyAuth`, `DelegatedAuth`, `ManagedIdentity`; no Windows-specific value exists) - <https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace>
+19. `SqlServerDatabaseCredentialScan.CredentialType` / `IExpandingResourceScanPropertiesResourceTypes.SqlServerDatabaseCredentialType` (Az.Purview PowerShell module .NET model reference - `PSArgumentCompleter` publishes the scan-kind-scoped enum as exactly `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`; no Windows-specific value exists) - <https://learn.microsoft.com/dotnet/api/microsoft.azure.powershell.cmdlets.purviewdata.models.sqlserverdatabasecredentialscan.credentialtype>
 
 > Re-verify all links and the one remaining VERIFY item in §11 (Windows Authentication's
 > `CredentialType` value) against current Microsoft Learn before a customer-facing deployment - the
 > Data Map REST surface is explicitly called out by Microsoft as evolving. The system scan rule set
 > name VERIFY was closed 2026-09-26; the Windows Authentication `CredentialType` VERIFY was narrowed
-> (elimination against the complete enum) but remains open as of 2026-09-28.
+> (elimination against the complete enum) on 2026-09-28 and re-grounded against the scan-kind-scoped
+> PowerShell model enum on 2026-12-04, but remains open.

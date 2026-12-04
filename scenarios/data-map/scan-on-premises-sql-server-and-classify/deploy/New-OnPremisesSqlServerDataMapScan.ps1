@@ -230,6 +230,11 @@
     - Credential - Create Or Replace (publishes the complete, authoritative CredentialType enum -
       confirmed exhaustive at eight values, none Windows-specific; re-grounded 2026-09-28):
       https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace
+    - SqlServerDatabaseCredentialScan.CredentialType (Az.Purview PowerShell module .NET model
+      reference - publishes a scan-kind-scoped enum of exactly five values, AccountKey /
+      ServicePrincipal / BasicAuth / SqlAuth / AmazonARN, none Windows-specific; re-grounded
+      2026-12-04):
+      https://learn.microsoft.com/dotnet/api/microsoft.azure.powershell.cmdlets.purviewdata.models.sqlserverdatabasecredentialscan.credentialtype
 
     CONFIRMED 2026-09-26 - the -ScanRulesetName default ('SqlServerDatabase') was previously
     flagged VERIFY here; it is now grounded by the System Scan Rulesets - Get worked example
@@ -239,7 +244,8 @@
     Section 11 for the full writeup):
     - Which CredentialType enum value corresponds to "Windows Authentication" in the portal - this
       script's -CredentialType 'BasicAuth' default-alternative is now grounded by elimination against
-      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28), but remains an
+      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28) and against the
+      narrower, scan-kind-scoped PowerShell model enum (re-grounded 2026-12-04), but remains an
       elimination argument, not a Microsoft-published mapping statement.
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

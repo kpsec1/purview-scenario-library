@@ -2959,6 +2959,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
   `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
   only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
+  **Re-grounded 2026-12-04** (Microsoft Learn MCP, maintenance pass): checked a surface not
+  previously cited - the Az.Purview PowerShell module's .NET model reference for
+  `SqlServerDatabaseCredentialScan.CredentialType` (the scan-kind-scoped
+  `SqlServerDatabaseCredentialType` property). Its `PSArgumentCompleter` publishes a narrower
+  five-value enum (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`) than the
+  general eight-value Credential REST API enum, tightening the elimination argument but still
+  naming no Windows-specific value. `scan-on-premises-sql-server-and-classify`'s `README.md` §11/§12
+  ref [19], `reviews.md` maintenance addendum, and the deploy script's `.NOTES` block updated with
+  this citation. Still open; re-close only on a Microsoft worked example or explicit statement.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
