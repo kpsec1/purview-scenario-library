@@ -49,6 +49,18 @@ Eighteen Purview modules, organized the way Microsoft organizes them:
 **Risk & Compliance** - Data Lifecycle Management (9) · eDiscovery (8) · Compliance Manager (6) · Records Management (5) · Communication Compliance (4) · Audit (4) · Information Barriers (3)
 **Cross-cutting** - Licensing matrix · RBAC model · Graph/PowerShell automation surface · Migration
 
+> **Product-direction note (Data Governance pillar):** Microsoft Purview Unified Catalog and the
+> classic Microsoft Purview data governance capabilities (Data Map, Data Estate Insights, Data
+> Quality, Data Lineage) are being retired and consolidated into Microsoft Fabric - new data
+> governance accounts can no longer be created, and existing ones stay in maintenance mode through
+> **November 12, 2027**. This does *not* affect Purview's data security and compliance capabilities
+> (DLP, Insider Risk, eDiscovery, Information Protection, etc.), which Microsoft continues to invest
+> in. Scenarios under `scenarios/data-map/`, `scenarios/unified-catalog/`, `scenarios/data-quality/`,
+> and `scenarios/data-lineage/` remain accurate reference material for tenants already on these
+> capabilities, but new deployments should plan the Fabric transition - see the
+> [Microsoft Purview data governance retirement announcement](https://aka.ms/DG-Deprecation) and
+> [Data governance with Microsoft Purview](https://learn.microsoft.com/purview/data-governance-overview).
+
 See the live coverage matrix in [`PROGRESS.md`](PROGRESS.md).
 
 ## How every scenario ships
