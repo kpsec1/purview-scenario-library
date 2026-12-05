@@ -3691,6 +3691,32 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Fixed a repo-wide accuracy gap: root `README.md` didn't disclose the Microsoft Purview
+  data governance retirement** - commit `feb723a` - 2026-12-05.
+  Maintenance pass (error fix, not a VERIFY closure): Microsoft Learn now carries an "Important"
+  retirement banner on essentially every Data Governance article (confirmed via `microsoft_docs_search`
+  across `purview/data-governance-overview`, `purview/data-governance-plan`,
+  `purview/unified-catalog`, `purview/unified-catalog-application-card`,
+  `purview/unified-catalog-governance-domains`, `purview/legacy/use-microsoft-purview-governance-portal`,
+  and others) - Microsoft Purview Unified Catalog and the classic data governance capabilities
+  (Data Map, Data Estate Insights, Data Quality, Data Lineage) are being retired and consolidated
+  into Microsoft Fabric: new data governance accounts can no longer be created, and existing ones
+  stay in maintenance mode through **November 12, 2027**. Purview's data security and compliance
+  capabilities (DLP, Insider Risk, eDiscovery, Information Protection, etc.) are explicitly
+  unaffected. A repo-wide search (`grep -i "retir\|Fabric\|maintenance mode"`) found this material
+  fact was not disclosed anywhere in the repo - not in `README.md`'s "What's covered" coverage
+  summary, not in `docs/licensing-matrix.md`. Given the "fix exactly one concrete error, don't
+  batch" maintenance rule, corrected the single highest-leverage spot: added a scoped
+  "Product-direction note (Data Governance pillar)" callout directly under the coverage-matrix
+  line in `README.md`, grounded in the
+  [retirement announcement](https://aka.ms/DG-Deprecation) and
+  [Data governance with Microsoft Purview](https://learn.microsoft.com/purview/data-governance-overview),
+  clarifying that the `data-map/`, `unified-catalog/`, `data-quality/`, and `data-lineage/`
+  scenarios remain accurate for tenants already on these capabilities but that new deployments
+  should plan the Fabric transition. Did **not** touch the individual Data Governance scenario
+  folders or `docs/licensing-matrix.md` in this pass - that is a larger, multi-file follow-up
+  outside this run's one-fix scope, left for a future maintenance pass to pick up by re-running
+  the same repo-wide grep this pass used.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
