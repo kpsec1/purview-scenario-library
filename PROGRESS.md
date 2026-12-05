@@ -3692,7 +3692,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Fixed a repo-wide accuracy gap: root `README.md` didn't disclose the Microsoft Purview
-  data governance retirement** - commit `PENDING` - 2026-12-05.
+  data governance retirement** - commit `feb723a` - 2026-12-05.
   Maintenance pass (error fix, not a VERIFY closure): Microsoft Learn now carries an "Important"
   retirement banner on essentially every Data Governance article (confirmed via `microsoft_docs_search`
   across `purview/data-governance-overview`, `purview/data-governance-plan`,
