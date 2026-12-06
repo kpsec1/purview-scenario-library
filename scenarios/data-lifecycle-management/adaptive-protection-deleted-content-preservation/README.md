@@ -208,12 +208,20 @@ relevant (independent hold or a Microsoft Support restore request) **before** di
   **Insider Risk Management Admins** role group could disable proactive preservation to cover
   their own tracks. Keep membership in those role groups minimal and separate from the population
   Adaptive Protection monitors - standard least-privilege practice (`docs/rbac-model.md` §2), but
-  worth stating explicitly here given the direct consequence. Whether this specific configuration
-  change is captured in Insider Risk Management's own internal audit log (viewable by the
-  **Insider Risk Management Auditors** role [[3]](#references)) is not confirmed - that log has no
-  documented Graph/REST query API this library has found (a known, tracked gap - see
-  `PROGRESS.md`), so it cannot be folded into this scenario's own audit-evidence script even if it
-  does capture the event.
+  worth stating explicitly here given the direct consequence. **CONFIRMED (re-grounded
+  2026-12-06, narrowing the prior VERIFY):** Microsoft's own Insider Risk Management audit log
+  reference states plainly that the log "isn't associated with the Microsoft 365 audit log" -
+  it's an independent, portal-view/CSV-export-only system, and no Graph/REST query API for it is
+  documented anywhere on that page [[8]](#references) (the same absence already confirmed for a
+  different scenario in `scenarios/insider-risk/irm-case-escalation-to-ediscovery/README.md` §8 -
+  a second, independent citation of the same gap). So it cannot be folded into this scenario's own
+  audit-evidence script regardless of the answer to the question below. **Still open (pilot
+  tenant):** whether disabling *this specific* toggle is actually within that log's tracked scope
+  in the first place - the toggle is configured under the Data Lifecycle Management solution's own
+  Settings page (§3), not under Insider Risk Management's Settings page, and Microsoft's
+  documented scope ("actions taken on Insider Risk Management features" across Policies, Cases,
+  Alerts, **Settings**, Users, and Notice templates [[8]](#references)) doesn't call out this
+  cross-solution toggle either way.
 - **No real-time alert fires when this control preserves an item.** Unlike a DLP incident report,
   there is no push notification - an analyst only learns about it by querying the audit log (§7)
   or reviewing the evidence CSV. For anything beyond periodic review, forward
@@ -264,6 +272,10 @@ relevant (independent hold or a Microsoft Support restore request) **before** di
 6. `docs/licensing-matrix.md` §2 (Adaptive Protection licensing row)
 7. `docs/rbac-model.md` §4 (Insider Risk Management/Adaptive Protection role groups), §6 (Exchange
    Online audit-search role dependency)
+8. Review activities with the Insider Risk Management audit log (independence from the Microsoft
+   365 audit log, portal-view/CSV-export-only, tracked activity areas including Settings, no
+   documented Graph/REST query API) - <https://learn.microsoft.com/purview/insider-risk-management-audit-log>
+   - directly fetched 2026-12-06 during a maintenance pass.
 
 > Re-verify all links and the preview status against current Microsoft Learn before a
 > customer-facing deployment. The role-group question is resolved against documentation (§3/§11)
