@@ -796,14 +796,22 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `SourceFileName` best-effort from the general Search-UnifiedAuditLog schema, not a worked
   Microsoft example for these two Operations specifically. The raw `AuditData` JSON column is
   always preserved regardless.
-- [ ] VERIFY (pilot tenant or a future Microsoft Learn pass): whether disabling the "Adaptive
-  protection in Data Lifecycle Management" toggle (or any other admin action on it) is captured in
-  Insider Risk Management's own internal audit log (viewable by the Insider Risk Management
-  Auditors role) - not confirmed either way, and that log has no documented Graph/REST query API
-  this library has found (the same gap already tracked for a different scenario - see the
-  `irm-case-escalation-to-ediscovery` follow-ups near the top of this file). Resolving either half
-  would let `adaptive-protection-deleted-content-preservation/README.md` §11's self-sabotage
-  finding state a concrete detection mechanism instead of an open gap.
+- [ ] VERIFY narrowed 2026-12-06 (Microsoft Learn MCP, maintenance pass): whether disabling the
+  "Adaptive protection in Data Lifecycle Management" toggle (or any other admin action on it) is
+  captured in Insider Risk Management's own internal audit log (viewable by the Insider Risk
+  Management Auditors role). This pass directly fetched
+  `https://learn.microsoft.com/purview/insider-risk-management-audit-log` and **confirmed** one
+  half of the original two-part question: the log "isn't associated with the Microsoft 365 audit
+  log" and has no documented Graph/REST query API anywhere on that page (the same absence already
+  tracked for `irm-case-escalation-to-ediscovery` near the top of this file - a second, independent
+  citation of the same gap, not a re-investigation). The **other half remains genuinely open**:
+  Microsoft documents the log's tracked activity areas (Policies, Cases, Alerts, Settings, Users,
+  Notice templates) but never states whether a toggle hosted under the *Data Lifecycle Management*
+  solution's own Settings page (rather than Insider Risk Management's Settings page) falls within
+  that scope. Updated `adaptive-protection-deleted-content-preservation/README.md` §11 (new
+  citation [8]) and `reviews.md` (maintenance addendum). Re-close only on a pilot-tenant test or a
+  future Microsoft statement naming this specific cross-solution toggle. **Narrowing applied in
+  commit `9ab208e` - 2026-12-06.**
 - [x] Consider a Data Lifecycle Management follow-up scenario for **Priority Cleanup** - a
   different DLM feature that also applies retention labels internally and can override holds to
   reclaim disk space or permanently delete sensitive information - explicitly out of scope for

@@ -157,3 +157,18 @@ in that procedure, despite the toggle's UI location. `README.md` §3/§11 have b
 place to state this as the documented answer rather than an open question, while still flagging
 that documentation coverage of an admin UI permission gate is not the same as a live-tenant test -
 worth a pilot-tenant spot check before relying on it operationally.
+
+## Correction addendum (2026-12-06)
+
+Finding 2 above ("A privileged Elevated-risk user can destroy their own evidence...") disclosed
+that the Insider Risk Management audit log "has no documented Graph/REST API" without a direct
+citation. A scheduled maintenance pass re-fetched
+`https://learn.microsoft.com/purview/insider-risk-management-audit-log` directly and confirmed
+this half of the claim in Microsoft's own words: the log "isn't associated with the Microsoft 365
+audit log" and is a portal-view/CSV-export-only system - no Graph/REST query endpoint is mentioned
+anywhere on the page. `README.md` §11 updated from an unsourced claim to a directly-cited one
+(ref [8]). The other half of that finding's disclosure - whether disabling this specific,
+cross-solution toggle is actually within the log's tracked scope - remains a genuinely open,
+pilot-tenant-only question; Microsoft's page documents the log's tracked activity *areas*
+(Policies, Cases, Alerts, Settings, Users, Notice templates) but never calls out this particular
+Data-Lifecycle-Management-hosted toggle by name, so this pass narrows rather than closes that half.
