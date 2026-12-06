@@ -810,7 +810,8 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   solution's own Settings page (rather than Insider Risk Management's Settings page) falls within
   that scope. Updated `adaptive-protection-deleted-content-preservation/README.md` §11 (new
   citation [8]) and `reviews.md` (maintenance addendum). Re-close only on a pilot-tenant test or a
-  future Microsoft statement naming this specific cross-solution toggle.
+  future Microsoft statement naming this specific cross-solution toggle. **Narrowing applied in
+  commit `9ab208e` - 2026-12-06.**
 - [x] Consider a Data Lifecycle Management follow-up scenario for **Priority Cleanup** - a
   different DLM feature that also applies retention labels internally and can override holds to
   reclaim disk space or permanently delete sensitive information - explicitly out of scope for
