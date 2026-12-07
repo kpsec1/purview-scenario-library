@@ -304,7 +304,19 @@ app registration's certificate is not.
   data-leaks-exfiltration-activity-trigger-policy-manifest.json` and `README.md` §5 Step 4
   (trigger-threshold sub-step)/§6 recommend using custom thresholds instead whenever the exact
   trigger sensitivity needs to be documented precisely for a customer commitment - **VERIFY
-  (portal)** the live default values if they must be stated.
+  (portal)** the live default values if they must be stated. **Re-grounded 2026-12-07** (Microsoft
+  Learn MCP, maintenance pass): a second, independent Microsoft-published worked example was found
+  - "Managing insider risk for the Australian Government" §Scenario 1/Scenario 2 - for the
+  *sequence detection* indicator "Download from Microsoft 365 location then exfiltrate": **1-10
+  events/day → low**, **10-20/day → medium**, **20+/day → high** severity alerts. These numbers
+  differ from reference [3]'s SharePoint-download custom-threshold example (10+/20+/30+), for a
+  different indicator. Both pages present their numbers as a worked configuration choice for a
+  named scenario, never as "the" default Microsoft applies when an operator selects **Use default
+  thresholds (Recommended)** - so this corroborates, rather than resolves, the open VERIFY: two
+  independently-sourced Microsoft examples now show different illustrative numbers for different
+  indicators, reinforcing that no single universal default table has been published. See
+  reference [9]. Re-close only on a page that states the live default value(s) directly, or a
+  portal check.
 - **Resolved: the two triggering-event options (DLP-policy match and exfiltration activity)
   cannot be enabled simultaneously on one policy** - a policy has a single triggering-event
   configuration, set to one mechanism or the other. Confirmed via a direct Microsoft Learn fetch
@@ -413,6 +425,14 @@ app registration's certificate is not.
    <https://learn.microsoft.com/graph/api/group-list-transitivemembers?view=graph-rest-1.0>
 8. Microsoft Graph permissions reference (`GroupMember.Read.All`, `SecurityAlert.Read.All`) -
    <https://learn.microsoft.com/graph/permissions-reference>
+9. Managing insider risk for the Australian Government - Scenario 1 ("Attempted exfiltration") and
+   Scenario 2 ("Malicious label downgrade") worked policy tables: a second, independently-published
+   sequence-detection threshold example (1-10/10-20/20+ events per day → low/medium/high severity
+   for the "Download from Microsoft 365 location then exfiltrate" indicator), explicitly presented
+   as that scenario's own configuration choice, not a stated universal default - corroborates
+   rather than resolves reference [3]'s "illustrative, not a default" framing (§11). Confirmed via
+   a direct Microsoft Learn fetch, maintenance pass 2026-12-07 -
+   <https://learn.microsoft.com/compliance/anz/pspf-insider-risk#insider-risk-management-scenarios-for-australian-government>
 
 > Re-verify all links, cmdlet/API behavior, and licensing terms against current Microsoft Learn
 > before a customer-facing assessment or sale. This scenario's citations were grounded via a direct

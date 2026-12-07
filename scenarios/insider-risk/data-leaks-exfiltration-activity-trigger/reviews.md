@@ -172,3 +172,20 @@ own global indicator setting, applied here to built-in indicator enablement. Bot
 as doc changes (this scenario introduces no new mutating script whose behavior needed a code fix -
 its only new script, `validate/Test-DataLeaksExfiltrationActivityTriggerSetup.ps1`, is read-only by
 design). No Fail items were raised. This fragment meets the definition of done in `AGENTS.md` §9.
+
+---
+
+## Maintenance addendum - 2026-12-07 - default-threshold VERIFY corroborated, not closed
+
+Scheduled maintenance pass (`PROGRESS.md` VERIFY debt, not a new fragment). Re-searched Microsoft
+Learn for the still-open "Microsoft doesn't publish the default numeric values behind 'Use default
+thresholds (Recommended)'" VERIFY (`README.md` §11). Found a second, independently-published
+worked example - "Managing insider risk for the Australian Government," Scenario 1/Scenario 2 -
+giving sequence-detection thresholds (1-10/10-20/20+ events per day → low/medium/high) for the
+"Download from Microsoft 365 location then exfiltrate" indicator. These numbers differ from the
+already-cited SharePoint-download example (10+/20+/30+), for a different indicator, and that page
+likewise frames them as its own scenario's configuration choice rather than a stated default. Two
+independent Microsoft examples with two different illustrative numbers corroborates rather than
+resolves the open VERIFY - no page yet states the actual default value(s). Added as `README.md`
+§11/§12 reference [9] and `design.md` §2 goal 3. No Fix/Fail - grounding and citation addition
+only; the VERIFY stays open.

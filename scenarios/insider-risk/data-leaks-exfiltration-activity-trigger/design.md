@@ -52,7 +52,13 @@ policy yet** actually needs.
    ("For example, suppose you decide..."), not a universal default value, and does not publish the
    actual **default** thresholds behind "Use default thresholds (Recommended)" for any indicator.
    `README.md` §6 reproduces the worked example with its sourcing intact and flags the underlying
-   default numeric values as an open VERIFY (portal) rather than guessing them.
+   default numeric values as an open VERIFY (portal) rather than guessing them. **Re-grounded
+   2026-12-07** (Microsoft Learn MCP, maintenance pass): "Managing insider risk for the Australian
+   Government" publishes a second worked example for a different indicator (sequence detection,
+   "Download from Microsoft 365 location then exfiltrate": 1-10/10-20/20+ events per day), with
+   numbers that differ from the SharePoint-download example above - two independent Microsoft
+   examples, two different illustrative numbers, neither stated as a default. This strengthens
+   rather than closes the open VERIFY; see `README.md` §11/§12 ref [9].
 4. **Reuse the scope-candidate and alert-export scripts already generalized for this template
    family - same reasoning as the DLP-trigger sibling, don't fork a third time.** This trigger path
    changes nothing about how the policy's population is resolved or how alerts are exported; both
