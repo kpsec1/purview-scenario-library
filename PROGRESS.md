@@ -2214,7 +2214,16 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   only one fully worked *custom*-threshold example (SharePoint downloads, 10+/20+/30+ events per
   day for low/medium/high) and states it's illustrative, not a universal default.
   `data-leaks-exfiltration-activity-trigger/README.md` §6/§11 and the deploy manifest flag this
-  rather than guessing a number.
+  rather than guessing a number. **Re-grounded 2026-12-07** (Microsoft Learn MCP, maintenance
+  pass): found a second, independently-published worked example - "Managing insider risk for the
+  Australian Government," Scenario 1/Scenario 2 - giving sequence-detection thresholds
+  (1-10/10-20/20+ events/day → low/medium/high) for the "Download from Microsoft 365 location then
+  exfiltrate" indicator, different numbers from the already-cited SharePoint example for a
+  different indicator, and likewise framed as that page's own scenario configuration rather than a
+  stated default. Corroborates rather than closes the VERIFY: two independent Microsoft examples,
+  two different illustrative numbers, still no stated default anywhere. Added as `README.md`
+  §11/§12 reference [9], `design.md` §2 goal 3, and a `reviews.md` maintenance addendum. Re-close
+  only on a page that states the live default value(s) directly, or a portal check.
 - [x] Re-open and re-check `data-leaks/design.md` §6 and `README.md` §6/§11's own combinability
   VERIFY (whether the DLP-policy trigger and the exfiltration-activity trigger can be enabled on
   one policy simultaneously) against this fragment's own stronger - but still not conclusive -
