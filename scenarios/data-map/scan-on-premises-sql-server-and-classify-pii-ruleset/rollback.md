@@ -23,15 +23,14 @@ custom `SqlServerDatabase-PiiOnly` ruleset object stays defined, so a differentl
 this same scan again later) can reference it without recreating it.
 
 **This build independently confirmed the custom ruleset's `kind` is `SqlServerDatabase` - the
-identical string used as the revert target's name above - but the System ruleset's own literal
-resource `name` remains an inherited `VERIFY` from the base scenario, not fully closed by this
-build** (see `design.md` §2 goal 6 and `README.md` §11: three converging Microsoft sources confirm
-the `kind`, but no worked example was found pairing that literal string with `scanRulesetType:
-"System"`). Confirm the real System ruleset name in the portal (**Management Center → Scan rule
-sets → System** tab, filtered to SQL Server) before relying on `-RevertToRulesetName`'s default in an
-unattended pipeline. (Contrast with the Azure Synapse Analytics sibling, where the revert-target name
-and the custom ruleset `kind` are two *different*, both-confirmed strings - do not carry that
-scenario's `-RevertToRulesetName` value over here, or vice versa.)
+identical string used as the revert target's name above. The System ruleset's own literal resource
+`name` is also confirmed `SqlServerDatabase` - closed by a 2026-12-08 maintenance pass** (see
+`design.md` §2 goal 6 and `README.md` §11: the System Scan Rulesets - Get REST reference's documented
+`id: "systemscanrulesets/{kind}"` pattern, the same evidence the base scenario used for its own
+2026-09-26 closure of the identical question). `-RevertToRulesetName`'s default is confirmed correct
+as shipped. (Contrast with the Azure Synapse Analytics sibling, where the revert-target name and the
+custom ruleset `kind` are two *different*, both-confirmed strings - do not carry that scenario's
+`-RevertToRulesetName` value over here, or vice versa.)
 
 Use this stage for: temporarily reverting to full-spectrum classification (e.g. a one-time audit
 that needs the full ~200-classification sweep) while keeping the PII-only ruleset available to
@@ -96,5 +95,4 @@ catch {
 
 Or, in the portal: **Data Map → Management → Scan rule sets → Custom** tab should no longer list the
 ruleset (Stage 2), and the scan's configuration pane should show **SqlServerDatabase (System)** as
-its rule set (Stage 1) - cross-check the exact label shown against the still-open System-ruleset-name
-`VERIFY` above.
+its rule set (Stage 1) - the confirmed label per the discussion above.

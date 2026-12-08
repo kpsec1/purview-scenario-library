@@ -4,11 +4,12 @@
 
 `scenarios/data-map/scan-on-premises-sql-server-and-classify/` scans an on-premises SQL Server
 instance (via a self-hosted integration runtime) against Microsoft's **system default** scan rule
-set - inferred by that scenario's own build as `SqlServerDatabase`, roughly 200 built-in sensitive
-information types (SITs), but left as an explicit, not-fully-confirmed `VERIFY` in that scenario's
-own `README.md` §11 because no worked example was found pairing `scanRulesetName: "SqlServerDatabase"`
-with `scanRulesetType: "System"` the way every Azure sibling's own build confirmed for its own source
-type. A broad system default is the right choice for a first, exploratory scan of an instance whose
+set - confirmed `SqlServerDatabase`, roughly 200 built-in sensitive information types (SITs). That
+scenario's own `README.md` §11 closed the name question on 2026-09-26 via the System Scan
+Rulesets - Get REST reference's documented `id: "systemscanrulesets/{kind}"` pattern (a 2026-12-08
+maintenance pass re-confirmed the same evidence and fixed a doc-drift where this scenario's own
+files still described it as open - see Goal 6). A broad system default is the right choice for a
+first, exploratory scan of an instance whose
 contents aren't yet known. It is the wrong steady-state configuration for an organization that already knows
 their compliance driver is narrow (PCI cardholder data, or a PII-only privacy program) - and the base
 scenario's own `design.md` §1 makes the stakes of that choice unusually high for this specific source
@@ -71,18 +72,22 @@ assume.
    `"SqlServerDatabase"`. Unlike either prior build, this build reached `learn.microsoft.com` directly
    in its execution environment (no `EGRESS_BLOCKED` restriction was hit - see §5), so this
    confirmation rests on three converging first-party Microsoft references rather than one. That
-   `"SqlServerDatabase"` string is the SAME string as the base scenario's own already-shipped (but
-   still `VERIFY`-flagged) `-ScanRulesetName` default for the System ruleset, and the same string as
-   the data source `kind` itself - consistent with, and further strengthening the case for, the
-   simpler Azure SQL Database/Managed Instance name-equals-kind pattern rather than the Synapse
-   naming trap. **What this build did NOT close:** no worked example was found anywhere pairing a
-   literal `scanRulesetName: "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan
-   object (the one worked `New-AzPurviewSqlServerDatabaseCredentialScanObject` example this build
-   found uses an arbitrary custom ruleset name, `'SqlServer'`, not the System default) - so the base
-   scenario's own inherited `VERIFY` on the System ruleset's literal resource *name* stays open,
-   repeated here rather than silently treated as resolved. `README.md` §11 states this distinction
-   precisely: the ruleset **`kind`** is confirmed; the System ruleset's **`name`** is still inferred,
-   not confirmed by a worked example.
+   `"SqlServerDatabase"` string is the SAME string as the base scenario's own `-ScanRulesetName`
+   default for the System ruleset, and the same string as the data source `kind` itself - consistent
+   with, and further strengthening the case for, the simpler Azure SQL Database/Managed Instance
+   name-equals-kind pattern rather than the Synapse naming trap. **The System ruleset's literal
+   `name` (as opposed to the Custom ruleset's `kind`, confirmed above) was left open by this
+   scenario's original build** - no worked example was found anywhere pairing a literal
+   `scanRulesetName: "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object (the
+   one worked `New-AzPurviewSqlServerDatabaseCredentialScanObject` example uses an arbitrary custom
+   ruleset name, `'SqlServer'`, not the System default). **Closed by a 2026-12-08 maintenance pass**:
+   the base scenario had already independently closed this exact question on 2026-09-26 via the
+   System Scan Rulesets - Get REST reference's documented `id: "systemscanrulesets/{kind}"` pattern
+   (demonstrated concretely by its `AzureStorage` worked example, where `name` and the `id` suffix
+   both equal `kind`); this scenario's files simply hadn't been updated to match, a doc-drift the
+   maintenance pass fixed rather than re-deriving independently. `README.md` §11 now reflects this:
+   both the Custom ruleset's **`kind`** and the System ruleset's **`name`** are confirmed
+   `SqlServerDatabase`.
 
 ## 3. Architecture
 
@@ -128,7 +133,7 @@ flowchart TD
 |---|---|---|
 | Ruleset `kind` | `SqlServerDatabase` | Confirmed via three independent Microsoft sources: `New-AzPurviewSqlServerDatabaseScanRulesetObject`'s worked example (`Kind: SqlServerDatabase`), the Scan Rulesets - Get REST reference's `SqlServerDatabaseScanRuleset` object definition, and the `@azure-rest/purview-scanning` JS SDK's `SqlServerDatabaseScanRuleset` interface (`kind: "SqlServerDatabase"`) - the SAME string as the base scenario's own `-ScanRulesetName` default (goal 6) |
 | Ruleset `scanRulesetType` | `Custom` | The only type that supports `excludedSystemClassifications`/`includedCustomClassificationRuleNames` - `System` rulesets are Microsoft-managed and read-only |
-| System default ruleset name (revert target) | `SqlServerDatabase` (inherited from the base scenario's own default - **still an open `VERIFY`, not independently confirmed by a worked example in this build either**, see goal 6) | The base scenario's own `-ScanRulesetName` default; this build could not find a worked scan example pairing this literal name with `scanRulesetType: System` |
+| System default ruleset name (revert target) | `SqlServerDatabase` (**confirmed** - closed 2026-12-08 maintenance pass via the System Scan Rulesets - Get REST reference's `id: "systemscanrulesets/{kind}"` pattern, matching the base scenario's own 2026-09-26 closure, see goal 6) | The base scenario's own `-ScanRulesetName` default, now independently re-grounded rather than merely inherited |
 | Compatible scan `kind` | `SqlServerDatabaseCredential` (the only scan kind for this source type - no managed-identity variant exists) | Confirmed on the base scenario's own README §6/design.md §4; the guard rejects anything else |
 | Retained classifications (default) | `MICROSOFT.GOVERNMENT.US.SOCIAL_SECURITY_NUMBER`, `MICROSOFT.FINANCIAL.CREDIT_CARD_NUMBER` | Same pair as every Data Map PII-ruleset scenario in this repo |
 | Exclusion-list source | Live `GET .../types/typedefs?type=CLASSIFICATION`, filtered to the `MICROSOFT.` namespace | Never a hard-coded snapshot - tenant-wide, not source-type-specific, so this scenario reuses every sibling's confirmed call shape unchanged |

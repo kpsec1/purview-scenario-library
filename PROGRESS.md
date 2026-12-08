@@ -3392,16 +3392,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `grep -rl AzureSqlDatabaseCredential scenarios/data-map/scan-credential-key-vault-backed/`.
 
 ### Follow-ups discovered while building the Data Map on-premises SQL Server PII-only scan rule set scenario
-- [ ] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
-  set's literal resource **`name`** (as opposed to its `kind`, which this build confirmed is
-  `SqlServerDatabase` via three converging Microsoft sources). No worked example was found anywhere
-  - despite this build specifically searching for one - pairing a literal `scanRulesetName:
-  "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object; the one worked scan
-  example found (`New-AzPurviewSqlServerDatabaseCredentialScanObject`) uses an arbitrary custom
-  ruleset name, `'SqlServer'`, not the System default. This is the same VERIFY the base scenario
-  (`scan-on-premises-sql-server-and-classify/README.md` §11) already carried - this build could not
-  close it, only narrow what remains unconfirmed. Flagged inline in this scenario's
-  `deploy/Remove-PiiOnlyScanRuleset.ps1` `.NOTES`, `README.md` §11, and `rollback.md` Stage 1.
+- [x] VERIFY closed 2026-12-08 (maintenance pass, Microsoft Learn MCP): the on-premises SQL Server
+  System default scan rule set's literal resource **`name`** is confirmed `SqlServerDatabase`. This
+  item had drifted stale here: the base scenario (`scan-on-premises-sql-server-and-classify/
+  README.md` §11) already closed the identical question on 2026-09-26, but this sibling's own files
+  were never updated to match. Re-fetched the System Scan Rulesets - Get REST reference directly and
+  confirmed the same `id: "systemscanrulesets/{kind}"` pattern the base scenario's closure relied on
+  (demonstrated by its `AzureStorage` worked example, where `name` and the `id` suffix both equal
+  `kind`), applied to the documented `SqlServerDatabase` `DataSourceType` enum value. See the DONE
+  entry below for the full file list updated.
 - [x] RESOLVED (2026-09-25, commit `3abedf3`): a later build reached `learn.microsoft.com` directly
   (Microsoft Learn MCP tool, no `EGRESS_BLOCKED`) and fetched the Scan Rulesets - Create Or Replace
   REST reference page in full
@@ -3691,6 +3690,29 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `scan-on-premises-sql-server-and-classify-pii-ruleset` System scan rule set
+  `name` VERIFY (doc-drift fix)** - commit `e6b83ce` - 2026-12-08.
+  Maintenance pass: this scenario's `README.md` §11, `design.md` §2 goal 6/§4, `rollback.md` Stage
+  1, and both `deploy/New-PiiOnlyScanRuleset.ps1`/`deploy/Remove-PiiOnlyScanRuleset.ps1` comment-
+  based help blocks still described the on-premises SQL Server System default scan rule set's
+  literal resource `name` as an open `VERIFY`, even though the sibling base scenario
+  (`scan-on-premises-sql-server-and-classify/README.md` §11) had already independently closed the
+  identical question on 2026-09-26 - a doc-drift between the two scenarios, not a genuinely open
+  question. Re-fetched the **System Scan Rulesets - Get** REST reference (API version
+  `2023-09-01`) directly via the Microsoft Learn MCP tool and confirmed the same evidence the base
+  scenario used: the operation's one worked example (`dataSourceType=AzureStorage`) returns
+  `{"kind": "AzureStorage", "id": "systemscanrulesets/AzureStorage", "name": "AzureStorage"}`, every
+  one of the ~30 per-source-type response schemas on that page (including
+  `SqlServerDatabaseSystemScanRuleset`) shares that identical `id`/`kind`/`name` shape, and
+  `SqlServerDatabase` is a documented `DataSourceType` enum value on the same page - so the
+  on-premises SQL Server System ruleset's `name` is confirmed `SqlServerDatabase`, matching
+  `-RevertToRulesetName`'s existing default. Updated `README.md` (§1, §2, §6, §11, new reference
+  [16], the closing re-verify note), `design.md` (§1, §2 goal 6, §4), `rollback.md` (Stage 1 and the
+  Stage 2 validation note), `reviews.md` (new maintenance addendum, original Red Team finding left
+  intact as a historical record), and both deploy scripts' `.PARAMETER`/`.NOTES` blocks. No script
+  behavior changed (`-RevertToRulesetName`'s default was already `'SqlServerDatabase'`) and no new
+  four-lens review round was triggered per `AGENTS.md` §6 - doc/citation-only correction bringing
+  this scenario back in sync with an already-confirmed fact, not a new finding.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network

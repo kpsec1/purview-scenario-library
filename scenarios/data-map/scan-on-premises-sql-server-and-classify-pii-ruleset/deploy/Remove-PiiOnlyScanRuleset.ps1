@@ -48,15 +48,12 @@
     'SqlServerDatabase-PiiOnly' to match New-PiiOnlyScanRuleset.ps1's default.
 
 .PARAMETER RevertToRulesetName
-    System scan rule set to revert the scan onto. Defaults to 'SqlServerDatabase' - the base
-    scenario's own best-effort inference of the System default ruleset's NAME for this source
-    type. IMPORTANT: unlike the Azure SQL Database and Azure SQL Managed Instance siblings, this
-    default is still an open VERIFY, not a value independently confirmed by a worked example in
-    this build (see README.md Section 11 / design.md Section 2 goal 6) - this build DID confirm the
-    custom ruleset's `kind` is the identical string 'SqlServerDatabase', which is consistent with
-    (but not full proof of) this default being correct. Confirm the real System ruleset name in the
-    portal (Management Center -> Scan rule sets -> System tab) before relying on this default in an
-    unattended pipeline.
+    System scan rule set to revert the scan onto. Defaults to 'SqlServerDatabase' - confirmed as
+    the System default ruleset's NAME for this source type (closed 2026-12-08 maintenance pass via
+    the System Scan Rulesets - Get REST reference's `id: "systemscanrulesets/{kind}"` pattern,
+    matching the base scenario's own 2026-09-26 closure of the identical question - see README.md
+    Section 11 / design.md Section 2 goal 6). The custom ruleset's `kind` is the identical string
+    'SqlServerDatabase', consistent with this default.
 
 .PARAMETER DeleteRuleset
     If supplied, also deletes the custom scan rule set object after the scan has been detached
@@ -89,8 +86,7 @@
     Sources (Microsoft Learn / Az.Purview module, verify before production use):
     - scenarios/data-map/scan-on-premises-sql-server-and-classify/ (base scenario - confirms
       'SqlServerDatabase' as the base scenario's own -ScanRulesetName default; that scenario's own
-      README.md Section 11 discloses this as an inferred, not independently confirmed, System
-      ruleset name):
+      README.md Section 11 confirmed this as the System ruleset's literal name on 2026-09-26):
       this repository.
     - New-AzPurviewSqlServerDatabaseScanRulesetObject / Scan Rulesets - Get REST reference / JS SDK
       SqlServerDatabaseScanRuleset interfaces (this build's own independent confirmation that the
@@ -98,6 +94,10 @@
       .NOTES for the full three-source citation):
       https://learn.microsoft.com/powershell/module/az.purview/new-azpurviewsqlserverdatabasescanrulesetobject
       https://learn.microsoft.com/rest/api/purview/scanningdataplane/scan-rulesets/get
+    - System Scan Rulesets - Get (API version 2023-09-01; direct fetch, 2026-12-08 maintenance
+      pass - confirms the `id: "systemscanrulesets/{kind}"` pattern, closing the System ruleset
+      name question for -RevertToRulesetName's default):
+      https://learn.microsoft.com/rest/api/purview/scanningdataplane/system-scan-rulesets/get
     - Remove-AzPurviewScanRuleset (Az.Purview PowerShell module - corroborates the delete operation
       exists per scan rule set object):
       https://learn.microsoft.com/powershell/module/az.purview/remove-azpurviewscanruleset
