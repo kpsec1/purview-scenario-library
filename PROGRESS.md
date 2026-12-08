@@ -3691,7 +3691,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Closed the `scan-on-premises-sql-server-and-classify-pii-ruleset` System scan rule set
-  `name` VERIFY (doc-drift fix)** - commit `PENDING` - 2026-12-08.
+  `name` VERIFY (doc-drift fix)** - commit `e6b83ce` - 2026-12-08.
   Maintenance pass: this scenario's `README.md` §11, `design.md` §2 goal 6/§4, `rollback.md` Stage
   1, and both `deploy/New-PiiOnlyScanRuleset.ps1`/`deploy/Remove-PiiOnlyScanRuleset.ps1` comment-
   based help blocks still described the on-premises SQL Server System default scan rule set's
