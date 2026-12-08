@@ -197,3 +197,23 @@ required changes, both specifically calling out this build's stronger-than-usual
 grounding did and did not resolve. No Fail verdicts. This is the fourth and last of this repo's Data
 Map PII-only scan rule set scenarios - no further "apply this pattern to source type X" follow-up
 remains open. Fragment meets `AGENTS.md` §9's definition of done.
+
+---
+
+## Maintenance addendum (2026-12-08)
+
+Red Team finding #1 above correctly distinguished the ruleset `kind` (confirmed) from the System
+ruleset's literal `name` (left open) - but this scenario's files never got updated when the base
+scenario (`scan-on-premises-sql-server-and-classify/README.md` §11) independently closed the
+identical `name` question on 2026-09-26. A routine maintenance pass caught the resulting doc-drift:
+this scenario's `README.md`, `design.md`, `rollback.md`, and both deploy scripts still described the
+`name` as an open `VERIFY` three months after the sibling scenario had already grounded it. Re-fetched
+the **System Scan Rulesets - Get** REST reference directly and confirmed the same mechanism the base
+scenario used still holds: every per-source-type system scan ruleset schema on that page shares an
+identical `id`/`kind`/`name` shape, its one worked example (`AzureStorage`) shows `name` and the `id`
+suffix both equal the `kind`, and `SqlServerDatabase` is a documented `DataSourceType` enum value -
+so the on-premises SQL Server System ruleset's `name` is `SqlServerDatabase`, matching
+`-RevertToRulesetName`'s existing default. This is a doc/citation-only correction - no script
+behavior changed, and per `AGENTS.md` §6 no new four-lens review round was triggered, since no new
+code or design decision was introduced, only a documentation fix bringing this scenario's files back
+in sync with an already-confirmed fact.
