@@ -3692,7 +3692,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Fixed broken cross-references in two Records Management `design.md` files** - commit
-  `<pending>` - 2026-12-09.
+  `6f44c98` - 2026-12-09.
   Maintenance pass (concrete-error fix, not a VERIFY): `scenarios/records-management/
   graph-event-automation/design.md` §3 and `scenarios/records-management/
   regulatory-records-disposition/design.md` §7 each cited `[[2]](../README.md#12-references)` /
