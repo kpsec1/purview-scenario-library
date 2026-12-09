@@ -3691,6 +3691,21 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Fixed broken cross-references in two Records Management `design.md` files** - commit
+  `<pending>` - 2026-12-09.
+  Maintenance pass (concrete-error fix, not a VERIFY): `scenarios/records-management/
+  graph-event-automation/design.md` §3 and `scenarios/records-management/
+  regulatory-records-disposition/design.md` §7 each cited `[[2]](../README.md#12-references)` /
+  `[[Graph]](../README.md#12-references)` - a relative link one directory too high, pointing at
+  `scenarios/records-management/README.md`, which doesn't exist (this repo has no module-level
+  README; only per-scenario READMEs). Confirmed against every other scenario's own citation
+  convention (`grep` across all `design.md` files using a `README.md#` anchor, e.g.
+  `insider-risk/data-leaks/design.md`, `unified-catalog/manage-okrs/design.md`,
+  `records-management/file-plan-bulk-import/design.md`) that the intended target is always the
+  *same scenario's own sibling* `README.md`, never a parent directory. Fixed both links to
+  `README.md#12-references` (confirmed each target scenario's own README has a `## 12. References`
+  section) and verified with a repo-wide relative-markdown-link scan that no other `.md` file under
+  `scenarios/` has a broken local link. No new VERIFY items opened; no new scenario coverage added.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
