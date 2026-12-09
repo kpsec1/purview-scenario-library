@@ -97,7 +97,7 @@ clock, and disposal is review-gated at the end.
 - **Multi-stage disposition panels** beyond noting support (5 stages / 10 reviewers) - the starter uses
   a single reviewer set; `-MultiStageReviewProperty` / `-ComplianceTagForNextStage` model chains.
 - **Graph-based event automation** - events here are created via PowerShell; wiring a business system to
-  fire events via the Microsoft Graph records-management APIs is a documented extension [[Graph]](../README.md#12-references).
+  fire events via the Microsoft Graph records-management APIs is a documented extension [[Graph]](README.md#12-references).
 - **Adaptive scopes** for the publish policy - static locations here; large/dynamic estates use adaptive
   scopes (a follow-up).
 - **Regulatory (WORM) immutability** - covered by the sibling DLM scenario; this uses a lockable record

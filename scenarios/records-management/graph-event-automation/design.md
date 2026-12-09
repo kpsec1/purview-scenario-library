@@ -26,7 +26,7 @@ clock for exactly the right records, automatically, at the moment the business e
 ## 3. Why Graph (not the PowerShell New-ComplianceRetentionEvent)
 
 - **Supported & modern.** Microsoft explicitly directs event automation to the Graph records-management
-  APIs and marks the older REST event API deprecated [[2]](../README.md#12-references).
+  APIs and marks the older REST event API deprecated [[2]](README.md#12-references).
 - **App-only service identity.** Graph supports certificate-based app-only auth cleanly, which is what a
   headless LOB integration needs - vs. the interactive/admin posture of Security & Compliance PowerShell.
 - **Richer status.** The Graph `retentionEvent` returns `eventPropagationResults` per workload, giving an
