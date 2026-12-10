@@ -3698,7 +3698,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Re-grounded the `scan-on-premises-sql-server-and-classify` Windows Authentication
-  `CredentialType` VERIFY - corrected an overstated elimination claim** - commit `PENDING` -
+  `CredentialType` VERIFY - corrected an overstated elimination claim** - commit `2d50b6a` -
   2026-12-10. Maintenance pass: the 2026-09-28 narrowing (below) claimed `BasicAuth` was "the only
   structurally-compatible remaining candidate" for Windows Authentication, dismissing `DelegatedAuth`
   as merely app-ID-based, but had only read the `CredentialType` enum's top-level table on the
