@@ -178,3 +178,15 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-12-10):** the 2026-09-28 pass's elimination claim was itself corrected,
+not closed. That pass read only the `CredentialType` enum's top-level table and dismissed
+`DelegatedAuth` as "app-ID-based" without checking its nested `typeProperties` schema. A fuller fetch
+of the same REST reference page found `DelegatedAuthAzureKeyVaultCredential`'s properties
+(`KeyVaultSecretDelegatedAuthCredentialTypeProperties`) declare `clientId`/`password`/`user` - the
+same `user`+`password` pair `BasicAuth` and `SqlAuth` carry, plus an extra `clientId` field. The
+elimination therefore narrows to **two** structurally-compatible candidates (`BasicAuth`,
+`DelegatedAuth`), not one as the prior pass stated - `README.md` §11/§12 ref [18], `design.md` §4,
+and the deploy script's `.PARAMETER`/`.NOTES` blocks corrected in place. The script's
+`-CredentialType` default-alternative is unchanged (`'BasicAuth'`); still open, re-close only on a
+Microsoft worked example or explicit statement naming the value for Windows Authentication.

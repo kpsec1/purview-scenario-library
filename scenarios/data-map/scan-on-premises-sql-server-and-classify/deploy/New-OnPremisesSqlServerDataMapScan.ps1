@@ -110,12 +110,16 @@
     Replace REST reference publishes the complete CredentialType enum (AccountKey / ServicePrincipal /
     BasicAuth / SqlAuth / AmazonARN / ConsumerKeyAuth / DelegatedAuth / ManagedIdentity - confirmed
     exhaustive, re-grounded 2026-09-28) with no value named or described as Windows-specific.
-    'BasicAuth' is this script's elimination-grounded best-effort mapping (every other value is
-    structurally incompatible with username+password auth except 'SqlAuth', which Microsoft's own
-    worked example already confirms is used for SQL Authentication) - not a Microsoft-published
-    mapping, still flagged as an explicit VERIFY. 'SqlAuth' is the default because it is the
-    credential type Microsoft's own worked PowerShell example for this exact scan kind uses. See
-    README.md Section 11.
+    'BasicAuth' is this script's elimination-grounded best-effort mapping - not a Microsoft-published
+    mapping, still flagged as an explicit VERIFY. Re-grounded 2026-12-10: DelegatedAuth's own
+    typeProperties schema (clientId/password/user) also carries a username+password pair, so it is
+    NOT structurally incompatible with username+password auth as this comment previously stated;
+    the elimination field actually narrows to two candidates (BasicAuth, DelegatedAuth), not one.
+    This script's default-alternative stays 'BasicAuth' regardless - no Microsoft precedent favors
+    DelegatedAuth over it, and DelegatedAuth's own one-line description ("Client ID for
+    authentication") still names a different primary use case. 'SqlAuth' is the default because it
+    is the credential type Microsoft's own worked PowerShell example for this exact scan kind uses.
+    See README.md Section 11.
 
 .PARAMETER DataSourceName
     Name for the registered data source object. Defaults to a sanitized form of -ServerEndpoint.
@@ -240,7 +244,10 @@
     - Which CredentialType enum value corresponds to "Windows Authentication" in the portal - this
       script's -CredentialType 'BasicAuth' default-alternative is now grounded by elimination against
       the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28), but remains an
-      elimination argument, not a Microsoft-published mapping statement.
+      elimination argument, not a Microsoft-published mapping statement. Re-grounded 2026-12-10: the
+      elimination actually narrows to two structurally-compatible candidates (BasicAuth,
+      DelegatedAuth), not one as previously stated - DelegatedAuth's typeProperties schema also
+      declares a user+password pair. The script's default-alternative is unchanged ('BasicAuth').
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
 param(
