@@ -2942,23 +2942,29 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   §12 ref [14]), `design.md` (§4, §5, §7), and the deploy script's `.PARAMETER`/`.NOTES` blocks;
   `reviews.md` carries a maintenance addendum. The sibling `CredentialType`/Windows Authentication
   VERIFY (next item below) remains open and untouched by this pass.
-- [ ] VERIFY narrowed 2026-09-28 (Microsoft Learn MCP): which `CredentialType` REST enum value
-  corresponds to "Windows Authentication" in the portal for the `SqlServerDatabaseCredential` scan
-  kind - Microsoft's portal documents Windows Authentication as a supported method for this source
-  type. This pass fetched the **Credential - Create Or Replace** REST reference directly (a more
-  authoritative source than the Data Sources reference this scenario had previously cited the enum
-  from) and confirmed the `CredentialType` enum is exhaustive at exactly eight values
-  (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`/`ConsumerKeyAuth`/
-  `DelegatedAuth`/`ManagedIdentity`), each with its own Microsoft-published description, none naming
-  or describing a Windows-specific credential type. By elimination `BasicAuth` is the only
-  structurally-compatible remaining candidate (every other value is either not username/password-shaped,
-  or - for `SqlAuth` - already Microsoft-confirmed as the value for SQL Authentication on this exact
-  scan kind), but this is this repo's elimination argument, not a Microsoft-published mapping
-  statement, so it remains open. `scan-on-premises-sql-server-and-classify`'s deploy script continues
-  to offer `'BasicAuth'` as its elimination-grounded (not Microsoft-confirmed) alternative to the
-  confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
-  `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
-  only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
+- [ ] VERIFY re-grounded 2026-12-10 (Microsoft Learn MCP, maintenance pass; narrowed 2026-09-28,
+  originally opened earlier): which `CredentialType` REST enum value corresponds to "Windows
+  Authentication" in the portal for the `SqlServerDatabaseCredential` scan kind - Microsoft's
+  portal documents Windows Authentication as a supported method for this source type, and the
+  **Credential - Create Or Replace** REST reference confirms the `CredentialType` enum is
+  exhaustive at exactly eight values (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/
+  `AmazonARN`/`ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity`), none naming or describing a
+  Windows-specific credential type. The 2026-09-28 pass claimed `BasicAuth` was "the only
+  structurally-compatible remaining candidate," dismissing `DelegatedAuth` as merely app-ID-based -
+  but had only read the enum's top-level table, not its nested `typeProperties` object schemas on
+  the same page. This pass re-fetched the full page and found `DelegatedAuthAzureKeyVaultCredential`'s
+  properties (`KeyVaultSecretDelegatedAuthCredentialTypeProperties`) declare `clientId`/`password`/
+  `user` - the same `user`+`password` pair `BasicAuth`/`SqlAuth` carry, plus an extra `clientId`
+  field - so the elimination actually narrows to **two** structurally-compatible candidates
+  (`BasicAuth`, `DelegatedAuth`), correcting the prior overstatement to one. Either way this
+  remains this repo's own elimination argument, not a Microsoft-published mapping statement, so it
+  remains open. `scan-on-premises-sql-server-and-classify`'s deploy script is unchanged - it
+  continues to offer `'BasicAuth'` as its elimination-grounded (not Microsoft-confirmed)
+  alternative to the confirmed `'SqlAuth'` default (no Microsoft precedent favors `DelegatedAuth`
+  over it) - see that scenario's `README.md` §11/§12 ref [18], `design.md` §4,
+  `reviews.md` maintenance addendum (now two dated entries), and the deploy script's
+  `.PARAMETER`/`.NOTES` blocks, all corrected in place this pass. Re-close only on a Microsoft
+  worked example or explicit statement naming the value for Windows Authentication.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
@@ -3691,6 +3697,22 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Re-grounded the `scan-on-premises-sql-server-and-classify` Windows Authentication
+  `CredentialType` VERIFY - corrected an overstated elimination claim** - commit `2d50b6a` -
+  2026-12-10. Maintenance pass: the 2026-09-28 narrowing (below) claimed `BasicAuth` was "the only
+  structurally-compatible remaining candidate" for Windows Authentication, dismissing `DelegatedAuth`
+  as merely app-ID-based, but had only read the `CredentialType` enum's top-level table on the
+  **Credential - Create Or Replace** REST reference, not its nested `typeProperties` object schemas
+  on the same page. Re-fetching the full page found `DelegatedAuthAzureKeyVaultCredential`'s
+  properties (`KeyVaultSecretDelegatedAuthCredentialTypeProperties`) declare `clientId`/`password`/
+  `user` - the same `user`+`password` pair `BasicAuth`/`SqlAuth` carry, plus an extra `clientId`
+  field - so the elimination actually narrows to two structurally-compatible candidates, not one.
+  Corrected `scan-on-premises-sql-server-and-classify/README.md` §11/§12 ref [18], `design.md` §4,
+  `reviews.md` (new dated maintenance addendum), and the deploy script's `.PARAMETER`/`.NOTES`
+  blocks in place. The VERIFY itself remains open (still no Microsoft-published mapping statement);
+  the script's `-CredentialType` default/alternative (`SqlAuth`/`'BasicAuth'`) is unchanged - this
+  was a documentation-accuracy correction, not a behavior change. Backlog entry above updated to
+  match.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
