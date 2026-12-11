@@ -23,15 +23,14 @@ custom `SqlServerDatabase-PiiOnly` ruleset object stays defined, so a differentl
 this same scan again later) can reference it without recreating it.
 
 **This build independently confirmed the custom ruleset's `kind` is `SqlServerDatabase` - the
-identical string used as the revert target's name above - but the System ruleset's own literal
-resource `name` remains an inherited `VERIFY` from the base scenario, not fully closed by this
-build** (see `design.md` §2 goal 6 and `README.md` §11: three converging Microsoft sources confirm
-the `kind`, but no worked example was found pairing that literal string with `scanRulesetType:
-"System"`). Confirm the real System ruleset name in the portal (**Management Center → Scan rule
-sets → System** tab, filtered to SQL Server) before relying on `-RevertToRulesetName`'s default in an
-unattended pipeline. (Contrast with the Azure Synapse Analytics sibling, where the revert-target name
-and the custom ruleset `kind` are two *different*, both-confirmed strings - do not carry that
-scenario's `-RevertToRulesetName` value over here, or vice versa.)
+identical string used as the revert target's name above. The System ruleset's own literal resource
+`name` was closed as CONFIRMED on 2026-12-11** (see `design.md` §2 goal 6 and `README.md` §11:
+Microsoft's System Scan Rulesets - Get REST reference and the `Get-AzPurviewSystemScanRuleset`
+cmdlet's own worked examples confirm a system ruleset's `name` is always identical to its `kind`,
+so `-RevertToRulesetName`'s default of `SqlServerDatabase` is correct as shipped). (Contrast with
+the Azure Synapse Analytics sibling, where the revert-target name and the custom ruleset `kind` are
+two *different*, both-confirmed strings - do not carry that scenario's `-RevertToRulesetName` value
+over here, or vice versa.)
 
 Use this stage for: temporarily reverting to full-spectrum classification (e.g. a one-time audit
 that needs the full ~200-classification sweep) while keeping the PII-only ruleset available to
