@@ -3696,8 +3696,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Closed the `scan-on-premises-sql-server-and-classify-pii-ruleset` System scan rule set
-  `name` VERIFY (stale duplicate)** - commit (pending at write time, see this run's own final
-  commit) - 2026-12-11.
+  `name` VERIFY (stale duplicate)** - commit `7cc72bf` - 2026-12-11.
   Maintenance pass: this scenario's own copy of the VERIFY (on the on-premises SQL Server System
   default scan rule set's literal resource `name`) was stale - the base scenario it extends
   (`scan-on-premises-sql-server-and-classify/README.md` §11) had already independently closed the
