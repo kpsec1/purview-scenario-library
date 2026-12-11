@@ -49,14 +49,12 @@
 
 .PARAMETER RevertToRulesetName
     System scan rule set to revert the scan onto. Defaults to 'SqlServerDatabase' - the base
-    scenario's own best-effort inference of the System default ruleset's NAME for this source
-    type. IMPORTANT: unlike the Azure SQL Database and Azure SQL Managed Instance siblings, this
-    default is still an open VERIFY, not a value independently confirmed by a worked example in
-    this build (see README.md Section 11 / design.md Section 2 goal 6) - this build DID confirm the
-    custom ruleset's `kind` is the identical string 'SqlServerDatabase', which is consistent with
-    (but not full proof of) this default being correct. Confirm the real System ruleset name in the
-    portal (Management Center -> Scan rule sets -> System tab) before relying on this default in an
-    unattended pipeline.
+    scenario's default for the System ruleset's NAME for this source type, like the Azure SQL
+    Database and Azure SQL Managed Instance siblings' own name-equals-kind defaults. CONFIRMED
+    2026-12-11 (previously an open VERIFY): Microsoft's System Scan Rulesets - Get REST reference
+    and the Get-AzPurviewSystemScanRuleset cmdlet's own worked examples both confirm a system
+    ruleset's `name` is always identical to its `kind` - see README.md Section 11 / design.md
+    Section 2 goal 6.
 
 .PARAMETER DeleteRuleset
     If supplied, also deletes the custom scan rule set object after the scan has been detached

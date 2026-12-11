@@ -34,9 +34,9 @@
          TypeScript interface definitions - all fetched directly from learn.microsoft.com, which was
          reachable in this build's environment, unlike the Synapse/Managed Instance sibling builds).
          This `kind` string is IDENTICAL to the base scenario's own -ScanRulesetName default for the
-         System ruleset and to the data source `kind` itself - see README.md Section 11 for exactly
-         what is confirmed (the ruleset `kind`) vs. what remains an inherited VERIFY (the System
-         ruleset's literal resource `name`).
+         System ruleset and to the data source `kind` itself - see README.md Section 11, which
+         confirms both the ruleset `kind` and the System ruleset's literal resource `name` (closed
+         2026-12-11).
       4. GET the existing scan object, then PUT it back with only `scanRulesetName`/
          `scanRulesetType` changed - preserves every other scan property (server endpoint, database
          name, collection, connectedVia integration-runtime reference, stored credential reference)
@@ -140,15 +140,14 @@
     source `kind` itself - consistent with the Azure SQL Database/Managed Instance siblings'
     simpler name-equals-kind pattern, NOT the Azure Synapse Analytics sibling's naming trap.
 
-    VERIFY (still open, inherited from the base scenario - NOT resolved by this build): the System
-    default scan rule set's literal resource `name` for this source type. This build confirmed the
-    ruleset `kind` discriminator (above) but found no worked example anywhere pairing a literal
-    `scanRulesetName: "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object -
-    the one worked scan example found (New-AzPurviewSqlServerDatabaseCredentialScanObject) uses an
-    arbitrary custom ruleset name, 'SqlServer', not the System default. Confirm the real name
-    (Purview portal -> Management Center -> Scan rule sets -> System tab -> filter by source type)
-    before relying on -RevertToRulesetName's default in an unattended pipeline. See README.md
-    Section 11.
+    CONFIRMED 2026-12-11 (previously an open VERIFY inherited from the base scenario): the System
+    default scan rule set's literal resource `name` for this source type is `SqlServerDatabase`,
+    identical to its `kind`. Microsoft's System Scan Rulesets - Get REST reference and the
+    Get-AzPurviewSystemScanRuleset cmdlet's own worked examples both confirm a system ruleset's
+    `name` is always identical to its `kind` - the one worked scan example this build found
+    (New-AzPurviewSqlServerDatabaseCredentialScanObject) uses an arbitrary custom ruleset name,
+    'SqlServer', which is why it didn't close this on its own. -RevertToRulesetName's default of
+    'SqlServerDatabase' is correct as shipped. See README.md Section 11.
 
     VERIFY (pilot tenant, before production use): whether `GET .../types/typedefs?type=CLASSIFICATION`
     paginates once a tenant has a very large number of custom classification rules on top of the

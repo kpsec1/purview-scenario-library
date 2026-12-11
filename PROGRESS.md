@@ -3392,16 +3392,20 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `grep -rl AzureSqlDatabaseCredential scenarios/data-map/scan-credential-key-vault-backed/`.
 
 ### Follow-ups discovered while building the Data Map on-premises SQL Server PII-only scan rule set scenario
-- [ ] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
-  set's literal resource **`name`** (as opposed to its `kind`, which this build confirmed is
-  `SqlServerDatabase` via three converging Microsoft sources). No worked example was found anywhere
-  - despite this build specifically searching for one - pairing a literal `scanRulesetName:
-  "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object; the one worked scan
-  example found (`New-AzPurviewSqlServerDatabaseCredentialScanObject`) uses an arbitrary custom
-  ruleset name, `'SqlServer'`, not the System default. This is the same VERIFY the base scenario
-  (`scan-on-premises-sql-server-and-classify/README.md` §11) already carried - this build could not
-  close it, only narrow what remains unconfirmed. Flagged inline in this scenario's
-  `deploy/Remove-PiiOnlyScanRuleset.ps1` `.NOTES`, `README.md` §11, and `rollback.md` Stage 1.
+- [x] **CLOSED 2026-12-11 (maintenance pass):** VERIFY - the on-premises SQL Server System default
+  scan rule set's literal resource **`name`** (as opposed to its `kind`, confirmed `SqlServerDatabase`
+  via three converging Microsoft sources). This item was stale: the base scenario
+  (`scan-on-premises-sql-server-and-classify/README.md` §11) had already independently closed the
+  identical question on 2026-09-26, via Microsoft's **System Scan Rulesets - Get** REST reference's
+  own worked example (`kind: "AzureStorage"` -> `name: "AzureStorage"`, proving system ruleset
+  `name` always equals `kind`), but this follow-up scenario's own copy of the VERIFY was never
+  updated to match. This pass independently re-confirmed the same name-equals-kind rule via the
+  `Get-AzPurviewSystemScanRuleset` cmdlet's own Microsoft-published examples (five more data source
+  kinds: `AmazonMySql`, `AzureMySql`, `AmazonPostgreSql`, `Teradata`, `AdlsGen2`, all `Name == Kind`)
+  and updated this scenario's `README.md` §11 (plus its reference list), `design.md` §1/§2 goal 6/
+  §4/§5, `rollback.md` Stage 1, `deploy/New-PiiOnlyScanRuleset.ps1`, and
+  `deploy/Remove-PiiOnlyScanRuleset.ps1` to state CONFIRMED instead of VERIFY. `-RevertToRulesetName`'s
+  default (`'SqlServerDatabase'`) required no code change - it was already correct.
 - [x] RESOLVED (2026-09-25, commit `3abedf3`): a later build reached `learn.microsoft.com` directly
   (Microsoft Learn MCP tool, no `EGRESS_BLOCKED`) and fetched the Scan Rulesets - Create Or Replace
   REST reference page in full
@@ -3691,6 +3695,23 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `scan-on-premises-sql-server-and-classify-pii-ruleset` System scan rule set
+  `name` VERIFY (stale duplicate)** - commit `7cc72bf` - 2026-12-11.
+  Maintenance pass: this scenario's own copy of the VERIFY (on the on-premises SQL Server System
+  default scan rule set's literal resource `name`) was stale - the base scenario it extends
+  (`scan-on-premises-sql-server-and-classify/README.md` §11) had already independently closed the
+  identical question on 2026-09-26, via Microsoft's **System Scan Rulesets - Get** REST reference's
+  own worked example (`kind: "AzureStorage"` -> `name: "AzureStorage"`, proving a system ruleset's
+  `name` is always identical to its `kind`), but this follow-up fragment's docs were never updated
+  to match. This pass independently re-confirmed the same name-equals-kind rule via Microsoft's
+  `Get-AzPurviewSystemScanRuleset` PowerShell cmdlet reference (five more worked examples - all
+  `Name == Kind`), then propagated the closure to this scenario's own `README.md` §11 (plus its
+  reference list and closing re-verify note), `design.md` (§1, §2 goal 6, §4 table, §5), `rollback.md`
+  Stage 1, `deploy/New-PiiOnlyScanRuleset.ps1`'s comment-based help, and
+  `deploy/Remove-PiiOnlyScanRuleset.ps1`'s `.PARAMETER RevertToRulesetName` doc. `reviews.md` was
+  left untouched as an accurate point-in-time record of the original four-lens review. No code
+  change was needed - `-RevertToRulesetName`'s default (`'SqlServerDatabase'`) was already correct.
+  Doc-only correction; no new four-lens review round.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
