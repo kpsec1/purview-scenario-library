@@ -105,17 +105,25 @@
     portal equivalent.
 
 .PARAMETER CredentialType
-    'SqlAuth' (default) or 'BasicAuth'. Microsoft's portal documents both "SQL Authentication" and
+    'SqlAuth' (default) or 'DelegatedAuth'. Microsoft's portal documents both "SQL Authentication" and
     "Windows Authentication" as supported methods for this source type. The Credential - Create Or
     Replace REST reference publishes the complete CredentialType enum (AccountKey / ServicePrincipal /
     BasicAuth / SqlAuth / AmazonARN / ConsumerKeyAuth / DelegatedAuth / ManagedIdentity - confirmed
     exhaustive, re-grounded 2026-09-28) with no value named or described as Windows-specific.
-    'BasicAuth' is this script's elimination-grounded best-effort mapping (every other value is
-    structurally incompatible with username+password auth except 'SqlAuth', which Microsoft's own
-    worked example already confirms is used for SQL Authentication) - not a Microsoft-published
-    mapping, still flagged as an explicit VERIFY. 'SqlAuth' is the default because it is the
-    credential type Microsoft's own worked PowerShell example for this exact scan kind uses. See
-    README.md Section 11.
+    'DelegatedAuth' is this script's elimination-grounded best-effort mapping, re-narrowed
+    2026-12-12 (maintenance pass): the separate "Credentials for source authentication" conceptual
+    page lists exactly eight named portal credential methods (Basic authentication, Service
+    Principal, SQL authentication, Windows authentication, Account Key, Role ARN, Consumer Key,
+    User-assigned managed identity), matching the eight REST enum values one-for-one by name except
+    for "Windows authentication" itself - and "Basic authentication" already has its own literal-name
+    match to 'BasicAuth', so 'BasicAuth' cannot also be "Windows Authentication"'s value, leaving
+    'DelegatedAuth' as the sole remaining candidate by elimination. The JS SDK type-properties
+    reference for 'DelegatedAuth' (`KeyVaultSecretDelegatedAuthCredentialTypeProperties`) confirms a
+    `user`/`password` shape (plus an optional `clientId`) - username+password-compatible, unlike
+    'ServicePrincipal' (tenant ID + service principal ID only, no user/password field) - still not a
+    Microsoft-published mapping statement, still flagged as an explicit VERIFY. 'SqlAuth' is the
+    default because it is the credential type Microsoft's own worked PowerShell example for this
+    exact scan kind uses. See README.md Section 11.
 
 .PARAMETER DataSourceName
     Name for the registered data source object. Defaults to a sanitized form of -ServerEndpoint.
@@ -238,9 +246,11 @@
     VERIFY before production use (not resolved by guessing, per AGENTS.md Section 4 - see README.md
     Section 11 for the full writeup):
     - Which CredentialType enum value corresponds to "Windows Authentication" in the portal - this
-      script's -CredentialType 'BasicAuth' default-alternative is now grounded by elimination against
-      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28), but remains an
-      elimination argument, not a Microsoft-published mapping statement.
+      script's -CredentialType 'DelegatedAuth' default-alternative (re-narrowed 2026-12-12, corrected
+      from a prior 'BasicAuth' guess) is grounded by elimination against the complete,
+      confirmed-exhaustive CredentialType enum cross-referenced against the portal's own
+      eight-method credential list, but remains an elimination argument, not a Microsoft-published
+      mapping statement.
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
 param(
@@ -284,7 +294,7 @@ param(
     [string]$CredentialReferenceName,
 
     [Parameter()]
-    [ValidateSet('SqlAuth', 'BasicAuth')]
+    [ValidateSet('SqlAuth', 'DelegatedAuth')]
     [string]$CredentialType = 'SqlAuth',
 
     [Parameter()]

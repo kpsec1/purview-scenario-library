@@ -178,3 +178,18 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-12-12):** the 2026-09-28 pass's `'BasicAuth'` elimination guess is
+corrected to `'DelegatedAuth'`, not merely re-confirmed. Fetching the separate "Credentials for
+source authentication" conceptual page (`README.md` §11, `#19` reference) surfaced a complete,
+named eight-method portal list that matches the REST enum one-for-one by literal name for seven of
+eight entries - leaving "Windows authentication" paired by elimination with the one unmatched REST
+value, `DelegatedAuth`, not `BasicAuth` (which is already claimed by the portal's separate "Basic
+authentication" method). Separately, the 2026-09-28 pass's stated reason for excluding
+`DelegatedAuth` ("app-ID-based", lumped with `ServicePrincipal`) is itself shown inaccurate by the
+JS SDK type-property references (`README.md` §11, `#20` reference): `DelegatedAuth` resolves to a
+`user`/`password` shape, not an app-ID-only one. This is a correction to previously-shipped content,
+not a new finding kept separate - `README.md` §11/§12, `design.md` (Default `-CredentialType` row),
+and the deploy script's `.PARAMETER`/`.NOTES` blocks and `-CredentialType` `ValidateSet` were all
+updated in place from `'BasicAuth'` to `'DelegatedAuth'`. Still open; re-close only on a Microsoft
+worked example or explicit statement naming the value for Windows Authentication.
