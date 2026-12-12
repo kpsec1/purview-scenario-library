@@ -2942,23 +2942,30 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   §12 ref [14]), `design.md` (§4, §5, §7), and the deploy script's `.PARAMETER`/`.NOTES` blocks;
   `reviews.md` carries a maintenance addendum. The sibling `CredentialType`/Windows Authentication
   VERIFY (next item below) remains open and untouched by this pass.
-- [ ] VERIFY narrowed 2026-09-28 (Microsoft Learn MCP): which `CredentialType` REST enum value
-  corresponds to "Windows Authentication" in the portal for the `SqlServerDatabaseCredential` scan
-  kind - Microsoft's portal documents Windows Authentication as a supported method for this source
-  type. This pass fetched the **Credential - Create Or Replace** REST reference directly (a more
-  authoritative source than the Data Sources reference this scenario had previously cited the enum
-  from) and confirmed the `CredentialType` enum is exhaustive at exactly eight values
-  (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`/`ConsumerKeyAuth`/
-  `DelegatedAuth`/`ManagedIdentity`), each with its own Microsoft-published description, none naming
-  or describing a Windows-specific credential type. By elimination `BasicAuth` is the only
-  structurally-compatible remaining candidate (every other value is either not username/password-shaped,
-  or - for `SqlAuth` - already Microsoft-confirmed as the value for SQL Authentication on this exact
-  scan kind), but this is this repo's elimination argument, not a Microsoft-published mapping
-  statement, so it remains open. `scan-on-premises-sql-server-and-classify`'s deploy script continues
-  to offer `'BasicAuth'` as its elimination-grounded (not Microsoft-confirmed) alternative to the
-  confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
-  `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
-  only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
+- [ ] VERIFY re-narrowed 2026-12-12 (Microsoft Learn MCP, maintenance pass): which `CredentialType`
+  REST enum value corresponds to "Windows Authentication" in the portal for the
+  `SqlServerDatabaseCredential` scan kind - Microsoft's portal documents Windows Authentication as a
+  supported method for this source type. The 2026-09-28 pass confirmed the `CredentialType` enum is
+  exhaustive at exactly eight values (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/
+  `AmazonARN`/`ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity`), none naming or describing a
+  Windows-specific credential type, and guessed `BasicAuth` as the elimination-grounded candidate.
+  This pass corrected that guess to `DelegatedAuth`, on two independent grounds: (1) the separate
+  "Credentials for source authentication in Microsoft Purview Data Map" conceptual page lists exactly
+  eight named portal credential methods, seven of which match a REST enum value by literal name
+  (Basic authentication↔`BasicAuth`, Service Principal↔`ServicePrincipal`, SQL
+  authentication↔`SqlAuth`, Account Key↔`AccountKey`, Role ARN↔`AmazonARN`, Consumer
+  Key↔`ConsumerKeyAuth`, User-assigned managed identity↔`ManagedIdentity`) - leaving "Windows
+  authentication" and `DelegatedAuth` as the sole unmatched pair, and ruling out `BasicAuth` (already
+  claimed by "Basic authentication") as a candidate; (2) the 2026-09-28 pass's own stated reason for
+  excluding `DelegatedAuth` ("app-ID-based", lumped with `ServicePrincipal`) is itself inaccurate -
+  the JS SDK type-property reference shows `DelegatedAuth` resolves to a `user`/`password` (+
+  optional `clientId`) shape, not an app-ID-only one, so it is structurally compatible with
+  username+password auth after all. Neither finding is a Microsoft-published mapping statement, so
+  this remains open. `scan-on-premises-sql-server-and-classify`'s deploy script, `README.md` §11/§12,
+  `design.md` (Default `-CredentialType` row), and `reviews.md` (new maintenance addendum) were all
+  updated in place from `'BasicAuth'` to `'DelegatedAuth'` as the offered (not Microsoft-confirmed)
+  alternative to the confirmed `'SqlAuth'` default. Re-close only on a Microsoft worked example or
+  explicit statement naming the value for Windows Authentication.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
