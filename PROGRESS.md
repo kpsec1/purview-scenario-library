@@ -2959,6 +2959,26 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
   `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
   only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
+  **Re-grounded 2026-12-13** (Microsoft Learn MCP, maintenance pass): re-fetched the portal-level
+  **Credentials for source authentication in Microsoft Purview Data Map** article directly - it lists
+  "Windows authentication" as its own named portal authentication method, distinct from "Basic
+  authentication" and "SQL authentication," which is stronger evidence that Windows Authentication is
+  a first-class, separately-labeled option in the UI rather than just a flavor of Basic. That still
+  doesn't give the underlying REST value, so this pass cross-checked every `CredentialType`/`kind`
+  enum Microsoft Learn indexes across the surface this build hadn't previously checked: the
+  `@azure-rest/purview-scanning` JS/TS SDK's `CredentialParent`/`CredentialReference`/
+  `CredentialReferenceOutput` interfaces, the `Az.Purview` PowerShell module's
+  `ISqlServerDatabaseCredentialScan.CredentialType`/`SqlServerDatabaseCredentialScan.CredentialType`
+  .NET definitions and the `New-AzPurviewSqlServerDatabaseCredentialScanObject` cmdlet reference (the
+  cmdlet specific to this exact scan kind - its only worked example uses `'SqlAuth'`), and the sibling
+  `ISapEccCredentialScan`/`IAzureSynapseCredentialScan`/`IAzureResourceGroupMsiScan` definitions that
+  share the same `CredentialType` argument completer. Every one of these independent sources lists the
+  same closed set - `AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN` (plus
+  `ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity` in the newer generic interfaces) - and none adds
+  or names a `Windows`-flavored value anywhere. This corroborates, but does not newly confirm, this
+  repo's existing elimination-grounded `BasicAuth` alternative; remains genuinely unconfirmed and
+  open pending a pilot-tenant check or a Microsoft worked example. No scenario files changed - the
+  conclusion is unchanged, only more strongly corroborated.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
