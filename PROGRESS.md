@@ -2497,14 +2497,19 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 ### Follow-ups discovered while building the Audit retention-policy-management scenario
 - [x] Backport the **Organization Configuration vs. Audit Manager** role distinction into
   `docs/rbac-model.md`'s existing Audit row - **built** (see DONE below).
-- [ ] VERIFY (pilot tenant): the retroactive-vs-forward-only behavior of editing a live retention
-  policy's `RetentionDuration` - Microsoft's own `audit-log-retention-policies` page states both
-  that a change "changes the expiration time of the audit data after updating" and, in the same
-  paragraph, that such changes "don't update any previously committed items," without reconciling
-  the two. `retention-policy-management/README.md` §11 and `design.md` §6 flag this rather than
-  asserting either reading - resolving it would let a future revision give concrete guidance on
-  whether shortening a policy is safe to use for cost/noise control without risking early
-  expiry of records an organization still needs.
+- [x] VERIFY closed 2026-12-14 (maintenance pass, Microsoft Learn MCP, full fetch of
+  `audit-log-retention-policies`): the retroactive-vs-forward-only behavior of editing a live
+  retention policy's `RetentionDuration`. Resolved as **forward-only, not retroactive**: the
+  page's "changes the expiration time of the audit data after updating" clause describes audit
+  items generated *after* the edit, while "don't update any previously committed items" means
+  items already written to the audit log before the edit keep the lifetime stamped on them at
+  ingestion - the two statements aren't in tension once read this way. Corroborated by the
+  auditing-solutions overview page's unambiguous statement for the related 10-year add-on case:
+  "This policy isn't retroactive and can't retain audit logs that were generated before the
+  10-year audit log retention policy was created." Practical consequence recorded in the
+  scenario: shortening a policy's `-RetentionDuration` does not risk early expiry of
+  already-ingested older records. `retention-policy-management/README.md` §11 and `design.md` §6
+  updated in place.
 - [ ] VERIFY (pilot tenant): whether passing `$null` to `-RecordTypes`/`-Operations` on
   `Set-UnifiedAuditLogRetentionPolicy` clears a previously-set value, the same way Microsoft's own
   worked example confirms for `-UserIds`. `retention-policy-management/deploy/

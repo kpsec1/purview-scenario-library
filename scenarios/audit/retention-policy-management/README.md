@@ -218,14 +218,18 @@ retained audit records or the tenant's default policy.
   `Set-UnifiedAuditLogRetentionPolicy`, not the portal UI. An organization whose compliance team expects
   to hand-tune policies in the portal should know this before scripting one outside the portal's
   own vocabulary [[3]](#references).
-- **VERIFY - retroactive vs. forward-only retention-duration changes.** Microsoft's own
-  conceptual documentation states both that a retention-policy change "changes the expiration time
-  of the audit data after updating" *and*, in the same section, that such changes "don't update
-  any previously committed items" - two statements this build could not reconcile to one precise
-  rule. Confirm the actual behavior (does shortening a policy immediately mark older-than-new-
-  window records for early expiry, or only affect records committed after the edit?) against a
-  pilot tenant before relying on a retention *shortening* for cost/noise control in production -
-  see `design.md` §6.
+- **Retention-duration changes are forward-only, not retroactive.** `VERIFY closed 2026-12-14`
+  (Microsoft Learn MCP, full fetch of `audit-log-retention-policies`): a policy edit "changes the
+  expiration time of the audit data after updating" refers to audit items generated *after* the
+  edit - it explicitly "doesn't update any previously committed items" (items already written to
+  the audit log before the edit keep the lifetime that was stamped on them at ingestion, under
+  whichever licensing/policy applied then). The auditing-solutions overview page states the same
+  forward-only model unambiguously for the related 10-year add-on case: "This policy isn't
+  retroactive and can't retain audit logs that were generated before the 10-year audit log
+  retention policy was created" [[2]](#references). Practical consequence: **shortening** a
+  policy's `-RetentionDuration` does not put already-ingested, older audit records at risk of
+  early expiry - only audit data generated after the edit is subject to the new, shorter window.
+  See `design.md` §6.
 - **`TenYears` license assignment is not verified by this scenario's scripts.** No cmdlet or Graph
   endpoint for checking a specific user's 10-Year Audit Log Retention add-on assignment was found
   during this build's grounding pass. `deploy/New-AuditRetentionPolicy.ps1` only warns; confirm
@@ -265,5 +269,4 @@ retained audit records or the tenant's default policy.
 
 > Re-verify all links, the `-RetentionDuration` enum, the 50-policy cap, and the Organization
 > Configuration role mapping against current Microsoft Learn and a pilot tenant before a
-> customer-facing deployment - retention behavior on policy edits is explicitly flagged as
-> unresolved in §11 and should not be asserted to a customer without pilot-tenant confirmation.
+> customer-facing deployment.

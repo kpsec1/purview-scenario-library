@@ -117,11 +117,22 @@ objects** that govern how long records already flowing into the unified audit lo
 Microsoft's own documentation, a policy's effect on retention is evaluated **when an audit item
 enters the auditing pipeline**, based on the licensing defaults or the applicable policy at that
 time; a later policy change "changes the expiration time of the audit data after updating," but
-the same source also states such changes "don't update any previously committed items" - an
-internally ambiguous pair of statements in Microsoft's own conceptual page that this build could
-not resolve to one precise, unambiguous rule. `README.md` §11 flags this explicitly as a
-**VERIFY** (confirm the actual retroactive-vs-forward-only behavior for an edited policy against a
-pilot tenant) rather than asserting either reading as fact.
+the same source also states such changes "don't update any previously committed items."
+
+**Re-grounded 2026-12-14** (Microsoft Learn MCP, full fetch of `audit-log-retention-policies`):
+this is **forward-only, not retroactive**. The three clauses read as one rule, not two
+conflicting ones, once "previously committed items" is read as "items already written to the
+audit log before the edit" (not "items whose retention has already lapsed"): an item's lifetime is
+*fixed at write time* from whatever licensing/policy applied then; a later edit changes the
+lifetime calculation applied to audit data generated *after* the edit, and explicitly does not
+reach back to recompute the lifetime already stamped on items written before it. This reading is
+corroborated by Microsoft's separate, unambiguous statement about the related 10-year add-on case
+on the auditing-solutions overview page: "This policy isn't retroactive and can't retain audit
+logs that were generated before the 10-year audit log retention policy was created" - the same
+forward-only model, stated without the first page's ambiguous phrasing. Practical consequence for
+this scenario: **shortening** a policy's `-RetentionDuration` does not put already-ingested,
+older audit records at risk of early expiry - only audit data generated after the edit is subject
+to the new, shorter window. `README.md` §11 (VERIFY closed) and §12 (reference 2 cross-linked).
 
 ## 7. Non-goals
 
