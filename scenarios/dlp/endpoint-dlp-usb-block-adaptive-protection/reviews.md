@@ -127,8 +127,9 @@ one Operations-section clarification applied.
 4. **The Advanced-classification-vs-File-Type prerequisite choice is correctly grounded, not
    arbitrary.** Verified against `dlp-adaptive-protection-learn`'s own "Important" callout
    (verbatim: "you must either enable Advanced classification scanning and protection or ... select
-   the File Type is condition") and against `-ContentFileTypeMatches`'s placeholder-text
-   description on both cmdlet references - the scenario's choice of the Advanced-classification
+   the File Type is condition") and against `-ContentFileTypeMatches`'s still-undocumented value
+   syntax on both cmdlet references (re-checked 2026-12-15: no narrative description or valid-value
+   list on either page) - the scenario's choice of the Advanced-classification
    path is the only one of the two options with a documented PowerShell/portal path forward
    (portal toggle vs. an undocumented condition value).
    - **Resolution:** Added the Advanced-classification file-size/type-limit disclosure (64 MB

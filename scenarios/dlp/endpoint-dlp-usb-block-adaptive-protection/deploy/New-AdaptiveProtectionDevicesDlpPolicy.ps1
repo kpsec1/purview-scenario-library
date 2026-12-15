@@ -93,8 +93,12 @@
        this (or an explicit "File Type is" condition) is required for Adaptive Protection to work
        on Devices at all. This script uses the Advanced-classification path rather than a
        File Type condition, because New-/Set-DlpComplianceRule's own -ContentFileTypeMatches
-       parameter reference is unpublished placeholder text ("{{ Fill ContentFileTypeMatches
-       Description }}") as of this writing - this repo does not fabricate the value syntax for an
+       parameter reference carries no narrative description or enumerated valid-value list as of
+       this writing (re-checked 2026-12-15 via Microsoft Learn MCP: the published page now shows
+       only a bare parameter-properties table - Type MultiValuedProperty, Default value None - with
+       no description and no "{{ Fill }}" template placeholder text; the earlier literal placeholder
+       quote this comment carried has since been cleaned up on Microsoft's side, but the value
+       syntax itself remains undocumented) - this repo does not fabricate the value syntax for an
        undocumented condition parameter (AGENTS.md Section 4). No PowerShell/Graph toggle for
        Advanced classification scanning and protection itself was found during this build either;
        it is a portal-only setting.
