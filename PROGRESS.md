@@ -8963,6 +8963,20 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `Confirm-CustodianUserSource` comment, which pointed at reference 11 (an unrelated review-set
   article) instead of reference 23. `README.md` §11/§12 and `reviews.md` (maintenance addendum)
   updated in place; no script behavior change.
+- [x] **Maintenance pass - re-grounded `endpoint-dlp-usb-block-adaptive-protection`'s
+  `ContentFileTypeMatches` placeholder-text VERIFY** - commit `3ac55e9` - 2026-12-15. Re-fetched the
+  `New-DlpComplianceRule` and `Set-DlpComplianceRule` reference pages via the Microsoft Learn MCP
+  tool. The raw `{{ Fill ContentFileTypeMatches Description }}` template-placeholder text this
+  scenario's docs had quoted verbatim is no longer present on either page - both now show only a
+  bare parameter-properties table (Type `MultiValuedProperty`, Default value `None`, Supports
+  wildcards `False`) with no narrative description and no enumerated valid-value list. The
+  underlying fact is unchanged (the parameter's accepted value syntax still isn't documented
+  anywhere), so the VERIFY stays open, narrowed rather than closed, and the scenario's architecture
+  decision (Advanced-classification-scanning prerequisite path instead of a File Type condition)
+  is unaffected. Corrected the stale literal-placeholder quote in `README.md` §11/§12, `design.md`
+  §6, `reviews.md`, and the deploy script's `.NOTES` so the scenario no longer cites text Microsoft
+  has since removed from its own docs. Doc-only correction - no code behavior change, no new
+  four-lens review round.
 
 ## Blocked / needs user
 - **Git note (2026-09-27, not a blocker - a shallow-clone variant of the 2026-09-16 incident below,
