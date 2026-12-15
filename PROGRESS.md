@@ -746,12 +746,21 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   only once a page states a `Setting` name for either missing action, or a pilot-tenant
   `Get-PolicyConfig` check confirms one.
 - [ ] VERIFY (pilot tenant): `-ContentFileTypeMatches`'s value syntax and valid strings - both
-  `New-DlpComplianceRule` and `Set-DlpComplianceRule`'s official reference pages carry unpublished
-  placeholder text for this parameter as of this writing. `endpoint-dlp-usb-block-adaptive-
-  protection` avoided it entirely (Advanced-classification-scanning prerequisite path instead -
-  see that scenario's `design.md` §4/§6), but resolving this would let a future revision add
-  Microsoft's own file-type-scoped condition and close the file-type-scope divergence disclosed in
-  that scenario's `README.md` §6/§11.
+  `New-DlpComplianceRule` and `Set-DlpComplianceRule`'s official reference pages carry no narrative
+  description or enumerated valid-value list for this parameter. **Re-checked 2026-12-15**
+  (Microsoft Learn MCP, maintenance pass): the raw `{{ Fill ContentFileTypeMatches Description }}`
+  template-placeholder text this item originally quoted verbatim is no longer present on either
+  page - both now show only a bare parameter-properties table (Type `MultiValuedProperty`, Default
+  value `None`, Supports wildcards `False`) with no description and no value list. The underlying
+  gap is unchanged (the accepted value syntax itself still isn't documented anywhere), so this
+  VERIFY stays open, narrowed rather than closed - but the stale literal-placeholder quote was
+  corrected in `endpoint-dlp-usb-block-adaptive-protection`'s `README.md` §11/§12, `design.md` §6,
+  `reviews.md`, and the deploy script's `.NOTES`, so the scenario no longer cites text Microsoft's
+  docs have since removed. `endpoint-dlp-usb-block-adaptive-protection` avoided the parameter
+  entirely (Advanced-classification-scanning prerequisite path instead - see that scenario's
+  `design.md` §4/§6), but resolving this would let a future revision add Microsoft's own
+  file-type-scoped condition and close the file-type-scope divergence disclosed in that scenario's
+  `README.md` §6/§11.
 - [ ] VERIFY (pilot tenant): the disclosed `NotifyUser`/Block tension in
   `endpoint-dlp-usb-block-adaptive-protection`'s Elevated-block rule - Microsoft's cmdlet reference
   states Block/Warn values require `NotifyUser`, but the same documented Devices Quick Setup rule

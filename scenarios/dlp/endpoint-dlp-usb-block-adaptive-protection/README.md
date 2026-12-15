@@ -268,9 +268,13 @@ classification scanning and protection - each is independently owned.
   layers on top of this rule (e.g. a sensitive-information-type condition) would inherit this
   limit.
 - **`ContentFileTypeMatches`'s value syntax is undocumented** - both `New-DlpComplianceRule` and
-  `Set-DlpComplianceRule`'s official reference pages carry unpublished placeholder text for this
-  parameter. This scenario avoids it entirely by using the Advanced-classification-scanning
-  prerequisite path instead (§3, §5 Step 2) rather than fabricating a File Type condition value.
+  `Set-DlpComplianceRule`'s official reference pages carry no narrative description or enumerated
+  valid-value list for this parameter (re-checked 2026-12-15: the raw `{{ Fill ... Description }}`
+  template placeholder this scenario originally cited has since been cleaned up on Microsoft's
+  side, and the page now shows only a bare parameter-properties table - Type `MultiValuedProperty`,
+  Default value `None` - but the accepted value syntax itself still isn't documented). This
+  scenario avoids it entirely by using the Advanced-classification-scanning prerequisite path
+  instead (§3, §5 Step 2) rather than fabricating a File Type condition value.
 - **Up to 36 hours before Adaptive Protection actions apply after first enabling** - identical,
   shared backend delay to the Exchange/Teams sibling scenario; not a property of this scenario's
   policy.
@@ -301,7 +305,8 @@ classification scanning and protection - each is independently owned.
 2. Permissions for Adaptive Protection - <https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection#permissions-for-adaptive-protection>
 3. Help dynamically mitigate risks with Adaptive Protection (36-hour propagation delay) - <https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection>
 4. New-DlpComplianceRule reference (`-EndpointDlpRestrictions`, `-SharedByIRMUserRisk`,
-   `-ContentFileTypeMatches` placeholder text, `NotifyUser` requirement) - <https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule>
+   `-ContentFileTypeMatches` - no narrative description or valid-value list as of 2026-12-15,
+   `NotifyUser` requirement) - <https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule>
 5. Set-DlpComplianceRule reference (identical text, confirmed independently) - <https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule>
 6. New-DlpCompliancePolicy reference (`-EndpointDlpLocation` parameter) - <https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy>
 7. Set-DlpCompliancePolicy / Remove-DlpCompliancePolicy reference - <https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy>, <https://learn.microsoft.com/powershell/module/exchangepowershell/remove-dlpcompliancepolicy>
