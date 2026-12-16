@@ -334,21 +334,26 @@ in the portal for a reversible stop; **Delete** only when permanently retiring t
   this scenario cannot block a harassing message before delivery - the recipient(s) already saw it
   before a reviewer ever triages the alert. Pair with clear internal reporting channels and manager
   training as complementary, non-technical controls.
-- **Classifier naming inconsistency across Microsoft's own docs (re-grounded 2026-09-28, still
-  open).** A fresh Microsoft Learn direct-fetch narrows but doesn't close this gap. As of this
-  re-check, **"Harassment"** is used by both the dedicated classifier-definitions page
+- **Classifier naming inconsistency across Microsoft's own docs (re-grounded 2026-12-16, still
+  open, unchanged since the 2026-09-28 pass).** A fresh Microsoft Learn direct-fetch of all five
+  previously-cited pages found no change in either direction since the last pass: **"Harassment"**
+  is still used by the dedicated classifier-definitions page
   (`trainable-classifiers-definitions#harassment`, including its own word-count-requirements table)
-  **and** the `communication-compliance-policies#policy-settings` "Policy settings" table - the
-  latter previously cited (in this note) as using "Targeted harassment"; it no longer does, so
-  Microsoft appears to have partly unified the naming since this note was first written. **"Targeted
-  harassment"/"Targeted Harassment"** still appears elsewhere on current pages: the Get-started
-  policy-creation workflow steps (`communication-compliance-configure`, Step 5), the solution
-  overview's template list (`communication-compliance-solution-overview`), and the condition-builder
-  worked examples (`communication-compliance-conditions-scenarios`). This scenario continues to
-  standardize on "Harassment" per the classifier-definitions page (now corroborated by the policy
-  settings reference table too), but the **live portal UI label a tenant admin actually sees when
-  building the policy** remains unconfirmed without a tenant - **VERIFY** (portal, at deploy time)
-  still stands for that specific point.
+  and by the `communication-compliance-policies#policy-settings` "Policy settings" reference table.
+  **"Targeted harassment"/"Targeted Harassment"** still appears on the Get-started policy-creation
+  workflow steps (`communication-compliance-configure`, Step 5), the solution overview's template
+  list (`communication-compliance-solution-overview`), and the condition-builder worked examples
+  (`communication-compliance-conditions-scenarios`, Example 2) - and, newly confirmed on this pass,
+  **on the very same `communication-compliance-policies` page** as the "Harassment"-labeled
+  settings table, in that page's own "Choose a policy template" section (the **Inappropriate text**
+  template row lists "Threat, Discrimination, and Targeted harassment classifiers"). So the
+  inconsistency isn't only cross-page; Microsoft's single policies-reference page uses both names
+  for what this scenario, `design.md` §4, and Microsoft's own classifier-definitions page all treat
+  as one classifier. This scenario continues to standardize on "Harassment" per the
+  classifier-definitions page and the policy-settings reference table, but the **live portal UI
+  label a tenant admin actually sees when building the policy** remains unconfirmed without a
+  tenant - **VERIFY** (portal, at deploy time) still stands for that specific point. Re-open for a
+  fresh pass only if Microsoft fully unifies the naming or a pilot tenant confirms the live label.
 - **Off-platform harassment is invisible to this control.** Communication Compliance only sees
   Microsoft 365-native and configured third-party-connector channels - personal phones, SMS,
   personal social media, and in-person conduct are entirely outside its visibility. This control is
