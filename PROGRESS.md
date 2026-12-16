@@ -2391,8 +2391,17 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   condition-builder worked examples (`communication-compliance-conditions-scenarios`). The scenario
   continues to standardize on "Harassment" (now corroborated by two pages instead of one), but the
   live portal UI label a tenant admin actually sees remains unconfirmed without a tenant - VERIFY
-  stays open for that specific point. Re-open for a fresh pass only if Microsoft fully unifies the
-  naming or a pilot tenant confirms the live label.
+  stays open for that specific point. **Re-grounded again 2026-12-16** (maintenance pass, Microsoft
+  Learn MCP direct fetch of all five pages): unchanged from the 2026-09-28 finding - no further
+  unification either direction - plus one new, more precise detail: the naming split isn't only
+  cross-page. The `communication-compliance-policies` page itself uses **both** names in two
+  different sections: its "Policy settings" reference table says "Harassment" (as above), while
+  that same page's own "Choose a policy template" table's **Inappropriate text** template row lists
+  "Threat, Discrimination, and Targeted harassment classifiers." `harassment-and-code-of-conduct/
+  README.md` §11 and `design.md` §4 updated in place with this detail. Still genuinely open; per
+  the standing rule, re-open again only if Microsoft fully unifies the naming or a pilot tenant
+  confirms the live portal label - do not re-run this exact check again absent one of those two
+  triggers.
 - [ ] VERIFY (employment counsel, jurisdiction-by-jurisdiction): monitoring-notice/consent
   obligations for the Investigator-role full-content-visibility design in
   `harassment-and-code-of-conduct` - flagged as a gating prerequisite in that scenario's `README.md`
