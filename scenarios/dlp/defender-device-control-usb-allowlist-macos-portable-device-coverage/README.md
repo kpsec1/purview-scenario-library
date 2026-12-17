@@ -281,7 +281,13 @@ is operational: reviewing and maintaining up to two additional approved-device l
   published sample. Microsoft's Clause reference table is presented as one flat, family-unscoped
   list (a materially stronger starting position than the ambiguity the Windows WPD-coverage
   sibling had to flag for `SerialNumberId`/`VID_PID`), but this is not the same as a direct worked
-  example. `validate/Test-MacPortableDeviceCoverage.ps1` checks `approvedPortableDevices` entries
+  example. **Re-grounded 2026-12-17** (maintenance pass): directly fetched all 15 official sample
+  policies in the GitHub samples directory [[2]](#references), not just the two already cited -
+  the only two files that scope a group to `portable_devices` (`audit_mobile_devices.json`,
+  `deny_debug_on_android.json`/`deny_mobile_devices.json`) carry no `serialNumber` clause, and the
+  one file that does use `serialNumber` scopes it to `apple_devices`, not `portable_devices`. Still
+  genuinely undocumented either way - confirmed absent, not merely unchecked.
+  `validate/Test-MacPortableDeviceCoverage.ps1` checks `approvedPortableDevices` entries
   as `[WARN]`, not `[PASS]`/`[FAIL]`, pending confirmation.
 - **A device without a readable serial number cannot be allowlisted for the Apple or Portable
   families** - same scope boundary the parent scenario already carries for removable media
@@ -340,6 +346,14 @@ is operational: reviewing and maintaining up to two additional approved-device l
    <https://github.com/microsoft/mdatp-devicecontrol/tree/main/macOS/policy/samples>
    - `audit_all_apple_devices.json`, `audit_all_apple_devices_except_serial_numbers.json`,
      `deny_mobile_devices.json`, `deny_all_bluetooth_devices_except_samsung.json`
+   - **2026-12-17 maintenance pass** (§11 VERIFY re-grounding): also directly fetched the remaining
+     11 files in the directory - `allow_all_removable_media_except_smi_instaview.json`,
+     `allow_and_audit_full_access_removable_media.json`,
+     `allow_and_audit_ro_access_removable_media.json`, `audit_deny_all_removable_media.json`,
+     `audit_generic_devices.json`, `audit_mobile_devices.json`,
+     `deny_all_removable_media.json`, `deny_debug_on_android.json`,
+     `deny_removable_media_except_kingston.json`, `deny_removable_media_sc_cards.json`,
+     `scenarios.json` - none pairs a `serialNumber` clause with a `portable_devices`-scoped group.
 3. Device control policies in Microsoft Defender for Endpoint (shared Groups/Rules/Entries concepts
    across Windows and macOS) - <https://learn.microsoft.com/defender-endpoint/device-control-policies>
 4. Device control in Microsoft Defender for Endpoint (Windows-side worked Advanced Hunting example

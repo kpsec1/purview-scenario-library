@@ -130,6 +130,26 @@ scenario's own Apple-device precedent) but flags it as an open `VERIFY` in `READ
 checks it as `[WARN]` in `validate/Test-MacPortableDeviceCoverage.ps1`, rather than asserting it as
 confirmed.
 
+**Re-grounded 2026-12-17** (maintenance pass, direct fetch of every official sample): widened the
+check from the two files already cited to all 15 JSON files in
+`github.com/microsoft/mdatp-devicecontrol/tree/main/macOS/policy/samples`
+(`allow_all_removable_media_except_smi_instaview`, `allow_and_audit_full_access_removable_media`,
+`allow_and_audit_ro_access_removable_media`, `audit_all_apple_devices`,
+`audit_all_apple_devices_except_serial_numbers`, `audit_deny_all_removable_media`,
+`audit_generic_devices`, `audit_mobile_devices`, `deny_all_bluetooth_devices_except_samsung`,
+`deny_all_removable_media`, `deny_debug_on_android`, `deny_mobile_devices`,
+`deny_removable_media_except_kingston`, `deny_removable_media_sc_cards`, `scenarios`). The only two
+files whose group queries use a `portable_devices` `primaryId` clause -
+`audit_mobile_devices.json` (an `or` of `portable_devices`/`apple_devices`) and
+`deny_debug_on_android.json`/`deny_mobile_devices.json` (a bare `portable_devices` clause) - contain
+no `serialNumber` clause anywhere in the file; conversely the one file with a `serialNumber` clause
+(`audit_all_apple_devices_except_serial_numbers.json`) scopes its group to `apple_devices`, not
+`portable_devices`. No `.md` companion description or the `mac-device-control-overview`/
+`device-control-policies` reference pages state or contradict the pairing either. This confirms -
+rather than merely repeats - the absence of a worked example: still genuinely unconfirmed by
+Microsoft, not merely unchecked. Remains an open `VERIFY`; re-open only once Microsoft publishes a
+sample or reference statement specific to this pairing, or a pilot-tenant test confirms it directly.
+
 ## 7. Key decisions
 
 | Decision | Choice | Rationale |
