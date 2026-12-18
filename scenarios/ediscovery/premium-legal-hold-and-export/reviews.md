@@ -252,3 +252,23 @@ the VERIFY stays open, narrowed rather than closed. Also corrected a stale citat
 `deploy/New-EdiscoveryPremiumLegalHold.ps1`'s `Confirm-CustodianUserSource` comment, which pointed
 at README.md section 12 reference 11 (a review-set article, unrelated) instead of reference 23
 (Create custodian userSource, v1.0). No Fix/Fail - grounding and citation correction only.
+
+---
+
+## Maintenance addendum - 2026-12-18 - custodian `includedSources` VERIFY closed
+
+Scheduled maintenance pass (`PROGRESS.md` VERIFY debt, not a new fragment). This pass fetched a
+page the 2026-10-14 pass hadn't: the v1.0 `userSource` **resource type** page itself (as opposed
+to only the Create-method example page). Its authoritative property table and JSON schema type
+`includedSources` as `microsoft.graph.security.sourceType` with exactly two documented enum
+members (`mailbox`, `site`) and no combined form - independently corroborated by every typed SDK
+snippet on the Create-method page (C#, Go, Java, Python), which all pass a single enum member.
+This settles the question the 2026-10-14 pass left open: the v1.0 schema does not define a
+combined `"mailbox, site"` value at all, so this script's prior use of that string (carried over
+by analogy from the deprecated beta namespace) wasn't a documented v1.0 input. Combined with
+Microsoft's own v1.0 worked response example (a bare `"mailbox"` request already comes back
+`"includedSources": "mailbox,site"`), the fix is to send the single documented value, which the
+schema confirms is sufficient. `deploy/New-EdiscoveryPremiumLegalHold.ps1` now sends
+`-IncludedSources 'mailbox'`; `README.md` §6 and §11 (VERIFY closed) and §12 (reference 30 added)
+updated in place. No Fix/Fail - this closes an existing VERIFY rather than raising a new review
+finding.

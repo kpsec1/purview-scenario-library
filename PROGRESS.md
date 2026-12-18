@@ -71,25 +71,22 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   eDiscovery experience - not merely unautomatable. `premium-legal-hold-and-export/README.md` §11
   and `design.md` §7 corrected in place instead of a companion scenario being built on the original
   (now-superseded) assumption.
-- [ ] VERIFY narrowed 2026-10-14 (Microsoft Learn MCP, maintenance pass): whether the custodian
+- [x] VERIFY closed 2026-12-18 (Microsoft Learn MCP, maintenance pass): whether the custodian
   `userSource` `includedSources` property accepts the combined string `"mailbox, site"` on the
-  current *v1.0* `POST .../custodians/{id}/userSources` endpoint - its own worked *request* example
-  still shows only a single value (`"mailbox"`), never the combined form as client input. Two new
-  facts recorded rather than guessed: (1) that same v1.0 example's worked *response* normalizes
-  `includedSources` to `"mailbox,site"` (no space) even though the request sent only `"mailbox"`,
-  consistent with `userSource` being documented as "the container for a user's mailbox and OneDrive
-  for Business site" - suggesting the v1.0 endpoint may already resolve to both regardless of what's
-  requested; (2) the deprecated beta `microsoft.graph.ediscovery` sibling endpoint's own worked
-  example - previously referenced in this scenario's README only as "Microsoft's own worked beta
-  example" with no citation - is now directly fetched and cited: its request body literally sends
-  `"includedSources": "mailbox, site"` (comma+space) and receives `201 Created`. So the combined
-  form is Microsoft-documented as accepted input on the beta custodian endpoint specifically, just
-  not yet on a v1.0 worked request example. Remains open - re-close only on a v1.0 worked request
-  example using the combined form, or a pilot-tenant check. `premium-legal-hold-and-export/
-  README.md` §11 (new reference 29) and `reviews.md` (maintenance addendum) updated in place; also
-  corrected a stale citation in `deploy/New-EdiscoveryPremiumLegalHold.ps1`'s
-  `Confirm-CustodianUserSource` comment, which pointed at reference 11 (an unrelated review-set
-  article) instead of reference 23 (Create custodian userSource, v1.0).
+  current *v1.0* `POST .../custodians/{id}/userSources` endpoint. Closed by fetching a page the
+  2026-10-14 narrowing pass hadn't: the v1.0 `userSource` **resource type** page itself, whose
+  authoritative property table and JSON schema type `includedSources` as
+  `microsoft.graph.security.sourceType` with **exactly two documented enum members**
+  (`mailbox`, `site`) and no combined form - corroborated independently by every typed SDK snippet
+  on the v1.0 Create-method page (C#, Go, Java, Python), which all pass a single enum member, never
+  a combined/array value. So the comma+space string this script previously sent (carried over by
+  analogy from the deprecated beta namespace) was never a documented v1.0 value. Combined with
+  Microsoft's own v1.0 worked response example (sending just `"mailbox"` already comes back
+  `"includedSources": "mailbox,site"`), the fix is to send the single documented enum value, which
+  the schema confirms is sufficient - no pilot-tenant check needed.
+  `scenarios/ediscovery/premium-legal-hold-and-export/deploy/New-EdiscoveryPremiumLegalHold.ps1`
+  now sends `-IncludedSources 'mailbox'` instead of `'mailbox, site'`; `README.md` §6/§11 (VERIFY
+  closed) and §12 (new reference 30) and `reviews.md` (maintenance addendum) updated in place.
 - [x] Once `scenarios/insider-risk/` has a scenario producing an escalatable Insider Risk
   Management case, wire the documented IRM-case → eDiscovery (Premium) case escalation integration
   - **built** as `scenarios/insider-risk/irm-case-escalation-to-ediscovery/` (see DONE below).
