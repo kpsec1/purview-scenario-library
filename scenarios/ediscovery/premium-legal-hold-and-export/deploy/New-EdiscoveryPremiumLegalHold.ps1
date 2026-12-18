@@ -182,14 +182,17 @@ function Confirm-CustodianUserSource {
     }
 
     if ($PSCmdlet.ShouldProcess($Email, "Add mailbox + OneDrive userSource to custodian $CustodianId")) {
-        # includedSources covers both the custodian's mailbox and OneDrive/SharePoint site --
-        # see README.md section 12 reference 23 (Create custodian userSource, v1.0) and reference
-        # 29 (the beta sibling endpoint's worked example, which uses this exact comma+space
-        # literal as request input). The v1.0 endpoint's own combined-form VERIFY is open -
-        # README.md section 11.
+        # Sends the single documented v1.0 enum value ('mailbox'), not the deprecated beta
+        # namespace's comma+space literal -- see README.md section 12 reference 23 (Create
+        # custodian userSource, v1.0; includedSources is typed as microsoft.graph.security.
+        # sourceType, a single-value enum with exactly two members, mailbox/site -- the v1.0
+        # resource-type page's JSON schema and every typed SDK snippet on it pass one enum
+        # member, never a combined value). Microsoft's own v1.0 worked example shows this single
+        # value already normalizes server-side to full mailbox+site coverage in the response
+        # (includedSources comes back as "mailbox,site"). README.md section 11 (VERIFY closed).
         New-MgSecurityCaseEdiscoveryCaseCustodianUserSource -EdiscoveryCaseId $CaseId `
-            -EdiscoveryCustodianId $CustodianId -Email $Email -IncludedSources 'mailbox, site' | Out-Null
-        Write-Host "Added userSource (mailbox, site) for '$Email'."
+            -EdiscoveryCustodianId $CustodianId -Email $Email -IncludedSources 'mailbox' | Out-Null
+        Write-Host "Added userSource (mailbox + site, server-normalized) for '$Email'."
     }
 }
 
