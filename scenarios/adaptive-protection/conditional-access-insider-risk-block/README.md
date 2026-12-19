@@ -151,7 +151,7 @@ least the propagation window in §11 before promoting. Once satisfied:
 
 | Setting | Value this scenario uses | Notes |
 |---|---|---|
-| Policy name | `Adaptive Protection - Block Elevated Insider Risk (Custom)` | Deliberately distinct from Microsoft's Quick-Setup-generated name - see §11 |
+| Policy name | `Adaptive Protection - Block Elevated Insider Risk (Custom)` | Confirmed distinct from Microsoft's Quick-Setup-generated `1-Block access for users with Insider Risk (Preview)` name [[6]](#references) - see §11 |
 | Target resources | `includeApplications = ['All']` | Matches Microsoft's own documented "All resources" step [[1]](#references) |
 | Users | `includeUsers = ['All']` minus `-ExcludeUserIds`/`-ExcludeGroupIds`/`-ExcludeGuestOrExternalUserTypes` | Excludes break-glass accounts/group **and**, by default, `b2bDirectConnectUser`/`serviceProvider`/`otherExternalUser` guest/external categories - Microsoft's own documented Users-step exclusion, now scripted (`conditions.users.excludeGuestsOrExternalUsers.guestOrExternalUserTypes`) - see §11 for the wire-format grounding |
 | Insider Risk condition | `insiderRiskLevels = ['elevated']` (default) | Configurable via `-RiskLevels`; adding `moderate`/`minor` applies the **same** block control to those levels too - see §6 note in `design.md` |
@@ -283,10 +283,18 @@ user's current insider risk level.
   and `validate/Test-InsiderRiskConditionalAccessPolicy.ps1`'s `.NOTES` updated accordingly.
 - **Policy naming deliberately avoids asserting Microsoft's Quick Setup auto-generated name.**
   Unlike the DLP sibling scenario (which independently confirmed and explicitly avoided colliding
-  with Microsoft's exact auto-generated DLP policy name), this build could **not** independently
-  confirm Microsoft Quick Setup's exact auto-generated Conditional Access policy display name -
-  **VERIFY** (pilot tenant, or a future grounding pass) before assuming no collision is possible
-  if a tenant later also runs Quick Setup.
+  with Microsoft's exact auto-generated DLP policy name), this build could not independently
+  confirm Microsoft Quick Setup's exact auto-generated Conditional Access policy display name at
+  the time it was written. **VERIFY closed 2026-12-19** (Microsoft Learn MCP, maintenance pass):
+  the "Help dynamically mitigate risks with Adaptive Protection" reference's own Quick Setup
+  configuration table [[6]](#references) documents the auto-created Conditional Access policy's
+  display name verbatim as `1-Block access for users with Insider Risk (Preview)` (scope: all
+  users; excluded guest/external user types: B2B direct connect, other external, service
+  provider; cloud apps: Office 365 apps; insider risk level: Elevated; access control: Block
+  access; created in Report-only mode). This confirms no collision with this scenario's own
+  `Adaptive Protection - Block Elevated Insider Risk (Custom)` name - the two strings share no
+  common substring - so the `(Custom)` suffix remains a stylistic convention (matching the DLP
+  sibling), not a load-bearing collision-avoidance mechanism.
 - **This scenario blocks sign-in broadly, not by content sensitivity.** Like the DLP sibling's
   own `AccessScope`-only condition, `insiderRiskLevels` alone matches *any* sign-in attempt by an
   Elevated-risk user - it does not distinguish a routine Outlook check from an attempted mass
