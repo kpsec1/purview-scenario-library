@@ -269,3 +269,15 @@ All Fix items from Round 2 are resolved in the current state of `README.md`, `de
 `deploy/New-InsiderRiskConditionalAccessPolicy.ps1`, and `validate/
 Test-InsiderRiskConditionalAccessPolicy.ps1`. No Fail items were raised. This follow-up fragment
 meets the definition of done in `AGENTS.md` §9.
+
+### Maintenance addendum (2026-12-19)
+
+🟦 **Microsoft Product Owner** - Round 2 finding 4 above flagged this scenario's Quick-Setup
+name-collision VERIFY as "honestly labeled" but still open. A maintenance pass (Microsoft Learn
+MCP) re-ground it against the "Help dynamically mitigate risks with Adaptive Protection" page's
+own Quick Setup configuration table and found Microsoft now documents the auto-generated
+Conditional Access policy's display name verbatim: `1-Block access for users with Insider Risk
+(Preview)`. Confirmed no collision with this scenario's `Adaptive Protection - Block Elevated
+Insider Risk (Custom)` name. VERIFY closed in `README.md` §6/§11 and `design.md`; no script
+behavior change, since the two names were already distinct strings and no code compared against
+the unconfirmed name.

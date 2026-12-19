@@ -1110,11 +1110,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   Test-InsiderRiskConditionalAccessPolicy.ps1`'s `.NOTES` and inline comment, `README.md` §11 (+
   new reference 14) and its configuration-reference table row, `design.md`'s Users-scope decision
   row, and `reviews.md` (Red Team finding 2, Product Owner finding 4) in place.
-- [ ] VERIFY (pilot tenant): Microsoft Quick Setup's exact auto-generated Conditional Access
-  policy display name, so `conditional-access-insider-risk-block`'s own `(Custom)`-suffixed name
-  can be independently confirmed not to collide, the same confirmation the DLP sibling scenario
-  already has for its own Quick-Setup-generated DLP policy name. Not confirmed during this build
-  - see `README.md` §11.
+- [x] VERIFY closed 2026-12-19 (Microsoft Learn MCP, maintenance pass): Microsoft Quick Setup's
+  exact auto-generated Conditional Access policy display name, so `conditional-access-insider-
+  risk-block`'s own `(Custom)`-suffixed name can be independently confirmed not to collide, the
+  same confirmation the DLP sibling scenario already has for its own Quick-Setup-generated DLP
+  policy name. The "Help dynamically mitigate risks with Adaptive Protection" reference's own
+  Quick Setup configuration table directly documents the name: `1-Block access for users with
+  Insider Risk (Preview)` - confirmed distinct from this scenario's `Adaptive Protection - Block
+  Elevated Insider Risk (Custom)`. Closed in `conditional-access-insider-risk-block/README.md`
+  §6/§11, `design.md`, and `reviews.md` (maintenance addendum); no script behavior change.
 - [x] Consider a second Conditional Access policy variant applying a softer grant control scoped
   to Moderate/Minor risk levels - **built** as
   `scenarios/adaptive-protection/conditional-access-insider-risk-step-up-auth/` (see DONE below).
