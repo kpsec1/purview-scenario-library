@@ -263,17 +263,17 @@ function Confirm-SiteSource {
     $listUri = "$script:GraphBase/security/cases/ediscoveryCases/$CaseId/legalHolds/$HoldId/siteSources"
     $existingSources = @()
     try {
-        $response = Invoke-MgGraphRequest -Method GET -Uri $listUri
+        # $expand=site resolves the related microsoft.graph.site object (confirmed via the Graph
+        # $expand parameter documented on this relationship, and the site resource's own `webUrl`
+        # property), so matching is a direct URL comparison rather than parsing a title out of the
+        # input URL -- see design.md section 6.
+        $response = Invoke-MgGraphRequest -Method GET -Uri "$listUri`?`$expand=site"
         $existingSources = @($response.value)
     } catch {
         Write-Verbose "Could not list existing siteSources for hold $HoldId (expected under -WhatIf on a not-yet-created hold)."
     }
-    # siteSource list responses key off the SharePoint site's own id/displayName, not the URL --
-    # match on displayName (the site's title) as the closest available client-side key. Sites
-    # without a title cannot be held at all (README.md section 11), so this is not a new gap.
-    $siteTitle = ($SiteSourceDef.site -split '/')[-1]
-    if ($existingSources | Where-Object { $_.displayName -eq $siteTitle }) {
-        Write-Verbose "siteSource for '$($SiteSourceDef.site)' already appears present on hold $HoldId (matched by title '$siteTitle')."
+    if ($existingSources | Where-Object { $_.site.webUrl -eq $SiteSourceDef.site }) {
+        Write-Verbose "siteSource for '$($SiteSourceDef.site)' already appears present on hold $HoldId (matched by site.webUrl)."
         return
     }
 
