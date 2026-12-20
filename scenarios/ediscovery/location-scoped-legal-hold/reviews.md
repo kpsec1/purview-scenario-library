@@ -54,6 +54,11 @@ finalized (see "Resolution" under each). No **Fail** items were raised.
    - **Not a new finding requiring a scenario change** - confirmed the existing disclosure
      (`design.md` §6, `README.md` §11) already correctly scopes the risk to idempotency bookkeeping,
      not to holding the wrong content. No fix needed.
+   - **Superseded 2026-12-20** (maintenance pass, Microsoft Learn MCP): the underlying VERIFY this
+     finding was scoped around is now closed. `Confirm-SiteSource` and
+     `validate/Test-EdiscoveryLocationHold.ps1` match on the expanded `site.webUrl`
+     (`GET .../siteSources?$expand=site`), a direct URL-to-URL comparison, not the parsed-title
+     fallback this finding discusses - see `design.md` §6 and `PROGRESS.md`.
 
 No remaining Fix/Fail after resolution.
 

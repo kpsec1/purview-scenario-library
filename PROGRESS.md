@@ -103,11 +103,19 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   reference, but the v1.0, non-beta endpoint this scenario actually calls documents `email` only
   as "SMTP address of the user" - flagged inline in `location-scoped-legal-hold/README.md` §11,
   `design.md` §3, and `deploy/New-EdiscoveryLocationHold.ps1`'s `.NOTES`.
-- [ ] VERIFY (pilot tenant): whether the `siteSource` list/create v1.0 response ever exposes a
-  stable, directly comparable URL (rather than only `displayName`, the site's title) - if
-  Microsoft adds one, replace `location-scoped-legal-hold/deploy/New-EdiscoveryLocationHold.ps1`'s
-  and `validate/Test-EdiscoveryLocationHold.ps1`'s URL-slug-vs-title matching (the disclosed weak
-  point in `design.md` §6) with a direct comparison instead.
+- [x] VERIFY closed 2026-12-20 (maintenance pass, Microsoft Learn MCP): whether the `siteSource`
+  list/create v1.0 response ever exposes a stable, directly comparable URL (rather than only
+  `displayName`, the site's title). **Confirmed yes, via the documented `site` relationship, not
+  the top-level response object.** Neither `List siteSources` nor `Create siteSource` documents a
+  `webUrl` field on the siteSource object itself, but `siteSource` has a documented `site`
+  navigation property to a full `microsoft.graph.site` object (confirmed expandable - the Graph
+  SDK's generated `get` signature for this endpoint accepts `$expand`), and the `site` resource's
+  own `webUrl` property is standard and read-only ("URL that displays the item in the browser.").
+  `GET .../siteSources?$expand=site` therefore returns each source's `site.webUrl` inline.
+  Replaced `location-scoped-legal-hold/deploy/New-EdiscoveryLocationHold.ps1`'s and
+  `validate/Test-EdiscoveryLocationHold.ps1`'s URL-slug-vs-title matching with a direct
+  `site.webUrl` comparison. `design.md` §5/§6, `README.md` §11/§12 (reference 17 added), and
+  `reviews.md` (Red Team finding 3 addendum) updated in place.
 - [x] `scenarios/ediscovery/teams-group-hold-resolution/` - **built** (see DONE below): script
   resolving a Microsoft Teams/Microsoft 365 Group's own mailbox + SharePoint site
   (`Get-UnifiedGroup`/`Get-UnifiedGroupLinks` in Exchange Online PowerShell) into the userSource/
@@ -3691,6 +3699,18 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `location-scoped-legal-hold` siteSource comparable-URL VERIFY** -
+  commit `8f0123c` - 2026-12-20.
+  Maintenance pass (Microsoft Learn MCP): confirmed `siteSource`'s documented `site` relationship
+  can be expanded (`$expand=site`) to the full `microsoft.graph.site` object, whose own `webUrl`
+  property is standard and read-only - so `GET .../siteSources?$expand=site` does expose a stable,
+  directly comparable URL, even though neither `List siteSources` nor `Create siteSource`
+  documents a `webUrl` field on the siteSource object's own top level. Replaced the URL-slug-vs-
+  title matching in `scenarios/ediscovery/location-scoped-legal-hold/deploy/
+  New-EdiscoveryLocationHold.ps1`'s `Confirm-SiteSource` and `validate/
+  Test-EdiscoveryLocationHold.ps1` with a direct `site.webUrl` comparison. Updated `design.md`
+  §5/§6 (new reference R13), `README.md` §11/§12 (new reference 17), and `reviews.md` (Red Team
+  finding 3 addendum noting the weak point it scoped around is now closed).
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network

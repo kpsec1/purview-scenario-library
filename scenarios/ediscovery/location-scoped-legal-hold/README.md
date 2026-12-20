@@ -250,11 +250,13 @@ every mailbox it expands to at hold time needs the qualifying entitlement.
   collection as the one hard failure mode Microsoft documents by name. VERIFY against a pilot
   tenant, at both thresholds, which (if either) applies to this REST-driven path before relying
   on server-side DL expansion for a list near either size.
-- **`siteSource` find-or-create/validate matching is by parsed URL slug vs. returned site title,
-  not a direct URL comparison** - neither the `List siteSources` nor `Create siteSource` v1.0
-  reference exposes the source's `webUrl` on the response object. This is a real, disclosed weak
-  point (`design.md` §6), not a robust match; a site whose title diverges from its URL slug can
-  produce a false "not found."
+- **`siteSource` find-or-create/validate matching uses `GET .../siteSources?$expand=site` to read
+  each source's `site.webUrl` and compares it directly against the definition file's URL** -
+  neither the `List siteSources` nor `Create siteSource` v1.0 reference exposes `webUrl` on the
+  top-level response object, but the documented `site` relationship can be expanded to the full
+  SharePoint `site` resource, whose own `webUrl` property is standard and read-only (`design.md`
+  §6, [[17]](#references)). This replaced an earlier title-parsing fallback that could produce a
+  false "not found" for a site whose title diverged from its URL slug.
 - **A SharePoint site without a title cannot be placed on hold at all** - Microsoft's own guidance
   states this as a hard requirement [[7]](#references).
 - **This scenario does not resolve Teams/Microsoft 365 Group membership into a hold.** Holding a
@@ -288,6 +290,7 @@ every mailbox it expands to at hold time needs the qualifying entitlement.
 14. ediscoveryHoldPolicy: retryPolicy (v1.0) - <https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-retrypolicy?view=graph-rest-1.0>
 15. ediscoveryHoldPolicy: enablePolicy / disablePolicy (beta only; re-verified still beta-only 2026-09-04) - <https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-enablepolicy?view=graph-rest-beta>, <https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-disablepolicy?view=graph-rest-beta>
 16. Create legalHold userSource (beta, custodian/legalHold context - group-mailbox email support) - <https://learn.microsoft.com/graph/api/ediscovery-legalhold-post-usersources?view=graph-rest-beta>
+17. site resource type (v1.0 - `webUrl`: "URL that displays the item in the browser. Read-only."; grounded 2026-12-20, Microsoft Learn MCP) - <https://learn.microsoft.com/graph/api/resources/site?view=graph-rest-1.0>
 
 > Re-verify all links against current Microsoft Learn before a customer-facing deployment -
 > Purview's Graph eDiscovery surface has moved namespaces within the product's own history, and
