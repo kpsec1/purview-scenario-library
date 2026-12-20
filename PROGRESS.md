@@ -3700,7 +3700,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Closed the `location-scoped-legal-hold` siteSource comparable-URL VERIFY** -
-  commit `PENDING` - 2026-12-20.
+  commit `8f0123c` - 2026-12-20.
   Maintenance pass (Microsoft Learn MCP): confirmed `siteSource`'s documented `site` relationship
   can be expanded (`$expand=site`) to the full `microsoft.graph.site` object, whose own `webUrl`
   property is standard and read-only - so `GET .../siteSources?$expand=site` does expose a stable,
