@@ -8958,6 +8958,25 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `Confirm-CustodianUserSource` comment, which pointed at reference 11 (an unrelated review-set
   article) instead of reference 23. `README.md` §11/§12 and `reviews.md` (maintenance addendum)
   updated in place; no script behavior change.
+- [x] **Maintenance pass — closed the Azure Synapse half of the Azure IAM Reader role-assignment
+  VERIFY** — commit `5c9c470` — 2026-12-21. The Managed Instance half of this VERIFY was already
+  closed 2026-09-27 (found a genuine mechanism difference); the Synapse half asked the opposite
+  question — whether the Synapse workspace base page's generic "Microsoft Purview account MSI"
+  grant-step wording (never naming UAMI) is a true product restriction or just an undocumented gap.
+  Re-grounded via the Microsoft Learn MCP tool: a fresh direct fetch of
+  `register-scan-synapse-workspace` confirms the page still never names a UAMI alternative, ruling
+  out "fixed upstream." Resolved the underlying mechanism question instead, with two independent
+  Microsoft Learn sources: (1) "Assign Azure roles using the Azure portal" confirms the generic
+  **Add role assignment** pane's Members step supports **Managed identity** (user-assigned or
+  system-assigned) as a platform-level, resource-type-agnostic mechanism — covers the Reader/Storage
+  Blob Data Reader grants; (2) "Managed identities in Microsoft Entra for Azure Synapse Analytics"
+  confirms a user-assigned managed identity (UMI) uses the identical `CREATE USER ... FROM EXTERNAL
+  PROVIDER` database-user statement as system-assigned, by name, for dedicated and serverless SQL
+  pools — covers the T-SQL grant steps. Closed as "documentation wording gap, not a product
+  restriction" on both halves. Updated `scenarios/data-map/scan-azure-synapse-and-classify-managed-
+  identity-credential/README.md` §3/§11 (two new references) and `reviews.md` (addendum), plus the
+  two existing `PROGRESS.md` cross-references to this VERIFY. Doc-only — no code or architecture
+  change, no new four-lens review round per `AGENTS.md` §6.
 
 ## Blocked / needs user
 - **Git note (2026-09-27, not a blocker - a shallow-clone variant of the 2026-09-16 incident below,
