@@ -132,10 +132,16 @@ No remaining Fix/Fail after resolution.
 | 🎩 CISO | Pass | 0 | - |
 | 🟦 Microsoft Product Owner | Fix | 1 (grant-assignment step grounding conflated with the stronger core REST claim) | Resolved - distinguished explicitly, new VERIFY added |
 
-Carried forward as `PROGRESS.md` follow-ups (out of this fragment's scope): the VERIFY raised above
-(Synapse workspace grant-assignment steps' UAMI wording, pilot tenant or future Microsoft Learn
-pass); the base scenario's own newly-updated `resourceTypes` follow-up (an explicit `-ResourceNames`
-scoping parameter, `scan-azure-synapse-and-classify/README.md` §11); every VERIFY already carried by
+**Addendum, 2026-12-21 (maintenance pass):** the VERIFY this round added (Synapse workspace
+grant-assignment steps' UAMI wording) is now **closed** - re-grounded via the Microsoft Learn MCP
+tool and confirmed a documentation wording gap, not a product restriction, on both the Azure IAM
+role-assignment half and the T-SQL `CREATE USER ... FROM EXTERNAL PROVIDER` half. See
+`README.md` §3/§11 (references 13-14) for the full citation trail. No code or architecture change.
+
+Carried forward as `PROGRESS.md` follow-ups (out of this fragment's scope, now narrowed by the
+2026-12-21 addendum above): the base scenario's own newly-updated `resourceTypes` follow-up (an
+explicit `-ResourceNames` scoping parameter, `scan-azure-synapse-and-classify/README.md` §11); every
+VERIFY already carried by
 `scan-azure-synapse-and-classify` itself (unchanged by this fragment); and
 `scan-credential-remaining-kinds`'s own carried-forward `ManagedIdentity` GA/preview-status recheck.
 With this fragment, all three siblings `scan-credential-remaining-kinds/README.md` §6 named as

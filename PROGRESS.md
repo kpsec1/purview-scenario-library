@@ -1396,11 +1396,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   README.md` §3/§4/§5/§11 (the base scenario, which carried the same unflagged claim as settled fact)
   and `scan-azure-sql-managed-instance-and-classify-managed-identity-credential/README.md` §3/§4/§5/
   §11 both corrected, plus their `design.md`/`rollback.md`/`reviews.md`/deploy-script `.NOTES` and
-  runtime messages. **Azure Synapse half remains a separate, narrower open VERIFY** below - the
+  runtime messages. **Azure Synapse half CLOSED 2026-12-21** (maintenance pass, see DONE below): the
   Synapse page's Reader/Storage Blob Data Reader wording ("enter your Microsoft Purview account name,
   which represents its MSI") was independently confirmed to exist (unlike Managed Instance, where no
-  such wording exists at all) but never names a UAMI alternative anywhere on that page - carried
-  forward in `scan-azure-synapse-and-classify-managed-identity-credential/README.md` §11 unchanged.
+  such wording exists at all) and never names a UAMI alternative anywhere on that page - but, unlike
+  Managed Instance, this is confirmed a documentation wording gap, not a mechanism difference: both
+  Azure's generic RBAC role-assignment mechanism and Synapse's own `CREATE USER ... FROM EXTERNAL
+  PROVIDER` T-SQL mechanism are independently, directly confirmed to be principal-type-agnostic.
+  `scan-azure-synapse-and-classify-managed-identity-credential/README.md` §3/§11 and `reviews.md`
+  updated in place.
 - [x] **CORRECTION, then CLOSED 2026-09-28:** A follow-up-to-the-follow-up grounding pass found the
   `-ResourceNames`-style scoping parameter item below was less settled than originally framed. The
   worked JSON example's `resourceTypes.AzureSynapseServerlessSql.resourceNameFilter.resources[]` key
@@ -3989,10 +3993,10 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   and data-source readiness-checklist tooling, which corroborate: a subscription-scoped (not
   resource-scoped) Reader role is documented for Managed Instance, but only to support the portal's
   registration-time subscription/server browse dropdown, not scan authentication. The **Azure
-  Synapse** half of the same VERIFY is narrower (confirmed to still apply, just never names a UAMI
-  alternative on that page) and remains open in
-  `scan-azure-synapse-and-classify-managed-identity-credential/README.md` §11 - not addressed by
-  this fragment. No new coverage added; no cmdlet, endpoint, or field shape invented.
+  Synapse** half of the same VERIFY was narrower (confirmed to still apply, just never names a UAMI
+  alternative on that page) and was not addressed by this fragment - **closed separately on
+  2026-12-21, see the DONE entry below.** No new coverage added; no cmdlet, endpoint, or field shape
+  invented.
 - [x] **Closed the `connection-and-scorecard-alerts` Update Data Source PATCH partial-merge
   VERIFY** - commit `3ae287a` - 2026-09-27. Maintenance pass: closed the open VERIFY asking whether
   `Update Data Source`'s PATCH performs a partial merge or expects (and replaces with) the full

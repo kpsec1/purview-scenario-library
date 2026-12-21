@@ -40,8 +40,8 @@ enumeration authentication, and the workspace firewall setting):
 | A user-assigned managed identity (UAMI) created and added to the Purview account | Azure identity-administration action, via the Purview account's own **Managed identities** blade | Out-of-band Azure step - see `scan-credential-remaining-kinds/README.md` §3 [[9]](#references) |
 | A Purview credential object, kind `ManagedIdentity`, referencing that UAMI | Built via `scenarios/data-map/scan-credential-remaining-kinds/deploy/New-PurviewScanCredentialExtended.ps1 -CredentialType ManagedIdentity` | This scenario's `-CredentialReferenceName` parameter is that credential object's name |
 | Reconcile the scan onto the new credential | **Data Source Administrator** role on the scan's collection | Same Purview role the base scenario's own deploy script needs |
-| Azure IAM Reader on the Synapse workspace, for the **UAMI** (not the Purview account's SAMI) | Enough visibility to enumerate workspace resources | Required for **both** dedicated and serverless scanning, same as the base scenario's SAMI grant - an owner or user access administrator must assign it. The base scenario's own grant steps are worded generically ("Microsoft Purview account MSI"), not explicitly naming UAMI as an alternative selectable principal the way the Database sibling's page does - see §11 [[4]](#references) |
-| Azure IAM Storage Blob Data Reader on the workspace's associated storage account, for the **UAMI** (**serverless only**) | Same scoping recommendation as the base scenario - prefer the storage account resource itself over resource group/subscription | A separate grant from the base scenario's SAMI grant; same generic-wording caveat as the Reader grant above - see §11 [[4]](#references) |
+| Azure IAM Reader on the Synapse workspace, for the **UAMI** (not the Purview account's SAMI) | Enough visibility to enumerate workspace resources | Required for **both** dedicated and serverless scanning, same as the base scenario's SAMI grant - an owner or user access administrator must assign it. The base scenario's own grant steps are worded generically ("Microsoft Purview account MSI"), not explicitly naming UAMI as an alternative selectable principal the way the Database sibling's page does - **confirmed a documentation wording gap, not a product restriction, see §11** [[4]](#references) [[13]](#references) |
+| Azure IAM Storage Blob Data Reader on the workspace's associated storage account, for the **UAMI** (**serverless only**) | Same scoping recommendation as the base scenario - prefer the storage account resource itself over resource group/subscription | A separate grant from the base scenario's SAMI grant; same generic-wording caveat as the Reader grant above - **resolved, see §11** [[4]](#references) [[13]](#references) |
 | Per-database enumeration login (**serverless only**), for the UAMI | `CREATE LOGIN [Username] FROM EXTERNAL PROVIDER;` run once per serverless SQL database, using the UAMI's exact managed-identity name | Same T-SQL pattern as the base scenario's SAMI grant - see §5 [[4]](#references) |
 | Per-database read grant, for the UAMI | Dedicated: `CREATE USER [Username] FROM EXTERNAL PROVIDER` + `db_datareader`. Serverless: `CREATE USER [Username] FOR LOGIN [Username]` + `db_datareader` | Same T-SQL pattern as the base scenario's SAMI grants, different `[Username]` value - see §5 [[4]](#references) |
 | Workspace firewall setting (unchanged from the base scenario) | **Allow Azure services and resources to access this workspace** = On | Orthogonal to which Purview identity authenticates - already satisfied if the base scenario's scan is running |
@@ -238,19 +238,41 @@ identity.
 - **`resourceTypes` scoping is not adopted by this scenario either**, matching the base scenario's
   own choice - see `design.md` §2 goal 2 and the base scenario's README §11 for the newly-found
   worked example this build discovered but deliberately did not act on here.
-- **VERIFY - the Azure IAM Reader/Storage Blob Data Reader role-assignment steps on this scenario's
-  own base page are worded generically enough that UAMI applicability is inferred, not
-  page-confirmed verbatim.** This fragment's **core** claim - that `ManagedIdentity` is a valid
-  `credentialType` for the `AzureSynapseWorkspaceCredential` scan `kind` - is directly confirmed by
-  a worked JSON example on this exact page (§1, `design.md` §1), stronger grounding than either
-  sibling scenario had. What is *not* independently confirmed on this page is whether its IAM
-  role-assignment and T-SQL grant steps' "Microsoft Purview account MSI" wording is meant to include
-  a UAMI the same way the Database sibling's own page explicitly says "your Microsoft Purview
-  account name or UAMI." Since IAM role assignment and SQL external-provider users are the same
-  generic mechanism regardless of principal type, this is very likely a documentation wording gap
-  rather than a real product restriction - flagged rather than silently assumed, per `AGENTS.md` §4.
-  Confirm against a pilot tenant or a future Microsoft Learn pass before treating §5 steps 2-4 as
-  page-verified rather than mechanism-inferred.
+- **CLOSED 2026-12-21** (maintenance pass, Microsoft Learn MCP) - the VERIFY asking whether the
+  Azure IAM Reader/Storage Blob Data Reader role-assignment steps and the T-SQL grant steps on this
+  scenario's own base page are meant to include a UAMI, when their wording only ever says "Microsoft
+  Purview account MSI." This fragment's **core** claim - that `ManagedIdentity` is a valid
+  `credentialType` for the `AzureSynapseWorkspaceCredential` scan `kind` - was already directly
+  confirmed by a worked JSON example on this exact page (§1, `design.md` §1), stronger grounding
+  than either sibling scenario had. The remaining open question was whether the page's *grant-step*
+  prose (as opposed to the REST `credentialType` value) extends to UAMI. **Resolved: it's a
+  documentation wording gap, not a product restriction**, on both halves:
+  - A fresh direct fetch of `register-scan-synapse-workspace` (2026-12-21) confirms its Enumeration
+    authentication steps still read only "enter your Microsoft Purview account name, which
+    represents its MSI/managed service identity (MSI)" throughout - Microsoft never added "or UAMI"
+    wording here the way the Database sibling's page does. That rules out "already fixed upstream,"
+    but doesn't by itself answer whether the underlying IAM mechanism supports UAMI.
+  - Microsoft's own generic Azure RBAC reference, "Assign Azure roles using the Azure portal,"
+    confirms the **Add role assignment** pane's Members step is principal-type-agnostic at the
+    platform level: choosing **Managed identity** as the member type, then selecting
+    user-assigned or system-assigned, is the standard mechanism for granting *any* Azure RBAC role
+    to *any* managed identity on *any* resource's Access control (IAM) blade - it isn't a
+    per-service capability that an individual product team opts into or documents separately
+    [[13]](#references). This directly covers the **Reader**/**Storage Blob Data Reader** grants.
+  - For the T-SQL half, Microsoft's "Managed identities in Microsoft Entra for Azure Synapse
+    Analytics" page states explicitly that Entra ID "supports two types of managed identities:
+    system-assigned ... and user-assigned," that a UMI (UAMI) is used with a Synapse workspace via
+    the same `CREATE USER ... FROM EXTERNAL PROVIDER` statement, and that "to access a database in
+    a dedicated or serverless SQL pool, create a database user for the managed identity and grant
+    the required permissions" - naming UMI by name, in this exact context, with no SAMI-only
+    caveat [[14]](#references). This directly covers the `CREATE LOGIN`/`CREATE USER FROM EXTERNAL
+    PROVIDER` T-SQL steps (§5 steps 3-4).
+
+  Both the generic IAM mechanism and the Synapse-specific T-SQL mechanism are now independently,
+  directly confirmed to be principal-type-agnostic - the base page's prose is simply a copy-paste
+  holdover from before `ManagedIdentity` credentials existed for this scan `kind`, not evidence of
+  an unsupported path. §3's table rows above updated from "same generic-wording caveat" to
+  "resolved." §5 steps 2-4 can now be treated as mechanism-confirmed rather than mechanism-inferred.
 - **The three-part serverless grant model means a partial grant can leave serverless scanning broken
   while dedicated scanning succeeds (or vice versa) - unchanged risk from the base scenario, now
   targeting the UAMI instead of SAMI.** No Purview API exists to verify any of the underlying Azure
@@ -273,6 +295,8 @@ identity.
 10. Credential - Get / List REST API reference - <https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential>
 11. `scenarios/data-map/scan-credential-remaining-kinds/` - the `ManagedIdentity` credential kind this scenario consumes.
 12. `scenarios/data-map/scan-azure-sql-and-classify-managed-identity-credential/`, `scan-azure-sql-managed-instance-and-classify-managed-identity-credential/` - the two sibling scenarios this scenario ports the reconciliation pattern from; see `design.md` §1 for the confirmed differences.
+13. Assign Azure roles using the Azure portal - "Step 4: Select who needs access" (confirms the **Add role assignment** pane's Members step supports **Managed identity** as its own member type, covering both user-assigned and system-assigned, as a generic Azure RBAC platform mechanism independent of resource type) - <https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal#step-4-select-who-needs-access>
+14. Managed identities in Microsoft Entra for Azure Synapse Analytics (confirms a user-assigned managed identity (UMI) uses the same `CREATE USER ... FROM EXTERNAL PROVIDER` database-user mechanism as system-assigned, by name, for dedicated and serverless SQL pools) - <https://learn.microsoft.com/azure/synapse-analytics/sql/authentication-azure-ad-user-assigned-managed-identity>
 
 > Re-verify all links, API versions, and REST body shapes against current Microsoft Learn before a
 > customer-facing deployment. The `ManagedIdentity` credential kind remains Microsoft-labeled
