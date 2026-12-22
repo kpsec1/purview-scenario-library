@@ -3691,6 +3691,29 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Fixed a material accuracy gap in `docs/licensing-matrix.md`'s Data Governance rows
+  (Data Map / Unified Catalog / Data Quality-Health / Data Estate Insights / Data Lineage)** -
+  commit `<pending>` - 2026-12-22 (maintenance pass, not a VERIFY closure - AGENTS.md maintenance
+  scope item (b), a concrete inaccuracy fix).
+  Microsoft Learn now states, consistently and verbatim across every Unified Catalog / Data Map /
+  data-governance page checked this pass (`purview/data-governance-overview`,
+  `purview/unified-catalog`, `purview/data-governance-plan`, `purview/unified-catalog-application-card`,
+  and others) that **Microsoft Purview Unified Catalog and the classic Microsoft Purview data
+  governance capabilities (formerly Azure Purview) are being retired**, consolidating into
+  **Microsoft Fabric**: new Purview data-governance accounts can no longer be created, and existing
+  ones remain in maintenance mode only through **November 12, 2027**. Purview's data security and
+  compliance capabilities (everything else this library covers) are explicitly unaffected. This
+  library's licensing matrix - the single cross-cutting doc every scenario links to instead of
+  restating licensing (`AGENTS.md` §8, matrix header) - presented these five rows as ordinary,
+  current capabilities with no hint of this. Added a dated product-direction callout directly under
+  the Data Governance rows in `docs/licensing-matrix.md` §2, a new source [15], and a header note,
+  rather than touching each of the ~30 individual `scenarios/data-map/`, `scenarios/unified-catalog/`,
+  `scenarios/data-quality/`, and `scenarios/data-lineage/` scenario files (out of scope for a single
+  maintenance fragment per `AGENTS.md` §6 - those scenarios already read correctly as author-only
+  reference material for a tenant already on this line; the gap was the licensing matrix presenting
+  it as a live recommendation path with no caveat). No scenario content changed; no new coverage
+  added. Re-check the November 2027 maintenance-mode end date and transition guidance
+  (<https://aka.ms/DG-Deprecation>) periodically as that date approaches.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network

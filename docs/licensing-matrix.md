@@ -6,7 +6,8 @@
 > **Verify before you quote a customer.** Licensing changes frequently. The Microsoft
 > **Product Terms** and the **Purview service description** are the only authoritative sources -
 > this matrix is a practitioner's summary grounded in Microsoft Learn, current as of
-> **2026-09-10**. Sources are linked at the bottom; re-check them before a sales commitment.
+> **2026-09-10** (Data Governance retirement notice added 2026-12-22 - see §2 below). Sources are
+> linked at the bottom; re-check them before a sales commitment.
 
 ---
 
@@ -59,11 +60,30 @@ equivalents unless noted - always confirm against Product Terms for GCC/GCC-High
 | **DSPM for AI** | Copilot & GenAI data-security posture | See `ai-microsoft-purview-considerations` | Audit of Copilot activity included in **E5**; broader protections may bill **PAYG** |
 | DSPM for AI | DLP for Microsoft Copilot - restrict **files & emails** (label-exclusion rule) | **E5** - Microsoft 365/Office 365 E5/A5, **Microsoft Purview Suite/EDU/FLW**, or **Microsoft 365/A5/F5 Information Protection and Governance** | Listed **No** on Business Basic/Standard/Premium and the E3/A3/A1/G3/F3/F1 tiers [[14]](#sources-microsoft-learn--re-verify-before-quoting) |
 | DSPM for AI | DLP for Microsoft Copilot - safeguard **prompts** (SIT-based web-grounding / full-block rule) | **All Microsoft 365 Copilot and Copilot Chat licenses**, any underlying M365 tier | Listed **Yes*** for every Copilot-licensed tier - do not over-quote E5 for this half of the policy [[14]](#sources-microsoft-learn--re-verify-before-quoting) |
-| **Data Map** | Scan & classify into Data Map | Azure subscription | No scan charge once on Unified Catalog PAYG or Enterprise tier |
-| **Unified Catalog** | Curate/govern technical assets | **PAYG only** | Metered: **unique governed assets/day** |
-| **Data Quality / Health** | DQ rules, scorecards, health mgmt | **PAYG only** | Metered: **Data Governance Processing Units (DGPU)**; Basic/Standard/Advanced SKUs |
-| **Data Estate Insights** | Classification/coverage reporting | Per governance tier | Classic pricing vs Unified Catalog - confirm tier |
-| **Data Lineage** | Lineage capture & validation | Part of Data Map/Catalog | Follows Data Map / Unified Catalog billing |
+| **Data Map** | Scan & classify into Data Map | Azure subscription | No scan charge once on Unified Catalog PAYG or Enterprise tier. **Retiring - see note below.** |
+| **Unified Catalog** | Curate/govern technical assets | **PAYG only** | Metered: **unique governed assets/day**. **Retiring - see note below.** |
+| **Data Quality / Health** | DQ rules, scorecards, health mgmt | **PAYG only** | Metered: **Data Governance Processing Units (DGPU)**; Basic/Standard/Advanced SKUs. **Retiring - see note below.** |
+| **Data Estate Insights** | Classification/coverage reporting | Per governance tier | Classic pricing vs Unified Catalog - confirm tier. **Retiring - see note below.** |
+| **Data Lineage** | Lineage capture & validation | Part of Data Map/Catalog | Follows Data Map / Unified Catalog billing. **Retiring - see note below.** |
+
+> **⚠ Product-direction notice (added 2026-12-22, maintenance pass): the five rows above are a
+> retiring product line, not an ordinary licensing footnote.** Microsoft has announced that
+> **Microsoft Purview Unified Catalog and the classic Microsoft Purview data governance
+> capabilities (Data Map, Unified Catalog, Data Quality/Health, Data Estate Insights, Data
+> Lineage - formerly Azure Purview) are being retired**, with data governance consolidating into
+> **Microsoft Fabric**. New Microsoft Purview data governance accounts **can no longer be
+> created**; existing ones stay in **maintenance mode through November 12, 2027**. This does
+> **not** affect Microsoft Purview as a whole or any of its **data security and compliance**
+> capabilities (Information Protection, DLP, Insider Risk Management, Compliance Manager,
+> eDiscovery, Audit, Data Lifecycle Management, Records Management, Information Barriers, etc.) -
+> Microsoft states explicitly those are unaffected and continue to be invested in. Every scenario
+> this library ships under `scenarios/data-map/`, `scenarios/unified-catalog/`,
+> `scenarios/data-quality/`, and `scenarios/data-lineage/` falls in the retiring line; treat them
+> as reference material for tenants already using it through the November 2027 maintenance-mode
+> window, not as a greenfield recommendation for a net-new deployment - point a net-new data
+> governance need at Microsoft Fabric instead. See the retirement announcement and transition
+> guidance for current timelines before scoping any new work here.
+> [[15]](#sources-microsoft-learn--re-verify-before-quoting)
 | **Compliance Manager** | Assessments & improvement actions | **E3** (base) / **E5** (premium templates) | Premium assessment templates need E5/Suite |
 | **Communication Compliance** | Policy detection & review | **E5**, Suite, or E5 add-on | Non-M365 indicators → **PAYG** |
 | **eDiscovery (Standard)** | Holds, search, export | **E3** | |
@@ -264,6 +284,12 @@ before budgeting anything at all.
 - Administrative units prerequisites - <https://learn.microsoft.com/purview/purview-admin-units>
 - Sensitivity labels in Data Map (licensing FAQ) - <https://learn.microsoft.com/purview/data-map-sensitivity-labels-faq>
 - Purview pricing calculators - <https://azure.microsoft.com/pricing/details/purview/>
+- [15] Microsoft Purview data governance retirement notice (Unified Catalog, Data Map, Data
+  Quality/Health, Data Estate Insights, Data Lineage retiring; consolidating into Microsoft
+  Fabric; maintenance mode through November 12, 2027) - confirmed verbatim across multiple current
+  Microsoft Learn pages (e.g. `purview/data-governance-overview`, `purview/unified-catalog`,
+  `purview/data-governance-plan`) - <https://learn.microsoft.com/purview/data-governance-overview>,
+  transition guidance - <https://aka.ms/DG-Deprecation>
 - [8] Protect your tenant with Insider Risk in Conditional Access (Entra ID P2 licensing
   requirement for the Conditional Access Insider Risk condition) - <https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-insider-risk-condition>
 - [9] Set up Microsoft Entra terms of use with Conditional Access (Entra ID P1 licensing floor for
