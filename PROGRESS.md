@@ -3693,7 +3693,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 ## DONE
 - [x] **Fixed a material accuracy gap in `docs/licensing-matrix.md`'s Data Governance rows
   (Data Map / Unified Catalog / Data Quality-Health / Data Estate Insights / Data Lineage)** -
-  commit `<pending>` - 2026-12-22 (maintenance pass, not a VERIFY closure - AGENTS.md maintenance
+  commit `fc54a55` - 2026-12-22 (maintenance pass, not a VERIFY closure - AGENTS.md maintenance
   scope item (b), a concrete inaccuracy fix).
   Microsoft Learn now states, consistently and verbatim across every Unified Catalog / Data Map /
   data-governance page checked this pass (`purview/data-governance-overview`,
