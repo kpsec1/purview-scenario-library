@@ -44,7 +44,7 @@ the point is to be genuinely useful to the Purview community, not to sell it.
 
 Eighteen Purview modules, organized the way Microsoft organizes them:
 
-**Data Governance** - Data Map (9) · Unified Catalog (6) · Data Estate Insights (3) · Data Quality (2) · Data Lineage (2)
+**Data Governance** - Data Map (9) · Unified Catalog (6) · Data Estate Insights (3) · Data Quality (2) · Data Lineage (2) **- ⚠️ Microsoft announced on 2026-11-12 that Purview data governance (Unified Catalog, Data Map, Workflows) is retiring, maintenance mode only through 2027-11-12, new accounts can no longer be created; see `docs/licensing-matrix.md` §2. Purview data security/compliance is unaffected.**
 **Data Security** - DLP (18) · Insider Risk Management (10) · Information Protection (4) · Adaptive Protection (6) · DSPM for AI (3) · Data Security Investigations (1)
 **Risk & Compliance** - Data Lifecycle Management (9) · eDiscovery (8) · Compliance Manager (6) · Records Management (5) · Communication Compliance (4) · Audit (4) · Information Barriers (3)
 **Cross-cutting** - Licensing matrix · RBAC model · Graph/PowerShell automation surface · Migration

@@ -7,6 +7,11 @@
 > **Product Terms** and the **Purview service description** are the only authoritative sources -
 > this matrix is a practitioner's summary grounded in Microsoft Learn, current as of
 > **2026-09-10**. Sources are linked at the bottom; re-check them before a sales commitment.
+>
+> **Maintenance update (2026-12-23):** Section 2's Data Map / Unified Catalog / Data Quality /
+> Data Estate Insights / Data Lineage rows now carry a retirement notice - Microsoft announced the
+> retirement of Purview data governance (not Purview as a whole) in favor of Microsoft Fabric's
+> OneLake catalog. See the note inline in the table and [[16]](#sources-microsoft-learn--re-verify-before-quoting).
 
 ---
 
@@ -59,11 +64,26 @@ equivalents unless noted - always confirm against Product Terms for GCC/GCC-High
 | **DSPM for AI** | Copilot & GenAI data-security posture | See `ai-microsoft-purview-considerations` | Audit of Copilot activity included in **E5**; broader protections may bill **PAYG** |
 | DSPM for AI | DLP for Microsoft Copilot - restrict **files & emails** (label-exclusion rule) | **E5** - Microsoft 365/Office 365 E5/A5, **Microsoft Purview Suite/EDU/FLW**, or **Microsoft 365/A5/F5 Information Protection and Governance** | Listed **No** on Business Basic/Standard/Premium and the E3/A3/A1/G3/F3/F1 tiers [[14]](#sources-microsoft-learn--re-verify-before-quoting) |
 | DSPM for AI | DLP for Microsoft Copilot - safeguard **prompts** (SIT-based web-grounding / full-block rule) | **All Microsoft 365 Copilot and Copilot Chat licenses**, any underlying M365 tier | Listed **Yes*** for every Copilot-licensed tier - do not over-quote E5 for this half of the policy [[14]](#sources-microsoft-learn--re-verify-before-quoting) |
-| **Data Map** | Scan & classify into Data Map | Azure subscription | No scan charge once on Unified Catalog PAYG or Enterprise tier |
-| **Unified Catalog** | Curate/govern technical assets | **PAYG only** | Metered: **unique governed assets/day** |
-| **Data Quality / Health** | DQ rules, scorecards, health mgmt | **PAYG only** | Metered: **Data Governance Processing Units (DGPU)**; Basic/Standard/Advanced SKUs |
-| **Data Estate Insights** | Classification/coverage reporting | Per governance tier | Classic pricing vs Unified Catalog - confirm tier |
-| **Data Lineage** | Lineage capture & validation | Part of Data Map/Catalog | Follows Data Map / Unified Catalog billing |
+
+> ⚠️ **RETIRING, not a licensing option to sell going forward.** Microsoft announced on
+> **2026-11-12** that **Microsoft Purview data governance - Unified Catalog, Data Map, and
+> Workflows - is retiring**, with **end of support on 2027-11-12** (both the product's own
+> "Important" banner, now shown on multiple current Learn pages, and a dated partner-channel
+> announcement independently give this same 2027-11-12 cutoff). **New Purview data governance
+> accounts can no longer be created**; existing ones stay in maintenance mode only until that
+> date. Microsoft is
+> directing new data governance conversations to **Microsoft Fabric and the OneLake catalog**
+> instead. This does **not** affect Purview data security/compliance (DLP, IRM, eDiscovery,
+> retention, etc.) - only the four rows immediately below (Data Map, Unified Catalog, Data
+> Quality/Health, Data Estate Insights) and Data Lineage, which rides on them. Quote this
+> capability only as a bridge for an existing deployment through the maintenance window, never as
+> a new, multi-year governance platform choice [[16]](#sources-microsoft-learn--re-verify-before-quoting).
+
+| **Data Map** | Scan & classify into Data Map | Azure subscription | No scan charge once on Unified Catalog PAYG or Enterprise tier - **retiring, see note above** |
+| **Unified Catalog** | Curate/govern technical assets | **PAYG only** | Metered: **unique governed assets/day** - **retiring, see note above** |
+| **Data Quality / Health** | DQ rules, scorecards, health mgmt | **PAYG only** | Metered: **Data Governance Processing Units (DGPU)**; Basic/Standard/Advanced SKUs - **retiring, see note above** |
+| **Data Estate Insights** | Classification/coverage reporting | Per governance tier | Classic pricing vs Unified Catalog - confirm tier - **retiring, see note above** |
+| **Data Lineage** | Lineage capture & validation | Part of Data Map/Catalog | Follows Data Map / Unified Catalog billing - **retiring, see note above** |
 | **Compliance Manager** | Assessments & improvement actions | **E3** (base) / **E5** (premium templates) | Premium assessment templates need E5/Suite |
 | **Communication Compliance** | Policy detection & review | **E5**, Suite, or E5 add-on | Non-M365 indicators → **PAYG** |
 | **eDiscovery (Standard)** | Holds, search, export | **E3** | |
@@ -286,6 +306,21 @@ before budgeting anything at all.
 - [15] Manage pay-as-you-go and per-user licensing usage (Usage center pausable-features table -
   Data Security Investigations listed as not pausable, unlike Communication Compliance/Audit/
   Information Protection/Data Lifecycle Management) - <https://learn.microsoft.com/purview/purview-billing-usage>
+- [16] Microsoft Purview data governance retirement - confirmed directly against the "Important"
+  banner now shown on multiple current Learn pages (Unified Catalog overview, data governance
+  overview, data governance planning, Unified Catalog planning, OKRs, application card, type
+  definitions API, portal data-governance overview, region-availability page), all stating
+  verbatim: "Microsoft Purview Unified Catalog and classic Microsoft Purview data governance
+  capabilities (formerly Azure Purview) are being retired... New Microsoft Purview data governance
+  accounts can no longer be created, and existing data governance capabilities will remain in
+  maintenance mode through November 12, 2027" - <https://learn.microsoft.com/purview/unified-catalog>;
+  corroborated by the dated partner-channel announcement ("As of November 12, 2026, Microsoft
+  Purview Data Governance is being retired, with an end of support by November 12, 2027. This
+  includes the Unified Catalog, Data Map, Workflows, and Microsoft Azure Purview solutions.") -
+  <https://learn.microsoft.com/partner-center/announcements/2026-november#update-on-the-microsoft-data-governance-strategy>;
+  full retirement timeline/transition guidance at <https://aka.ms/DG-Deprecation> (not independently
+  fetched by this pass - short-link redirect target unconfirmed; cite the two Learn pages above as
+  the primary sources, not this link, until it is).
 
 > **Disclaimer:** SKU names, tiers, and PAYG meters change. Nothing here is a licensing guarantee.
 > Validate every entitlement against Product Terms and the service description for the customer's

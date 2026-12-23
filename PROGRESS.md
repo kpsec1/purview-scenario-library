@@ -8956,6 +8956,31 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   updated in place; no script behavior change.
 
 ## Blocked / needs user
+- **Maintenance fix (2026-12-23, fragment: fix a concrete inaccuracy in already-shipped content -
+  not a new scenario, no new TODO added per the maintenance loop's scope):** confirmed via
+  Microsoft Learn MCP (multiple current pages, all carrying the same verbatim "Important" banner -
+  `unified-catalog`, `data-governance-overview`, `data-governance-plan`, `unified-catalog-plan`,
+  `unified-catalog-okrs-create-manage`, `unified-catalog-application-card`,
+  `data-governance-purview-portal`, `unified-catalog-regions` - corroborated by a dated
+  partner-channel announcement) that **Microsoft Purview data governance - Unified Catalog, Data
+  Map, and Workflows - is retiring**: no new data governance accounts can be created, and existing
+  ones stay in maintenance mode only through **2027-11-12** (retirement announced 2026-11-12;
+  Purview data security/compliance - DLP, IRM, eDiscovery, retention, etc. - is explicitly
+  unaffected). This repo's ~15 Data Map/Unified Catalog scenarios and `docs/licensing-matrix.md`
+  §2 carried **no mention of this** before today, which is a material, dated inaccuracy by
+  omission for a resource that claims to be "technically airtight." Fixed in the two highest-value,
+  cross-cutting places a single fragment can reach without touching per-scenario files (out of
+  scope for one fragment under this loop's "no new scenario, one item" rule): `docs/
+  licensing-matrix.md` §2 (retirement callout inserted above the Data Map/Unified Catalog/Data
+  Quality/Data Estate Insights/Data Lineage rows, each row annotated, new source [16] added, dated
+  addendum in the top banner) and the root `README.md` "What's covered" Data Governance line
+  (inline warning + pointer to the matrix). **Not done** (deliberately out of scope for this
+  fragment, and not added here as a new backlog TODO per this maintenance loop's hard limit on
+  adding new TODOs): propagating the same caveat into each individual Data Map/Unified Catalog
+  scenario's own `README.md` §3/§11. A future maintenance run treating "propagate this retirement
+  notice to one Data Map/Unified Catalog scenario" as its single fix-an-error item would be in
+  scope without being a new-coverage violation, since it corrects existing shipped content rather
+  than adding a scenario.
 - **Git note (2026-09-27, not a blocker - a shallow-clone variant of the 2026-09-16 incident below,
   recorded so the next run doesn't misread it as real divergence):** this session also started on a
   **detached HEAD** with a stale local `main` (49 commits behind). Following the 2026-09-16 fix's own
