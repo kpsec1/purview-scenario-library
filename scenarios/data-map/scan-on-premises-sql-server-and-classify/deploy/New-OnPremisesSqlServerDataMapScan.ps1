@@ -114,8 +114,12 @@
     structurally incompatible with username+password auth except 'SqlAuth', which Microsoft's own
     worked example already confirms is used for SQL Authentication) - not a Microsoft-published
     mapping, still flagged as an explicit VERIFY. 'SqlAuth' is the default because it is the
-    credential type Microsoft's own worked PowerShell example for this exact scan kind uses. See
-    README.md Section 11.
+    credential type Microsoft's own worked PowerShell example for this exact scan kind uses.
+    Re-grounded 2026-12-24: the type-specific ISqlServerDatabaseCredentialScan.CredentialType
+    PSArgumentCompleter (five values: AccountKey/ServicePrincipal/BasicAuth/SqlAuth/AmazonARN) and
+    an exhaustive sweep of every published New-AzPurview*CredentialScanObject worked example (all
+    use 'SqlAuth') were checked and add no Windows-specific value either - still no Microsoft
+    mapping statement exists. See README.md Section 11.
 
 .PARAMETER DataSourceName
     Name for the registered data source object. Defaults to a sanitized form of -ServerEndpoint.
@@ -239,7 +243,8 @@
     Section 11 for the full writeup):
     - Which CredentialType enum value corresponds to "Windows Authentication" in the portal - this
       script's -CredentialType 'BasicAuth' default-alternative is now grounded by elimination against
-      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28), but remains an
+      the complete, confirmed-exhaustive CredentialType enum (re-grounded 2026-09-28, narrowed again
+      2026-12-24 against a type-specific enum and a sweep of worked examples), but remains an
       elimination argument, not a Microsoft-published mapping statement.
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

@@ -2959,6 +2959,20 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
   `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
   only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
+  **Narrowed again 2026-12-24** (Microsoft Learn MCP, maintenance pass): fetched a second,
+  type-specific primary source - `ISqlServerDatabaseCredentialScan.CredentialType`'s
+  `PSArgumentCompleter` (.NET reference) - which scopes the enum to exactly five values for this scan
+  kind (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`), omitting
+  `ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity`; this does not add a Windows-specific candidate,
+  so the elimination conclusion is unchanged. Also recorded two new negative findings rather than
+  acted on: `New-AzPurviewSqlServerDatabaseCredentialScanObject`'s published syntax has no `-Domain`
+  parameter even though the object model it builds inherits a `domain` property from `ScanProperties`
+  ("The domain of the scan"); and every Microsoft-published `New-AzPurview*CredentialScanObject`
+  worked example found via Microsoft Learn's code sample search (SQL Server, Azure SQL Database,
+  Azure SQL Data Warehouse, Azure SQL Managed Instance) uses `CredentialType 'SqlAuth'` exclusively,
+  with none demonstrating Windows Authentication. `README.md` §11/§12 refs [19]-[21], `design.md`
+  table row, `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks
+  updated in place. Still open; re-close only on a Microsoft worked example or explicit statement.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
