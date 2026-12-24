@@ -322,6 +322,28 @@ same consumption-based billing applies regardless of where the SHIR runs.
   for a Windows Authentication deployment without confirming against a pilot tenant first. Remains
   open; re-close only if Microsoft publishes a worked example or an explicit statement naming the
   `CredentialType` value for Windows Authentication specifically.
+  **Maintenance addendum (2026-12-24, Microsoft Learn MCP):** this pass found and fetched a second,
+  more specific primary source than the general 8-value `CredentialReference.credentialType` schema
+  above: the Az.Purview PowerShell module's own `ISqlServerDatabaseCredentialScan.CredentialType`
+  / `IExpandingResourceScanPropertiesResourceTypes.SqlServerDatabaseCredentialType` .NET reference
+  pages each publish a `PSArgumentCompleter` scoped specifically to this scan kind, listing only
+  five values - `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN` - omitting
+  `ConsumerKeyAuth`, `DelegatedAuth`, and `ManagedIdentity` entirely
+  [[19]](#references)[[20]](#references). This is a narrower, type-specific restatement of the same
+  enum, not a new candidate or a reversal; it does not add a Windows-specific value, so the
+  elimination conclusion (`BasicAuth`) is unchanged. Two further negative findings from this pass,
+  recorded rather than acted on: (1) `New-AzPurviewSqlServerDatabaseCredentialScanObject`'s published
+  syntax exposes no `-Domain` parameter at all, even though the object model it builds
+  (`SqlServerDatabaseCredentialScanProperties`, via `AzureSqlCredentialScanProperties` and
+  `ScanProperties`) defines an inherited `domain` property ("The domain of the scan")
+  [[21]](#references) - Microsoft's own cmdlet for constructing this exact scan kind does not surface
+  a way to set it, and no page states whether `domain` is Windows-Authentication-specific, so this is
+  flagged rather than used to infer a mapping; (2) a sweep of every Microsoft-published
+  `New-AzPurview*CredentialScanObject` worked PowerShell example found via Microsoft Learn's code
+  sample search (SQL Server, Azure SQL Database, Azure SQL Data Warehouse, Azure SQL Managed
+  Instance) uses `CredentialType 'SqlAuth'` exclusively - none demonstrates `BasicAuth` or any other
+  value for a SQL-family credential scan, so there is still no Microsoft-published worked example of
+  Windows Authentication's `CredentialType` value anywhere. Remains open on the same terms as above.
 - **~~The credential object and~~ the SHIR software install remain portal-only. CORRECTED
   2026-09-16 - the credential half of this claim was wrong.** This build concluded that no
   documented REST endpoint existed for creating a Purview credential object. It does: **Credential**
@@ -377,9 +399,14 @@ same consumption-based billing applies regardless of where the SHIR runs.
 16. Data governance roles and permissions in Microsoft Purview (classic Data Map role vocabulary) - <https://learn.microsoft.com/purview/data-gov-classic-permissions>
 17. `scenarios/data-map/scan-azure-sql-and-classify/`, `scan-azure-sql-managed-instance-and-classify/`, `scan-azure-synapse-and-classify/` - the three sibling scenarios this fragment extends; see their README.md/design.md for shared reasoning not repeated here.
 18. Credential - Create Or Replace (REST reference, API version 2023-09-01 - publishes the complete, authoritative `CredentialType` enum with a one-line description per value: `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`, `ConsumerKeyAuth`, `DelegatedAuth`, `ManagedIdentity`; no Windows-specific value exists) - <https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace>
+19. ISqlServerDatabaseCredentialScan.CredentialType property (.NET reference, Az.Purviewdata module - `PSArgumentCompleter` scoped to this scan kind lists exactly five values: `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`) - <https://learn.microsoft.com/dotnet/api/microsoft.azure.powershell.cmdlets.purviewdata.models.isqlserverdatabasecredentialscan.credentialtype>
+20. New-AzPurviewSqlServerDatabaseCredentialScanObject (Az.Purview PowerShell module - published syntax confirms no `-Domain` parameter exists on this cmdlet) - <https://learn.microsoft.com/powershell/module/az.purview/new-azpurviewsqlserverdatabasecredentialscanobject>
+21. AzureSqlScanProperties.domain / ScanProperties.domain ("The domain of the scan") property (JavaScript reference, @azure-rest/purview-scanning, inherited by SqlServerDatabaseCredentialScanProperties) - <https://learn.microsoft.com/javascript/api/@azure-rest/purview-scanning/azuresqlscanproperties>
 
 > Re-verify all links and the one remaining VERIFY item in §11 (Windows Authentication's
 > `CredentialType` value) against current Microsoft Learn before a customer-facing deployment - the
 > Data Map REST surface is explicitly called out by Microsoft as evolving. The system scan rule set
 > name VERIFY was closed 2026-09-26; the Windows Authentication `CredentialType` VERIFY was narrowed
-> (elimination against the complete enum) but remains open as of 2026-09-28.
+> (elimination against the complete enum) on 2026-09-28, and narrowed again (type-specific enum
+> citation plus two negative findings, still no Microsoft-published mapping) on 2026-12-24, but
+> remains open.

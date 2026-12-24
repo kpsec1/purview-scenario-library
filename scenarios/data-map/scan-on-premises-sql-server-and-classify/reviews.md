@@ -178,3 +178,14 @@ re-grounded, not closed. A direct fetch of the Credential - Create Or Replace RE
 none Windows-specific, narrowing the script's `'BasicAuth'` default-alternative to an
 elimination-grounded (not Microsoft-published) mapping. Still open; re-close only on a Microsoft
 worked example or explicit statement.
+
+**Maintenance addendum (2026-12-24):** re-grounded again via Microsoft Learn MCP, still not closed.
+Found a second, type-specific primary source (`ISqlServerDatabaseCredentialScan.CredentialType`'s
+`PSArgumentCompleter`, `README.md` §11/§12 `#19`/`#20` references) listing only five values for this
+exact scan kind - the same five candidates minus `ConsumerKeyAuth`/`DelegatedAuth`/`ManagedIdentity`
+- which does not add a Windows-specific value. Also checked and recorded as open negative findings:
+`New-AzPurviewSqlServerDatabaseCredentialScanObject` exposes no `-Domain` parameter despite the
+underlying object model defining one (`#21` reference), and every Microsoft-published
+`New-AzPurview*CredentialScanObject` worked example across the SQL family uses `'SqlAuth'` with none
+demonstrating Windows Authentication. Still open; re-close only on a Microsoft worked example or
+explicit statement naming the value for Windows Authentication.
