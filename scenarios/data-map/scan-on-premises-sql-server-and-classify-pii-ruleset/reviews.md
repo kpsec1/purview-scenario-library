@@ -197,3 +197,22 @@ required changes, both specifically calling out this build's stronger-than-usual
 grounding did and did not resolve. No Fail verdicts. This is the fourth and last of this repo's Data
 Map PII-only scan rule set scenarios - no further "apply this pattern to source type X" follow-up
 remains open. Fragment meets `AGENTS.md` §9's definition of done.
+
+---
+
+## Correction addendum (2026-12-25 maintenance pass)
+
+The System ruleset's literal `name` VERIFY discussed throughout this review (Red Team finding 1,
+Microsoft Product Owner finding 5, and the Summary above) is no longer open. The base scenario
+(`scan-on-premises-sql-server-and-classify/README.md` §11) independently closed it on 2026-09-26
+via the Microsoft Learn System Scan Rulesets - Get REST reference's own worked example (a system
+scan ruleset's `name` always equals its `kind`), but that closure was never propagated to this
+sibling scenario's files until this maintenance pass, which also independently corroborated it via
+the `@azure-rest/purview-scanning` SDK's typed `kind` discriminators
+(`AzureSqlDatabaseSystemScanRuleset.kind = "AzureSqlDatabase"`, matching the PowerShell worked
+example's confirmed `-ScanRulesetName`/`-ScanRulesetType 'System'` pairing, by the identical pattern
+as `SqlServerDatabaseSystemScanRuleset.kind = "SqlServerDatabase"`). `README.md` §11, `design.md`
+§2/§4, `rollback.md`, and both deploy scripts' doc-comments were corrected in place rather than left
+standing next to a review that treats the question as open. This does not change Red Team finding
+1's underlying engineering point (that `kind`-confirmation and `name`-confirmation are logically
+distinct claims and must not be conflated) - it only updates which of the two is now proven.
