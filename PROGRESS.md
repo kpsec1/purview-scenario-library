@@ -71,12 +71,25 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   eDiscovery experience - not merely unautomatable. `premium-legal-hold-and-export/README.md` §11
   and `design.md` §7 corrected in place instead of a companion scenario being built on the original
   (now-superseded) assumption.
-- [ ] VERIFY (pilot tenant, before production reliance): whether the custodian `userSource`
-  `includedSources` property accepts the combined string `"mailbox, site"` (Microsoft's own worked
-  *beta*-namespace example) on the current *v1.0* `POST .../custodians/{id}/userSources` endpoint,
-  whose own v1.0 worked example shows only a single value (`"mailbox"`) - flagged inline in
-  `premium-legal-hold-and-export/README.md` §11 and `deploy/New-EdiscoveryPremiumLegalHold.ps1`'s
-  `.NOTES` rather than resolved by guessing a JSON-array shape neither reference confirms.
+- [ ] VERIFY narrowed 2026-10-14 (Microsoft Learn MCP, maintenance pass): whether the custodian
+  `userSource` `includedSources` property accepts the combined string `"mailbox, site"` on the
+  current *v1.0* `POST .../custodians/{id}/userSources` endpoint - its own worked *request* example
+  still shows only a single value (`"mailbox"`), never the combined form as client input. Two new
+  facts recorded rather than guessed: (1) that same v1.0 example's worked *response* normalizes
+  `includedSources` to `"mailbox,site"` (no space) even though the request sent only `"mailbox"`,
+  consistent with `userSource` being documented as "the container for a user's mailbox and OneDrive
+  for Business site" - suggesting the v1.0 endpoint may already resolve to both regardless of what's
+  requested; (2) the deprecated beta `microsoft.graph.ediscovery` sibling endpoint's own worked
+  example - previously referenced in this scenario's README only as "Microsoft's own worked beta
+  example" with no citation - is now directly fetched and cited: its request body literally sends
+  `"includedSources": "mailbox, site"` (comma+space) and receives `201 Created`. So the combined
+  form is Microsoft-documented as accepted input on the beta custodian endpoint specifically, just
+  not yet on a v1.0 worked request example. Remains open - re-close only on a v1.0 worked request
+  example using the combined form, or a pilot-tenant check. `premium-legal-hold-and-export/
+  README.md` §11 (new reference 29) and `reviews.md` (maintenance addendum) updated in place; also
+  corrected a stale citation in `deploy/New-EdiscoveryPremiumLegalHold.ps1`'s
+  `Confirm-CustodianUserSource` comment, which pointed at reference 11 (an unrelated review-set
+  article) instead of reference 23 (Create custodian userSource, v1.0).
 - [x] Once `scenarios/insider-risk/` has a scenario producing an escalatable Insider Risk
   Management case, wire the documented IRM-case → eDiscovery (Premium) case escalation integration
   - **built** as `scenarios/insider-risk/irm-case-escalation-to-ediscovery/` (see DONE below).
@@ -344,21 +357,25 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   below rather than guessed either way.
 
 ### Follow-ups discovered while building the Defender for Endpoint device control macOS USB allowlist (JAMF) scenario
-- [ ] VERIFY (`developer.jamf.com`, or a pilot JAMF Pro tenant): whether a documented JAMF Pro
-  REST/Classic API request body exists for programmatically setting a Custom-Schema-sourced
-  Application & Custom Settings property's value (the mechanism `mac-device-control-jamf` uses for
-  the Device Control Policy property) - as opposed to uploading a plain `.plist` file, a different,
-  simpler mechanism JAMF also supports for other Defender for Endpoint preferences. `developer.
-  jamf.com` was unreachable from this build's network environment, so this could not be checked
-  directly. If found, `defender-device-control-usb-allowlist-macos-jamf`'s Steps 2-4 (`README.md`
-  §5) could be automated end-to-end instead of staying JAMF-console-only - see that scenario's
-  `README.md` §11 and `design.md` §3.
-- [ ] Once the item above is resolved and a JAMF Pro API path is confirmed, revisit
-  `defender-device-control-usb-allowlist-macos-jamf/reviews.md`'s Red-Team/Blue-Team findings on
-  the undetectable-drift risk of a manual JAMF-console-only deployment (no way to confirm the
-  pasted JSON matches the intended artifact, or that a JAMF admin hasn't silently altered it) - an
-  API-based reconcile-and-verify script would close both findings the same way the Intune sibling's
-  own Graph-based script already does.
+- [x] VERIFY closed 2026-10-19 (maintenance pass, WebSearch-indexed `developer.jamf.com` content):
+  whether a documented JAMF Pro REST/Classic API request body exists for programmatically setting a
+  Custom-Schema-sourced Application & Custom Settings property's value - as opposed to uploading a
+  plain `.plist` file. **Confirmed no such API exists.** Direct `developer.jamf.com` access was
+  still blocked in this build's network environment, but its Classic API `osxconfigurationprofiles`
+  reference page is indexed and search-summarizable, and corroborated by an independent
+  community-posted worked example plus Jamf's own Administrator's Guide (two independent secondary
+  sources, meeting this repo's established WebSearch-only grounding bar). All three describe the
+  same shape: a `general` block plus one `payloads` field holding the **entire** profile as a
+  single, already-encoded plist document - no discrete field for individual Custom-Schema key/value
+  pairs. `defender-device-control-usb-allowlist-macos-jamf/README.md` §11 (new reference 12),
+  `design.md` §3, and `reviews.md` (maintenance addendum) updated in place; Steps 2-4 (`README.md`
+  §5) correctly remain JAMF-console-only, not merely unconfirmed.
+- [x] The follow-up this VERIFY gated ("once a JAMF Pro API path is confirmed, revisit
+  `defender-device-control-usb-allowlist-macos-jamf/reviews.md`'s Red-Team/Blue-Team findings on the
+  undetectable-drift risk of a manual JAMF-console-only deployment...") is now moot, not actionable:
+  the VERIFY above resolved to "no API path exists," the opposite of this item's precondition. The
+  manual-console-only deployment and its disclosed drift-detection gap remain this scenario's
+  permanent, correctly-scoped design, not a temporary state awaiting automation.
 - [x] `scenarios/dlp/defender-device-control-usb-allowlist-macos-jamf-vendor-product-matching/` -
   **built** (see DONE below): the JAMF-managed sibling of
   `defender-device-control-usb-allowlist-macos-vendor-product-matching/` (Intune). Unlike the Intune
@@ -957,9 +974,18 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   synchronization delay Microsoft documents explicitly for the org-wide `-AddExchangeLocationException`
   path - no equivalent explicit statement was found for the mailbox-scoped path during this build.
   `teams-purge-hold-lifecycle-management/README.md` §11.
-- [ ] VERIFY (pilot tenant or a future Microsoft Learn pass): a confirmed `InPlaceHolds` notation for a
-  **Group-location exclusion** (the `grp`-prefixed equivalent of `-mbx<guid>` for Exchange-location
-  exclusions) - none was found during this build's grounding pass, so
+- [ ] VERIFY narrowed 2026-09-28 (Microsoft Learn MCP): `-AddModernGroupLocationException`/
+  `-RemoveModernGroupLocationException` are now confirmed real, documented `Set-RetentionCompliancePolicy`
+  parameters (fetched in full: `set-retentioncompliancepolicy` PowerShell reference on
+  `learn.microsoft.com/powershell/module/exchangepowershell/`, parameter description: "specifies the
+  Microsoft 365 Groups to add to the list of excluded Microsoft 365 Groups when you're using the value
+  All for the ModernGroupLocation parameter"). Also confirmed by the same pass: the resulting
+  `InPlaceHolds` notation for a **Group-location exclusion** (the `grp`-prefixed equivalent of
+  `-mbx<guid>` for Exchange-location exclusions) is still **not documented anywhere on Microsoft Learn**
+  - the "Identify Exchange mailbox hold types in eDiscovery" reference's `InPlaceHolds` prefix table
+  covers only the `-mbx` exclusion notation, never a `-grp` equivalent, and the word "InPlaceHolds" does
+  not appear on the `Set-RetentionCompliancePolicy` reference page at all. So this item now covers only
+  the narrower, genuinely undocumented half - a pilot-tenant check remains the only way to close it.
   `Restore-TeamsPurgeMailboxHolds.ps1` cannot pre-check whether a Group-kind org-wide exception is
   already removed before calling `-RemoveModernGroupLocationException`, and `validate/
   Test-TeamsPurgeMailboxHoldLifecycle.ps1` reports it as `[WARN]` ("cannot verify"), never
@@ -2916,13 +2942,23 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   §12 ref [14]), `design.md` (§4, §5, §7), and the deploy script's `.PARAMETER`/`.NOTES` blocks;
   `reviews.md` carries a maintenance addendum. The sibling `CredentialType`/Windows Authentication
   VERIFY (next item below) remains open and untouched by this pass.
-- [ ] VERIFY (pilot tenant): which `CredentialType` REST enum value corresponds to "Windows
-  Authentication" in the portal for the `SqlServerDatabaseCredential` scan kind - Microsoft's portal
-  documents Windows Authentication as a supported method for this source type, but the confirmed
-  enum (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`/`ConsumerKeyAuth`/
-  `DelegatedAuth`/`ManagedIdentity`) has no value independently confirmed to map to it.
-  `scan-on-premises-sql-server-and-classify`'s deploy script offers `'BasicAuth'` as an unconfirmed
-  best-effort alternative to the confirmed `'SqlAuth'` default - see that scenario's `README.md` §11.
+- [ ] VERIFY narrowed 2026-09-28 (Microsoft Learn MCP): which `CredentialType` REST enum value
+  corresponds to "Windows Authentication" in the portal for the `SqlServerDatabaseCredential` scan
+  kind - Microsoft's portal documents Windows Authentication as a supported method for this source
+  type. This pass fetched the **Credential - Create Or Replace** REST reference directly (a more
+  authoritative source than the Data Sources reference this scenario had previously cited the enum
+  from) and confirmed the `CredentialType` enum is exhaustive at exactly eight values
+  (`AccountKey`/`ServicePrincipal`/`BasicAuth`/`SqlAuth`/`AmazonARN`/`ConsumerKeyAuth`/
+  `DelegatedAuth`/`ManagedIdentity`), each with its own Microsoft-published description, none naming
+  or describing a Windows-specific credential type. By elimination `BasicAuth` is the only
+  structurally-compatible remaining candidate (every other value is either not username/password-shaped,
+  or - for `SqlAuth` - already Microsoft-confirmed as the value for SQL Authentication on this exact
+  scan kind), but this is this repo's elimination argument, not a Microsoft-published mapping
+  statement, so it remains open. `scan-on-premises-sql-server-and-classify`'s deploy script continues
+  to offer `'BasicAuth'` as its elimination-grounded (not Microsoft-confirmed) alternative to the
+  confirmed `'SqlAuth'` default - see that scenario's `README.md` §11/§12 ref [18], `design.md` §7,
+  `reviews.md` maintenance addendum, and the deploy script's `.PARAMETER`/`.NOTES` blocks. Re-close
+  only on a Microsoft worked example or explicit statement naming the value for Windows Authentication.
 - [ ] `scenarios/data-map/scan-on-premises-sql-server-and-classify-kubernetes-shir/` (or fold into a
   future Data Map hardening pass) - the Kubernetes-based, containerized self-hosted *data* integration
   runtime Microsoft documents as a separate, newer capability (SQL Server and Oracle only,
@@ -3258,6 +3294,17 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   its reference page documents only a 200 OK success shape, so `custom-process-lineage`'s
   existence-check treats any non-success response as "does not exist yet" rather than assuming 404
   specifically. Functionally safe either way (see `README.md` §11) but not confirmed.
+  **Re-grounded 2026-09-28** (Microsoft Learn MCP, maintenance pass): re-fetched the REST reference
+  page directly - it still documents only `200 OK` (`AtlasEntityDef`) and a catch-all
+  `Other Status Codes` -> `AtlasErrorResponse` for everything else, no explicit not-found code.
+  Cross-checked the surface this build hadn't previously checked: the .NET, Java, and JS/TS SDK
+  docs for the equivalent `TypeDefinition.GetEntityByName`/`GetEntityByNameAsync` methods (all four
+  language bindings). Every one exposes only a generic `RequestFailedException`/`HttpResponse`
+  ("service returned a non-success status code") with no documented status-code value or
+  not-found-specific exception type. Remains genuinely undocumented across both the REST reference
+  and every SDK wrapper Microsoft Learn indexes; not resolvable without a pilot tenant. No file
+  changes needed - `custom-process-lineage/README.md` §11 and
+  `deploy/New-CustomProcessLineage.ps1`'s `.NOTES` already state this precisely and non-committally.
 - [ ] `scenarios/data-lineage/custom-process-lineage-multi-job-catalog/` (or fold into a future
   Data Lineage hardening pass) - extend the single custom Process type this scenario ships
   (`PurviewScenarioLibraryEtlProcess`, two attributes) into a richer, multi-job catalog: additional
@@ -3644,6 +3691,62 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
+  VERIFY** - commit `def17eb` - 2026-10-19.
+  Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
+  environment (`ENOTFOUND`, matching the original build), but this pass found its Classic API
+  `osxconfigurationprofiles` reference page is indexed and search-summarizable via `WebSearch`, and
+  corroborated the resulting request/response shape against an independent community-posted worked
+  XML example and Jamf's own Administrator's Guide - two independent secondary sources, meeting this
+  repo's own established WebSearch-only grounding bar (`PROGRESS.md`'s 2026-09-09 environment note).
+  All three sources describe the same shape: a `general` block plus a single `payloads` field
+  holding the **entire** configuration profile as one opaque, already-encoded plist document, with
+  no discrete field for individual Custom-Schema-sourced key/value pairs. Conclusion: no documented
+  JAMF Pro API exists for setting such a property's value directly - not merely unconfirmed, as the
+  original build had left it. Updated `defender-device-control-usb-allowlist-macos-jamf/README.md`
+  §11 (VERIFY → closed, new reference 12 citing the Classic API reference page) and §12's closing
+  re-verify note, `design.md` §3 (closure paragraph appended), and `reviews.md` (maintenance
+  addendum under Microsoft Product Owner finding 2). Also closed this file's own two tracking
+  bullets above (the original follow-up and the now-moot API-confirmed-contingent follow-up).
+  Doc-only correction - no code change, no new four-lens review round (the scenario's design already
+  assumed and built for a console-only outcome).
+- [x] **Narrowed the `scan-on-premises-sql-server-and-classify` Windows Authentication `CredentialType`
+  VERIFY** - commit `8088e8e` - 2026-09-28. Maintenance pass: fetched the **Credential - Create Or
+  Replace** REST reference (`https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace`)
+  directly via the Microsoft Learn MCP tool - a more authoritative, dedicated source than the Data
+  Sources reference this scenario had previously drawn the `CredentialType` enum's member list from.
+  Confirmed the enum is exhaustive at exactly eight values (`AccountKey`, `ServicePrincipal`,
+  `BasicAuth`, `SqlAuth`, `AmazonARN`, `ConsumerKeyAuth`, `DelegatedAuth`, `ManagedIdentity`), each
+  with its own Microsoft-published one-line description, none naming or describing a Windows-specific
+  credential type. This lets the elimination argument for `'BasicAuth'` (the script's default
+  alternative to the confirmed `'SqlAuth'`) be stated with full confidence that no ninth, unlisted
+  value exists - but it remains an elimination argument, not a Microsoft-published mapping statement,
+  so the VERIFY stays open, narrowed rather than closed. Updated `scan-on-premises-sql-server-and-classify/README.md`
+  (§11, §12 new ref [18], §12 footnote), `design.md` (§7), `reviews.md` (new maintenance addendum), and
+  the deploy script's `.PARAMETER CredentialType`/`.NOTES` blocks to cite the new reference and the
+  narrowed reasoning. No script behavior change (default remains `'SqlAuth'`; `'BasicAuth'` remains the
+  documented, still-unconfirmed alternative) and no new four-lens review round needed per `AGENTS.md`
+  §6 - doc/citation-only correction.
+- [x] **Narrowed the `teams-purge-hold-lifecycle-management` Group-location-exclusion `InPlaceHolds`
+  VERIFY and fixed a citation-numbering bug it surfaced** - commit `8a719aa` - 2026-09-28. Maintenance
+  pass: re-fetched the `Set-RetentionCompliancePolicy` PowerShell reference and the "Identify Exchange
+  mailbox hold types in eDiscovery" reference via the Microsoft Learn MCP tool. Confirmed
+  `-AddModernGroupLocationException`/`-RemoveModernGroupLocationException` are real, documented
+  `Set-RetentionCompliancePolicy` parameters (quoted in the reference: "specifies the Microsoft 365
+  Groups to add to the list of excluded Microsoft 365 Groups when you're using the value All for the
+  ModernGroupLocation parameter"). Confirmed the other half of the VERIFY remains genuinely open: no
+  Microsoft Learn page documents the resulting `InPlaceHolds` notation for this exclusion (the
+  identify-hold-types reference's prefix table covers only the `-mbx` exclusion, never a `-grp`
+  equivalent) - narrowed the item to that half rather than closing it by assumption. While re-checking
+  every citation touching `Set-RetentionCompliancePolicy` in this scenario, found and fixed a
+  mis-numbered reference: four spots in `design.md` (lines 28/29/30/229) and two in `README.md`
+  (the "Remove/Restore - mailbox-scoped Group-location policy" config-reference rows) cited `[[4]]`
+  ("Manage holds in eDiscovery" portal guide) for `Set-RetentionCompliancePolicy` cmdlet facts that
+  belong to `[[7]]` (the actual `Set-RetentionCompliancePolicy` reference) - every sibling row for the
+  same cmdlet already correctly cited `[[7]]`. Corrected all six to `[[7]]`; no other `[[4]]` citations
+  in the scenario were affected (the one remaining use, README.md §6, is genuinely about the eDiscovery
+  case-hold portal path). No script behavior change and no new four-lens review round needed per
+  `AGENTS.md` §6 - doc/citation-only correction.
 - [x] **Re-grounded the `glossary-curation-coverage-report` `Terms - List` `top`-maximum VERIFY** -
   commit `782651d` - 2026-09-28. Maintenance pass: re-fetched the `Terms - List` REST reference via
   the Microsoft Learn MCP tool against both the `2025-09-15-preview` and the pinned
@@ -8838,6 +8941,19 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   paragraph) to cite the confirmed path while keeping the in-use-behavior question explicitly open;
   this file's own tracking bullet above marked `[x]` with both halves called out separately rather
   than closed wholesale. Doc-only correction — no code change, no new four-lens review round.
+- [x] **Maintenance pass — narrowed `premium-legal-hold-and-export`'s custodian `includedSources`
+  VERIFY** — commit `91e4e8b` — 2026-10-14. Re-fetched both the v1.0 `Create custodian userSource`
+  REST reference and its deprecated beta-namespace sibling via the Microsoft Learn MCP tool. New
+  evidence: the v1.0 reference's own worked response normalizes `includedSources` to
+  `"mailbox,site"` (no space) even from a bare `"mailbox"` request, and the beta sibling's own
+  worked request literally sends `"mailbox, site"` (comma+space) and succeeds — a citation this
+  scenario had previously described only as "Microsoft's own worked beta example" with no URL, now
+  added as reference 29. The central question — whether the *v1.0* endpoint itself accepts/requires
+  the combined string as client input — has no v1.0 worked request example either way, so the item
+  is narrowed, not closed. Also fixed a stale citation in `deploy/New-EdiscoveryPremiumLegalHold.ps1`'s
+  `Confirm-CustodianUserSource` comment, which pointed at reference 11 (an unrelated review-set
+  article) instead of reference 23. `README.md` §11/§12 and `reviews.md` (maintenance addendum)
+  updated in place; no script behavior change.
 
 ## Blocked / needs user
 - **Git note (2026-09-27, not a blocker - a shallow-clone variant of the 2026-09-16 incident below,
