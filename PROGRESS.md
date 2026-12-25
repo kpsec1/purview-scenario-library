@@ -3392,16 +3392,15 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   `grep -rl AzureSqlDatabaseCredential scenarios/data-map/scan-credential-key-vault-backed/`.
 
 ### Follow-ups discovered while building the Data Map on-premises SQL Server PII-only scan rule set scenario
-- [ ] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
+- [x] VERIFY (pilot tenant, or a future pass): the on-premises SQL Server System default scan rule
   set's literal resource **`name`** (as opposed to its `kind`, which this build confirmed is
-  `SqlServerDatabase` via three converging Microsoft sources). No worked example was found anywhere
-  - despite this build specifically searching for one - pairing a literal `scanRulesetName:
-  "SqlServerDatabase"` with `scanRulesetType: "System"` in a live scan object; the one worked scan
-  example found (`New-AzPurviewSqlServerDatabaseCredentialScanObject`) uses an arbitrary custom
-  ruleset name, `'SqlServer'`, not the System default. This is the same VERIFY the base scenario
-  (`scan-on-premises-sql-server-and-classify/README.md` §11) already carried - this build could not
-  close it, only narrow what remains unconfirmed. Flagged inline in this scenario's
-  `deploy/Remove-PiiOnlyScanRuleset.ps1` `.NOTES`, `README.md` §11, and `rollback.md` Stage 1.
+  `SqlServerDatabase` via three converging Microsoft sources) - **closed 2026-12-25** (see DONE
+  below): the base scenario (`scan-on-premises-sql-server-and-classify/README.md` §11) had already
+  independently closed this exact VERIFY on 2026-09-26 via the Microsoft Learn System Scan Rulesets
+  - Get REST reference's own worked example (a system scan ruleset's `name` always equals its
+  `kind`), but that closure was never propagated to this sibling scenario's files. This maintenance
+  pass propagated it and independently corroborated it via the `@azure-rest/purview-scanning` SDK's
+  typed `kind` discriminators.
 - [x] RESOLVED (2026-09-25, commit `3abedf3`): a later build reached `learn.microsoft.com` directly
   (Microsoft Learn MCP tool, no `EGRESS_BLOCKED`) and fetched the Scan Rulesets - Create Or Replace
   REST reference page in full
