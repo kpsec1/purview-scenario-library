@@ -175,8 +175,10 @@ secret, or remove the Purview credential object - see the rollback runbook.
 15. Kubernetes supported self-hosted data integration runtime for on-premises data sources (preview) - the distinct, containerized alternative this scenario does not cover - <https://learn.microsoft.com/purview/unified-catalog-data-integration-runtime-kubernetes>
 16. Data governance roles and permissions in Microsoft Purview (classic Data Map role vocabulary) - <https://learn.microsoft.com/purview/data-gov-classic-permissions>
 17. *Scan Azure SQL Database and Classify Sensitive Columns*, `scan-azure-sql-managed-instance-and-classify/`, `scan-azure-synapse-and-classify/` - the three sibling scenarios this fragment extends; see their this page/the design notes for shared reasoning not repeated here.
+18. Credential - Create Or Replace (REST reference, API version 2023-09-01 - publishes the complete, authoritative `CredentialType` enum with a one-line description per value: `AccountKey`, `ServicePrincipal`, `BasicAuth`, `SqlAuth`, `AmazonARN`, `ConsumerKeyAuth`, `DelegatedAuth`, `ManagedIdentity`; no Windows-specific value exists) - <https://learn.microsoft.com/rest/api/purview/scanningdataplane/credential/create-or-replace>
 
 > Re-verify all links and the one remaining VERIFY item in the known limitations (Windows Authentication's
 > `CredentialType` value) against current Microsoft Learn before a customer-facing deployment - the
 > Data Map REST surface is explicitly called out by Microsoft as evolving. The system scan rule set
-> name VERIFY was closed 2026-09-26.
+> name VERIFY was closed 2026-09-26; the Windows Authentication `CredentialType` VERIFY was narrowed
+> (elimination against the complete enum) but remains open as of 2026-09-28.

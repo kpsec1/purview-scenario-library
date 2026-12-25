@@ -202,6 +202,7 @@ destructive stages, each requiring an explicit switch.
 26. Manage holds in eDiscovery (Premium) - the "custodian hold policy" claim; carries Microsoft's classic-eDiscovery-experience/21Vianet-China-only caution banner - <https://learn.microsoft.com/purview/ediscovery-managing-holds>
 27. View custodian audit activity - the one per-custodian audit UI Microsoft documents; also carries the classic-experience/21Vianet-China-only caution banner - <https://learn.microsoft.com/purview/ediscovery-view-custodian-activity>
 28. Manage hold notifications (current, non-legacy page - the `Important` callout stating legal hold custodian communications were permanently retired August 31, 2025 and aren't available in the new eDiscovery experience) - <https://learn.microsoft.com/purview/ediscovery-manage-hold-notifications>
+29. Create custodian userSource (deprecated beta `microsoft.graph.ediscovery` namespace - worked example showing `"includedSources": "mailbox, site"` accepted as request input) - <https://learn.microsoft.com/graph/api/ediscovery-custodian-post-usersources?view=graph-rest-beta>
 
 > Re-verify all links against current Microsoft Learn before a customer-facing deployment -
 > Purview's Graph eDiscovery surface has moved from the `microsoft.graph.ediscovery` namespace to

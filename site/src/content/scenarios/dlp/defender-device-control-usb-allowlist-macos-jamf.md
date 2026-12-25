@@ -5,7 +5,7 @@ categorySlug: "dlp"
 theme: "stop-the-leak"
 slug: "defender-device-control-usb-allowlist-macos-jamf"
 teaser: "Denies all removable USB storage devices on JAMF-managed macOS endpoints by default."
-readingMinutes: 8
+readingMinutes: 9
 whoFor: "Any organization whose macOS fleet is managed through JAMF Pro (rather than Intune) that wants the same default-deny USB allowlist posture this library's Windows and Intune-managed-macOS scenarios already provide - a common split in enterprises where JAMF is the long-standing Apple-device MDM and Intune is Windows-only, or where JAMF and Intune are run side-by-side across a mixed macOS fleet."
 frameworks: ["GDPR","HIPAA","PCI DSS","SOC 2"]
 licensing: ["Microsoft 365 E3","Defender for Endpoint P2"]
@@ -176,9 +176,21 @@ identical to the Intune sibling. Full rule-by-rule rationale: the design notes.
 - **Device control has no content awareness at all** - pair with a future macOS-scoped Endpoint DLP
   control for content inspection on the approved path too, the same complementary-layers framing as
   both siblings.
-- **VERIFY (pilot tenant or a future grounding pass against `developer.jamf.com`):** whether a
-  documented JAMF Pro API request body exists for programmatically setting a Custom-Schema-sourced
-  Application & Custom Settings property's value (as opposed to uploading a plain `.plist` file, a
-  different and simpler mechanism JAMF also supports for other Defender for Endpoint preferences).
-  If one is found, Steps 2-4 of the implementation steps could be automated end-to-end, closing this scenario's primary
-  disclosed gap above. `developer.jamf.com` was unreachable from this build's network environment.
+- **VERIFY closed 2026-10-19 (maintenance pass, WebSearch-indexed `developer.jamf.com` content,
+  corroborated by two independent secondary sources per this library's established WebSearch-only
+  grounding bar):** confirmed no such API exists. Direct `WebFetch`/`curl` access to
+  `developer.jamf.com` was still blocked in this build's network environment (`ENOTFOUND`, same as
+  the original build), but the Classic API's `osxconfigurationprofiles` reference page is itself
+  indexed and search-summarizable: it documents the resource's request/response body as a single
+  `general` block (name/category/UUID/distribution method) plus one `payloads` field holding the
+  **entire** profile as one opaque, already-encoded plist document - not a set of discrete fields
+  for individual Custom-Schema-sourced key/value pairs. A community-posted working XML example of
+  the same resource independently shows the identical shape (`general` → `payloads` [encoded plist]
+  → `scope`), and Jamf's own Administrator's Guide independently describes configuration profiles as
+  XML/plist files end to end. Together these rule out a distinct, schema-aware endpoint: this
+  matches the plain-`.plist`-upload mechanism already known to exist rather than
+  a separate API, so JAMF Pro's Custom Schema UI must render the admin's pasted values into that same
+  plist blob client-side before upload, with no documented API path for the per-property values
+  themselves. Steps 3-4 of the implementation steps remain correctly scoped as JAMF-console-only - re-open only if Jamf
+  publishes a distinct, schema-value-specific endpoint, or a pilot JAMF Pro tenant/direct
+  `developer.jamf.com` access shows otherwise.

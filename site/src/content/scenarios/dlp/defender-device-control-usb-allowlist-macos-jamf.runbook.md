@@ -158,7 +158,12 @@ the Device Control Policy property, or unscope the profile).
     schema).
 11. *Defender for Endpoint Device Control: USB Default-Deny Allowlist* - the Windows sibling scenario (Intune
     OMA-URI/XML mechanism); see that scenario's own references for the Windows-side citations.
+12. Jamf Pro Classic API - `osxconfigurationprofiles` resource reference (request/response body
+    shape: a `general` block plus one `payloads` field holding the complete profile as a single
+    encoded plist document, with no discrete Custom-Schema key/value fields) - <https://developer.jamf.com/jamf-pro/reference/osxconfigurationprofiles>
+    (confirmed via WebSearch-indexed page content, not a direct fetch - `developer.jamf.com` itself
+    remains unreachable from this library's build environment; see the known limitations's closed VERIFY).
 
-> Re-verify all links, and especially the known limitations's open VERIFY on the JAMF Pro API, against current
-> Microsoft Learn, JAMF's own developer documentation, and a pilot tenant before a customer-facing
-> assessment or sale.
+> Re-verify all links, including the known limitations's WebSearch-grounded (not directly fetched) VERIFY closure on
+> the JAMF Pro API, against current Microsoft Learn, JAMF's own developer documentation (once
+> directly reachable), and a pilot tenant before a customer-facing assessment or sale.

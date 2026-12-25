@@ -5,7 +5,7 @@ categorySlug: "ediscovery"
 theme: "investigate-and-respond"
 slug: "premium-legal-hold-and-export"
 teaser: "Builds a Microsoft Purview eDiscovery (Premium) case end to end: create the case, add custodians and place a legal hold on their Exchange mailboxes and OneDrive sites, run a scoped search, commit the results to a review set, and export a production package…"
-readingMinutes: 10
+readingMinutes: 11
 whoFor: "A legal/compliance team (or an MSSP acting on their behalf) that needs a repeatable, auditable way to stand up litigation holds and productions across many matters, instead of hand-clicking through the Purview portal for every new case - while keeping every irreversible action (releasing a hold, closing or deleting a case) as a deliberate, separately gated step."
 frameworks: []
 licensing: ["Microsoft 365 E5","Pay-as-you-go"]
@@ -156,13 +156,29 @@ this scenario:
   equivalent operation already exist" filter. Keep definition-file display names stable across
   re-runs of the same matter's collection; see the script's own `.NOTES`.
 - **VERIFY (pilot tenant, before production reliance):** whether a custodian's `userSource`
-  `includedSources` value must be the exact string `"mailbox, site"` (as shown in Microsoft's own
-  worked beta example) or whether the v1.0 endpoint expects a JSON array / different delimiter -
-  the v1.0 REST reference for this specific endpoint documents the *possible values* (`mailbox`,
-  `site`) but its own worked example for `POST .../custodians/{id}/userSources` only shows a
-  single value (`"mailbox"`), not the combined form. `New-EdiscoveryPremiumLegalHold.ps1` uses the
-  combined-string form by analogy with the (deprecated, beta-namespace) sibling endpoint's worked
-  example rather than fabricating a JSON-array shape neither reference confirms.
+  `includedSources` value must be the exact string `"mailbox, site"` on the *v1.0* endpoint, or
+  whether the v1.0 endpoint expects a JSON array / different delimiter - the v1.0 REST reference
+  for this specific endpoint documents the *possible values* (`mailbox`, `site`) as a single
+  `microsoft.graph.security.sourceType` property, but its own worked *request* example for
+  `POST .../custodians/{id}/userSources` only shows a single value (`"mailbox"`), never the
+  combined form as client input. **Re-grounded 2026-10-14** (Microsoft Learn
+  MCP): re-fetched both the v1.0 reference and its deprecated beta-namespace sibling in full. Two
+  new facts narrow this rather than close it. First, the v1.0 reference's own worked *response* -
+  for that same `"mailbox"`-only request - comes back as `"includedSources": "mailbox,site"` (no
+  space), consistent with the `userSource` resource type's own description as "the container for
+  a user's mailbox and OneDrive for Business site"; this suggests the v1.0 endpoint may already
+  resolve to both sources regardless of what `includedSources` requests, which would make the
+  exact string this script sends largely moot in practice. Second, the deprecated beta
+  `microsoft.graph.ediscovery` sibling endpoint's own worked example - previously described here
+  only as "Microsoft's own worked beta example" with no citation - is now directly cited
+ : its request body literally sends `"includedSources": "mailbox, site"`
+  (comma+space) and receives `201 Created`, with the response again normalizing to `"mailbox,site"`
+  (no space). So the comma+space form is Microsoft-documented as accepted *input* on the beta
+  custodian endpoint specifically - just not yet on a v1.0 worked request example.
+  `New-EdiscoveryPremiumLegalHold.ps1` continues to send the combined-string form by analogy with
+  that now-cited sibling endpoint rather than fabricating a JSON-array shape neither reference
+  confirms; re-open only once a v1.0 worked *request* example using the combined form appears, or a
+  pilot-tenant check confirms the v1.0 behavior directly.
 - **A custodian's `userSource` (mailbox + OneDrive) does not automatically cover Microsoft Teams
   *channel* messages.** Teams 1:1/group chat is stored in the custodian's own mailbox and is
   covered by the mailbox `userSource`, but channel messages live in the team's own mailbox/site,
