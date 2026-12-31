@@ -130,6 +130,23 @@ scenario's own Apple-device precedent) but flags it as an open `VERIFY` in `READ
 checks it as `[WARN]` in `validate/Test-MacPortableDeviceCoverage.ps1`, rather than asserting it as
 confirmed.
 
+**Re-grounded 2026-12-31** (maintenance pass, Microsoft Learn MCP + direct GitHub fetch): re-fetched
+both `device-control-policies` and `mac-device-control-overview` in full - the Clause reference
+table is still one flat, family-unscoped list with no example query embedded in either page beyond
+the single generic `serialNumber` snippet already cited. Went further than the original pass and
+pulled every sample file in `microsoft/mdatp-devicecontrol`'s `macOS/policy/samples/` directory that
+touches `portable_devices` at all - `audit_mobile_devices.json` (`portable_devices` OR'd with
+`apple_devices`, matched with a `generic` audit-allow entry, no `serialNumber` clause),
+`deny_mobile_devices.json` (`portable_devices` alone, matched with `portableDevice` deny/audit
+entries, no `serialNumber` clause), and `deny_debug_on_android.json` (same `portable_devices` group
+as `deny_mobile_devices.json`, no `serialNumber` clause) - plus the directory's own `scenarios.json`
+index, which lists no file beyond these three as portable-device-related. None pairs `serialNumber`
+with a `portable_devices`-scoped group. This closes the GitHub-samples half of this VERIFY's two
+listed resolution paths with a definitive negative (the full current sample set, not just the two
+files the original pass checked, contains no such worked example) - the pilot-tenant half stays
+open. Re-open the GitHub-samples half only if Microsoft publishes a new sample file for this
+pairing.
+
 ## 7. Key decisions
 
 | Decision | Choice | Rationale |

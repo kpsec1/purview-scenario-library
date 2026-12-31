@@ -282,7 +282,14 @@ is operational: reviewing and maintaining up to two additional approved-device l
   list (a materially stronger starting position than the ambiguity the Windows WPD-coverage
   sibling had to flag for `SerialNumberId`/`VID_PID`), but this is not the same as a direct worked
   example. `validate/Test-MacPortableDeviceCoverage.ps1` checks `approvedPortableDevices` entries
-  as `[WARN]`, not `[PASS]`/`[FAIL]`, pending confirmation.
+  as `[WARN]`, not `[PASS]`/`[FAIL]`, pending confirmation. **Re-grounded 2026-12-31** (maintenance
+  pass): every `portable_devices`-touching sample in the full current
+  `microsoft/mdatp-devicecontrol` macOS samples directory (`audit_mobile_devices.json`,
+  `deny_mobile_devices.json`, `deny_debug_on_android.json`, cross-checked against the directory's
+  own `scenarios.json` index) was re-fetched directly - none pairs `serialNumber` with a
+  `portable_devices`-scoped group. The GitHub-samples resolution path is now checked exhaustively
+  against the current sample set (still negative); only a pilot-tenant check or a future new
+  Microsoft-published sample can close this VERIFY. See `design.md` §6 for the full re-grounding.
 - **A device without a readable serial number cannot be allowlisted for the Apple or Portable
   families** - same scope boundary the parent scenario already carries for removable media
   (`README.md` §11 there), and the same reason this fragment doesn't attempt `vendorId`/`productId`
@@ -340,6 +347,9 @@ is operational: reviewing and maintaining up to two additional approved-device l
    <https://github.com/microsoft/mdatp-devicecontrol/tree/main/macOS/policy/samples>
    - `audit_all_apple_devices.json`, `audit_all_apple_devices_except_serial_numbers.json`,
      `deny_mobile_devices.json`, `deny_all_bluetooth_devices_except_samsung.json`
+   - Re-fetched 2026-12-31 (maintenance pass): `audit_mobile_devices.json` and
+     `deny_debug_on_android.json` also checked - neither pairs `serialNumber` with a
+     `portable_devices`-scoped group (§11 VERIFY).
 3. Device control policies in Microsoft Defender for Endpoint (shared Groups/Rules/Entries concepts
    across Windows and macOS) - <https://learn.microsoft.com/defender-endpoint/device-control-policies>
 4. Device control in Microsoft Defender for Endpoint (Windows-side worked Advanced Hunting example

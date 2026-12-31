@@ -292,7 +292,18 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   Microsoft's Clause reference table is unscoped by device family (a stronger starting position than
   the Windows WPD-coverage sibling's own equivalent VERIFY), but this is not the same as a worked
   example. `validate/Test-MacPortableDeviceCoverage.ps1` checks this as `[WARN]`, not `[PASS]`,
-  pending confirmation - see that scenario's `README.md` §11.
+  pending confirmation - see that scenario's `README.md` §11. **Re-grounded 2026-12-31**
+  (maintenance pass, Microsoft Learn MCP + direct GitHub fetch): both Microsoft Learn Clause
+  reference pages re-fetched in full (still a flat, unscoped table, no embedded worked example
+  beyond the one generic `serialNumber` snippet already cited); every `portable_devices`-touching
+  sample file in the current `microsoft/mdatp-devicecontrol` macOS samples directory
+  (`audit_mobile_devices.json`, `deny_mobile_devices.json`, `deny_debug_on_android.json`, plus the
+  directory's own `scenarios.json` index confirming no other portable-device-related file exists)
+  fetched directly - none pairs `serialNumber` with a `portable_devices`-scoped group. The
+  GitHub-samples resolution path is now exhaustively checked against the full current sample set
+  (still negative, not merely unchecked); only a pilot-tenant check or a future new
+  Microsoft-published sample can close this VERIFY. `design.md` §6 and `README.md` §11/§12 updated
+  with the full re-grounding.
 - [x] Consider `vendorId`/`productId` compound matching for the Apple and Portable families too (not
   just Bluetooth, above) once the per-device, dynamic-sub-group `groupId`-clause-nesting idempotency
   model is independently verified against a pilot tenant - same deferred complexity already tracked
