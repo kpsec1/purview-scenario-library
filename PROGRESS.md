@@ -3690,7 +3690,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Closed the `location-scoped-legal-hold` `siteSource` URL-matching VERIFY** - commit
-  `<pending>` - 2027-01-01.
+  `dd613dc` - 2027-01-01.
   Maintenance pass: the VERIFY asked whether the `siteSource` list/create v1.0 response ever
   exposes a stable, directly comparable URL (rather than only `displayName`, the site's title).
   The `siteSource` resource-type reference page's own Properties table lists no `webUrl` field and
