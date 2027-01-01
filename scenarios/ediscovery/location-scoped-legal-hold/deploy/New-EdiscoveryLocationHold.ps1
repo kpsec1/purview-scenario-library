@@ -268,12 +268,11 @@ function Confirm-SiteSource {
     } catch {
         Write-Verbose "Could not list existing siteSources for hold $HoldId (expected under -WhatIf on a not-yet-created hold)."
     }
-    # siteSource list responses key off the SharePoint site's own id/displayName, not the URL --
-    # match on displayName (the site's title) as the closest available client-side key. Sites
-    # without a title cannot be held at all (README.md section 11), so this is not a new gap.
-    $siteTitle = ($SiteSourceDef.site -split '/')[-1]
-    if ($existingSources | Where-Object { $_.displayName -eq $siteTitle }) {
-        Write-Verbose "siteSource for '$($SiteSourceDef.site)' already appears present on hold $HoldId (matched by title '$siteTitle')."
+    # Matched directly on the nested site.webUrl -- Microsoft's own List siteSources worked
+    # example returns it inline on every siteSource object (README.md section 11/12 ref 17),
+    # so no title/slug parsing is needed here.
+    if ($existingSources | Where-Object { $_.site.webUrl -eq $SiteSourceDef.site }) {
+        Write-Verbose "siteSource for '$($SiteSourceDef.site)' already appears present on hold $HoldId (matched by site.webUrl)."
         return
     }
 
