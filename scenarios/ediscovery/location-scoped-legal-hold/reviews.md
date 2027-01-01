@@ -215,3 +215,31 @@ required no correction, only a re-verification timestamp and the two new support
 (`design.md` R9/R9b). No code changed - there is still no v1.0 path to a reversible pause. Re-open
 this item again only if a future grounding pass finds either action listed under
 `?view=graph-rest-1.0`.
+
+---
+
+## Follow-up round - 2027-01-01: closing the `siteSource` URL-matching VERIFY
+
+**Trigger:** the open `PROGRESS.md` VERIFY asking whether the `siteSource` list/create v1.0
+response ever exposes a stable, directly comparable URL (rather than only `displayName`, the
+site's title) - `design.md` §6 and `README.md` §11 had disclosed parsed-URL-slug-vs-title matching
+as this scenario's weakest idempotency link.
+
+**🔴 Red Team - Fix, now resolved.** The title/slug heuristic was a real false-negative risk: a
+site whose title diverges from its URL slug would never be found, silently producing a duplicate
+`POST` attempt (harmless - the API itself de-dupes by site - but a misleading "not found" in
+`validate/Test-EdiscoveryLocationHold.ps1`) or, worse, a false "match" against the wrong site
+sharing a slug-derived title. Fetching **List siteSources**'s own worked example (not just the
+`siteSource` resource-type reference page, which lists `site` only as a separate Relationship)
+shows the response already expands `site` inline with `webUrl` on every object - no `$expand` or
+second request needed. Both `deploy/New-EdiscoveryLocationHold.ps1`'s `Confirm-SiteSource` and
+`validate/Test-EdiscoveryLocationHold.ps1` are corrected in place to match directly on
+`site.webUrl`, eliminating the false-negative/false-positive risk entirely.
+**🔵 Blue Team / 🎩 CISO - Pass.** No operational or cost impact; this only tightens an
+idempotency check already running read-only (validate) or behind `ShouldProcess` (deploy).
+**🟦 Microsoft Product Owner - Pass, with a documentation-quality note.** The `siteSource`
+resource-type page's own Properties table is misleading in isolation (it omits `site` entirely,
+listing it only under Relationships with no indication it's expanded by default in practice); the
+List operation's worked example is the authoritative source here, and citing the reference page
+alone would have kept this VERIFY open indefinitely. `design.md` §6, `README.md` §11/§12 (ref 17),
+and `PROGRESS.md` are updated; no new VERIFY opened by this fix.

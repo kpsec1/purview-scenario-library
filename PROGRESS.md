@@ -103,11 +103,9 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   reference, but the v1.0, non-beta endpoint this scenario actually calls documents `email` only
   as "SMTP address of the user" - flagged inline in `location-scoped-legal-hold/README.md` §11,
   `design.md` §3, and `deploy/New-EdiscoveryLocationHold.ps1`'s `.NOTES`.
-- [ ] VERIFY (pilot tenant): whether the `siteSource` list/create v1.0 response ever exposes a
-  stable, directly comparable URL (rather than only `displayName`, the site's title) - if
-  Microsoft adds one, replace `location-scoped-legal-hold/deploy/New-EdiscoveryLocationHold.ps1`'s
-  and `validate/Test-EdiscoveryLocationHold.ps1`'s URL-slug-vs-title matching (the disclosed weak
-  point in `design.md` §6) with a direct comparison instead.
+- [x] VERIFY closed 2027-01-01 (Microsoft Learn MCP, maintenance pass): whether the `siteSource`
+  list/create v1.0 response ever exposes a stable, directly comparable URL (rather than only
+  `displayName`, the site's title) - see DONE below.
 - [x] `scenarios/ediscovery/teams-group-hold-resolution/` - **built** (see DONE below): script
   resolving a Microsoft Teams/Microsoft 365 Group's own mailbox + SharePoint site
   (`Get-UnifiedGroup`/`Get-UnifiedGroupLinks` in Exchange Online PowerShell) into the userSource/
@@ -3691,6 +3689,21 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `location-scoped-legal-hold` `siteSource` URL-matching VERIFY** - commit
+  `dd613dc` - 2027-01-01.
+  Maintenance pass: the VERIFY asked whether the `siteSource` list/create v1.0 response ever
+  exposes a stable, directly comparable URL (rather than only `displayName`, the site's title).
+  The `siteSource` resource-type reference page's own Properties table lists no `webUrl` field and
+  documents `site` only as a separate Relationship, which is what left this open. Fetching the
+  **List siteSources** operation's own worked example (v1.0, `ediscoveryHoldPolicy` context)
+  directly - rather than relying on the resource-type reference page alone - shows the response
+  already expands `site` inline on every returned object, with `site.webUrl` present (e.g.
+  `"site": {"webUrl": "https://m365x809305.sharepoint.com/sites/USSales", ...}`), with no `$expand`
+  needed. `location-scoped-legal-hold/deploy/New-EdiscoveryLocationHold.ps1`'s `Confirm-SiteSource`
+  and `validate/Test-EdiscoveryLocationHold.ps1` are corrected in place to match directly on
+  `site.webUrl`, replacing the parsed-URL-slug-vs-returned-title heuristic `design.md` §6 had
+  disclosed as this scenario's weakest idempotency link. `design.md` §5/§6, `README.md` §11/§12
+  (new reference 17), and `reviews.md` (new maintenance-round addendum) all updated in place.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network

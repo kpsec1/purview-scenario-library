@@ -135,25 +135,25 @@ reversible pause exists. This finding was already correctly disclosed before thi
 | Case | `displayName` (exact match, client-side) | Same rationale as `premium-legal-hold-and-export/design.md` §4 - no documented uniqueness-filter API |
 | Hold policy | `displayName` within the case's `legalHolds` list | No documented uniqueness filter for hold-policy names either; the v1.0 API exposes no `Get` by name, only `List` + `Get by id`, so this script always lists and filters client-side |
 | userSource | `email` within the hold's `userSources` list | The one identifying property the v1.0 resource exposes for this purpose |
-| siteSource | site title (parsed from the definition file's URL, matched against the returned `displayName`) | **Weakest link in this design** - see §6 below |
+| siteSource | nested `site.webUrl`, returned inline on every `siteSource` object | Direct URL-to-URL comparison - see §6 below |
 | retryPolicy | not idempotency-gated; only called with `-Retry`, and only when the policy's `errors` collection is non-empty or a source isn't `applied`/`applying` | Retrying a healthy policy is a documented no-op-shaped restamp, but this script still gates it to avoid generating unnecessary restamp operations on every re-run |
 
-## 6. `siteSource` matching is a known weak point
+## 6. `siteSource` matching uses the nested `site.webUrl`
 
-The `siteSource` resource's `id` is an opaque identifier and its `displayName` is the SharePoint
-site's **title**, not its URL [[R3]](#references-design) - but the only value this scenario's
-definition file (and the only value an organization naturally has on hand) is the site's `webUrl`. Neither
-the `List siteSources` nor the `Create siteSource` v1.0 reference documents a `webUrl` field on the
-*response* object, so there's no direct URL-to-URL comparison available for find-or-create
-matching. `deploy/New-EdiscoveryLocationHold.ps1` and `validate/Test-EdiscoveryLocationHold.ps1`
-both fall back to parsing the last path segment of the definition file's URL and comparing it
-against the returned `displayName`, on the assumption that a site's URL slug and its title are the
-same string - true for the common case (a site created with **Create site** using its intended
-name) but not guaranteed, and silently wrong if someone renames the site's title without changing
-its URL, or vice versa. This is disclosed here and in `README.md` §11 rather than presented as a
-robust match; a production deployment with sites whose titles and URL slugs diverge should treat a
-"siteSource not found" `FAIL` from the validate script as ambiguous (confirm in the portal) rather
-than conclusive.
+**VERIFY closed 2027-01-01** (Microsoft Learn MCP, maintenance pass): this section previously
+disclosed a title/URL-slug matching weak point because the `List siteSources`/`Create siteSource`
+v1.0 *reference* pages document only `displayName`, `holdStatus`, `id`, `createdDateTime`,
+`createdBy` on the `siteSource` object's own Properties table, with `site` listed separately as a
+Relationship [[R3]](#references-design) - reading the Properties table alone suggested `webUrl`
+wasn't available without a second lookup. Fetching **List siteSources**'s own worked example
+(`ediscoveryHoldPolicy` context, v1.0) directly shows the opposite: the response already expands
+`site` inline on every returned object, e.g. `"site": {"webUrl": "https://m365x809305.sharepoint.com/
+sites/USSales", "id": "...", "createdDateTime": "..."}` [[R13]](#references-design) - no `$expand`
+or second request needed. `deploy/New-EdiscoveryLocationHold.ps1`'s `Confirm-SiteSource` and
+`validate/Test-EdiscoveryLocationHold.ps1` are corrected in place to match directly on
+`site.webUrl` against the definition file's site URL, replacing the title/URL-slug heuristic this
+section previously disclosed as the design's weakest link. The site's `displayName` (title) is no
+longer used for siteSource matching anywhere in this scenario.
 
 ## 7. Component summary
 
@@ -194,6 +194,7 @@ than conclusive.
 - R1. Manage holds in eDiscovery (hold policy dashboard, states, data source types) - <https://learn.microsoft.com/purview/edisc-hold-manage>
 - R2. Create userSource (v1.0, `ediscoveryHoldPolicy` context - `includedSources` "Only mailbox is applicable for user sources") - <https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-usersources?view=graph-rest-1.0>
 - R3. siteSource resource type (v1.0 - `displayName` is the site's title; `site` relationship) - <https://learn.microsoft.com/graph/api/resources/security-sitesource?view=graph-rest-1.0>
+- R13. List siteSources (v1.0, `ediscoveryHoldPolicy` context - worked example shows `site.webUrl` returned inline on every siteSource object) - <https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-list-sitesources?view=graph-rest-1.0>
 - R4. Create legalHold userSource (beta, custodian/legalHold context - "SMTP address of the user or the SMTP address of the group mailbox") - <https://learn.microsoft.com/graph/api/ediscovery-legalhold-post-usersources?view=graph-rest-beta>
 - R5. Manage holds in eDiscovery - "Manage hold status errors" (Distribution group has too many members, >1,000 addresses; current page, re-fetched 2026-09-04) - <https://learn.microsoft.com/purview/edisc-hold-manage#manage-hold-status-errors>
 - R6. Manage holds in eDiscovery - "Turn off a hold policy" / "Turn on a hold policy" (portal actions, independent of delete) - <https://learn.microsoft.com/purview/edisc-hold-manage#turn-off-a-hold-policy>
