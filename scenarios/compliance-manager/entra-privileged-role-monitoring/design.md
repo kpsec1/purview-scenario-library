@@ -262,16 +262,34 @@ more precise compound filter than either sibling script in this scenario uses. T
 deliberately does **not** adopt that fuller server-side filter, for a disclosed, narrow reason: the
 worked example is for `Get-EntraAuditDirectoryLog` (the newer `Microsoft.Entra.Reports` module),
 while this scenario's automation surface choice (§6) is `Get-MgAuditLogDirectoryAudit`
-(`Microsoft.Graph.Reports`) for consistency with the sibling script. Both cmdlets front the same
-underlying `/auditLogs/directoryAudits` REST resource and `$filter` grammar, so the shape should
-carry over - but this build did not find an independent worked example confirming the identical
-`targetResources/any(...)` lambda syntax specifically through `Get-MgAuditLogDirectoryAudit`, so
-narrowing to the monitored group set stays client-side here, matching this scenario's existing
-no-unconfirmed-compound-filter discipline (§4) rather than extrapolating a confirmed-for-one-cmdlet
-shape onto a sibling cmdlet without its own worked example. Tracked as a narrow follow-up in
-`PROGRESS.md`: if a worked `Get-MgAuditLogDirectoryAudit`-specific example for the same lambda shape
-surfaces, both this companion and (for its own `Role`-typed narrowing) the sibling script could move
-part of their client-side narrowing server-side.
+(`Microsoft.Graph.Reports`) for consistency with the sibling script.
+
+**VERIFY closed 2027-01-02 (Microsoft Learn MCP, maintenance pass):** no `Get-MgAuditLogDirectoryAudit`
+cmdlet-reference page publishes a worked example of this exact three-clause filter verbatim, and that
+narrow fact remains true. But the underlying question this follow-up actually exists to answer -
+whether the shape is safe to rely on through `Get-MgAuditLogDirectoryAudit`, not just through
+`Get-EntraAuditDirectoryLog` - is now independently grounded rather than merely assumed from
+cmdlet-family resemblance. Microsoft's own "Use query parameters to customize PowerShell query
+outputs" page states as a cross-cutting SDK contract, not a per-cmdlet one, that every Microsoft
+Graph PowerShell SDK cmdlet's `-Filter` parameter **is** the resource's OData `$filter` system query
+option, "compatible with [OData v4.0 query language]" - i.e. `-Filter` is a literal string
+pass-through to the REST `$filter` query parameter, not a cmdlet-specific reinterpretation of it:
+<https://learn.microsoft.com/powershell/microsoftgraph/use-query-parameters>. `Get-MgAuditLogDirectoryAudit`
+and `Get-EntraAuditDirectoryLog` are documented as two separate command surfaces (`Microsoft.Graph.Reports`
+vs. `Microsoft.Entra.Reports`) over the **identical** REST resource - both their own reference pages,
+and the `List directoryAudits` REST reference itself, point at the same `GET /auditLogs/directoryAudits`
+operation and the same `directoryAudit`/`targetResource` resource types. Since (a) the REST backend's
+actual `$filter` grammar is what Example 9 demonstrates working (a fact about the resource, not about
+which PowerShell front end issued the request), and (b) `-Filter` on *either* cmdlet is documented to
+pass that same string through unmodified to that same backend, there is no documented or plausible
+mechanism by which the identical filter string would be accepted through one front end and rejected
+through the other. This closes the practical question the follow-up was tracking - confirmed via the
+SDK's own documented pass-through contract plus the shared-resource-identity evidence already in this
+section, not by finding the missing `Get-MgAuditLogDirectoryAudit`-specific worked example (none
+exists, and this pass did not fabricate one). This companion's narrowing is kept client-side anyway in
+this fragment - migrating it server-side is a script-logic change, out of scope for a maintenance-only
+pass (no new coverage per `AGENTS.md` §6) - but the shape is no longer an open VERIFY; PROGRESS.md is
+updated accordingly.
 
 **Idempotency and output shape:** identical de-duplication-by-`Id` model as the sibling script (§5) -
 same API, same documented stable-Id guarantee. Each CSV row carries the `RoleDisplayName` the group

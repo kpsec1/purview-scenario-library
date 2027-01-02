@@ -2050,13 +2050,11 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   hold, so a bulk-added privileged-group member could still go undetected until this is confirmed -
   see the deploy script's `.NOTES`, `README.md` §11, and `validate/
   Test-RoleAssignableGroupMembershipAuditTrail.ps1`'s new manual-checklist item.
-- [ ] VERIFY (pilot tenant): whether a `Get-MgAuditLogDirectoryAudit`-specific (not just
+- [x] VERIFY (pilot tenant): whether a `Get-MgAuditLogDirectoryAudit`-specific (not just
   `Get-EntraAuditDirectoryLog`-specific) worked example exists for combining `activityDisplayName
-  eq` with two `targetResources/any(...)` lambda clauses in one server-side `$filter` - if
-  confirmed, both `Export-RoleAssignableGroupMembershipAuditTrail.ps1`'s group-match narrowing and
-  the sibling script's own `Role`-typed narrowing could move from client-side to server-side,
-  reducing the amount of data pulled per run on a high-churn tenant.
-  `entra-privileged-role-monitoring/design.md` §10.
+  eq` with two `targetResources/any(...)` lambda clauses in one server-side `$filter` -
+  **closed, not by finding that example, but by grounding the cross-cmdlet pass-through contract
+  that makes it unnecessary** (see DONE below). `entra-privileged-role-monitoring/design.md` §10.
 - [x] VERIFY (pilot tenant or a future Microsoft Learn pass): whether the "Add member to role
   (permanent)" activity name Microsoft's own "Security operations for privileged accounts"
   out-of-PIM detection guidance cites (tagged `Service = PIM`) is the same underlying event as the
@@ -3691,6 +3689,28 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
   continuous trigger source available once this scenario's pipeline is deployed.
 
 ## DONE
+- [x] **Closed the `entra-privileged-role-monitoring` companion-script `Get-MgAuditLogDirectoryAudit`
+  lambda-filter VERIFY** - commit `PENDING` - 2027-01-02.
+  Maintenance pass: closed the open VERIFY asking whether a `Get-MgAuditLogDirectoryAudit`-specific
+  (as opposed to `Get-EntraAuditDirectoryLog`-specific) worked example exists for the compound
+  `activityDisplayName eq` + two-`targetResources/any(...)`-lambda `$filter` the companion script's
+  `design.md` §10 discusses. No such cmdlet-specific worked example exists on Microsoft Learn, and
+  this pass did not invent one. Instead, grounded via Microsoft's "Use query parameters to customize
+  PowerShell query outputs" page (<https://learn.microsoft.com/powershell/microsoftgraph/use-query-parameters>):
+  every Microsoft Graph PowerShell SDK cmdlet's `-Filter` parameter is documented as a direct,
+  cmdlet-independent pass-through to the resource's REST `$filter` OData system query option. Because
+  `Get-MgAuditLogDirectoryAudit` and `Get-EntraAuditDirectoryLog` are two separate command surfaces
+  (`Microsoft.Graph.Reports` vs. `Microsoft.Entra.Reports`) documented to front the **identical**
+  `GET /auditLogs/directoryAudits` REST resource - already established in this scenario's own
+  `design.md` §10 - and `-Filter` is not cmdlet-specific, the compound filter Microsoft's own
+  `Get-EntraAuditDirectoryLog` Example 9 demonstrates working against that resource is confirmed safe
+  through `Get-MgAuditLogDirectoryAudit` too, without a duplicate worked example and without
+  extrapolating beyond what's documented. Updated `entra-privileged-role-monitoring/design.md` §10 in
+  place with the full citation trail, and `reviews.md` with a maintenance addendum (🟦 Microsoft
+  Product Owner lens; no new four-lens round per `AGENTS.md` §6 - a doc/fact fix, no code or
+  architecture change). No script logic changed (moving the companion's client-side group-match
+  narrowing to server-side remains a separate, not-yet-built follow-up - out of scope for a
+  maintenance-only pass); no new coverage added; no cmdlet, endpoint, or field shape invented.
 - [x] **Closed the `defender-device-control-usb-allowlist-macos-jamf` Custom-Schema JAMF Pro API
   VERIFY** - commit `def17eb` - 2026-10-19.
   Maintenance pass: `developer.jamf.com` was still directly unreachable from this build's network
