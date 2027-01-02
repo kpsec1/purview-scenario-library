@@ -513,3 +513,20 @@ All Fix items from this round are resolved in the current state of `deploy/`, `v
 `README.md`, and `design.md`. No Fail items were raised. No VERIFY items remain open for this
 specific naming discrepancy; the unrelated `targetResources`-shape VERIFY from round 3 (bulk import
 group members) remains open and tracked in `PROGRESS.md`.
+
+## Maintenance addendum (2027-01-02)
+
+**VERIFY closed, 🟦 Microsoft Product Owner lens:** `design.md` §10's follow-up asking whether a
+`Get-MgAuditLogDirectoryAudit`-specific worked example exists for the `activityDisplayName eq` +
+two-`targetResources/any(...)`-lambda compound filter (otherwise only demonstrated via the sibling
+`Get-EntraAuditDirectoryLog` cmdlet) is closed. Grounded via Microsoft's "Use query parameters to
+customize PowerShell query outputs" page (`-Filter` is documented as every Microsoft Graph
+PowerShell SDK cmdlet's literal OData `$filter` pass-through, not a per-cmdlet reinterpretation of
+it) combined with the already-established fact that `Get-MgAuditLogDirectoryAudit` and
+`Get-EntraAuditDirectoryLog` front the identical `GET /auditLogs/directoryAudits` REST resource: no
+documented or plausible mechanism exists for the identical filter string to be accepted through one
+cmdlet and rejected through the other. No Get-Mg-specific worked example was fabricated to close
+this - the closure is the cross-cmdlet pass-through contract, now cited. `design.md` §10 updated in
+place with the full citation trail; `PROGRESS.md` moved to DONE. No script logic changed (migrating
+the companion script's client-side group-match narrowing to server-side remains a separate,
+not-yet-built follow-up, out of scope for this maintenance-only pass); no new coverage added.
