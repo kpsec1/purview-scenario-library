@@ -3690,7 +3690,7 @@ first → pick the top unblocked `TODO` → do exactly one fragment → update t
 
 ## DONE
 - [x] **Closed the `entra-privileged-role-monitoring` companion-script `Get-MgAuditLogDirectoryAudit`
-  lambda-filter VERIFY** - commit `PENDING` - 2027-01-02.
+  lambda-filter VERIFY** - commit `32ca197` - 2027-01-02.
   Maintenance pass: closed the open VERIFY asking whether a `Get-MgAuditLogDirectoryAudit`-specific
   (as opposed to `Get-EntraAuditDirectoryLog`-specific) worked example exists for the compound
   `activityDisplayName eq` + two-`targetResources/any(...)`-lambda `$filter` the companion script's
